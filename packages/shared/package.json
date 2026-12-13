@@ -143,6 +143,10 @@
     "./council/kasama-committee-rosters": {
       "types": "./src/council/kasama-committee-rosters.ts",
       "default": "./src/council/kasama-committee-rosters.ts"
+    },
+    "./municipality": {
+      "types": "./src/municipality.ts",
+      "default": "./src/municipality.ts"
     }
   },
   "dependencies": {

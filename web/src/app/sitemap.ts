@@ -345,12 +345,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.7,
     },
-    // 「そもそもを知るページ」の4ページ（議会の仕組みの説明）。固定の説明なので月次の扱い
+    // 「そもそもを知るページ」の5ページ（議会の仕組みの説明）。固定の説明なので月次の扱い
     ...[
       routes.council(),
       routes.councilOrganization(),
       routes.councilOperation(),
       routes.councilPowers(),
+      routes.councilPetitions(),
     ].map((path) => ({
       url: `${baseUrl}${path}`,
       changeFrequency: "monthly" as const,

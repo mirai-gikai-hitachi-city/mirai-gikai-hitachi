@@ -12,7 +12,7 @@ export const primaryLinks: FooterLink[] = [
     label: "TOP",
     href: routes.home(),
   },
-  // 「そもそもを知るページ」の4ページ
+  // 「そもそもを知るページ」の5ページ
   ...councilGuideNavItems().map((item) => ({
     label: item.title,
     href: item.href,

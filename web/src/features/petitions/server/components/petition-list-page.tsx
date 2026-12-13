@@ -5,7 +5,6 @@ import { Container } from "@/components/layouts/container";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { TextLink } from "@/components/ui/text-link";
 import { BillStatusBadge } from "@/features/bills/client/components/bill-list/bill-status-badge";
-import type { BillWithContentLite } from "@/features/bills/shared/types";
 import { resolveReferralCommittee } from "@/features/committees/shared/utils/kasama-committee-view";
 import { formatQuestionPeriod } from "@/features/general-questions/shared/utils/group-questions";
 import { routes } from "@/lib/routes";
@@ -16,10 +15,11 @@ import {
   type PetitionSessionGroup,
   type PetitionTermGroup,
 } from "../../shared/utils/kasama-petitions";
+import type { PetitionBill } from "../loaders/get-kasama-petitions";
 
 interface PetitionListPageProps {
   /** 任期ごと・会期ごとの請願・陳情（新しい順） */
-  terms: readonly PetitionTermGroup<BillWithContentLite>[];
+  terms: readonly PetitionTermGroup<PetitionBill>[];
 }
 
 /** 「請願 3件・陳情 2件」の形（0件の種類は書かない） */
@@ -74,7 +74,7 @@ export function PetitionListPage({ terms }: PetitionListPageProps) {
                     <span className="text-[15px] font-bold text-mirai-text">
                       {term.label}
                     </span>
-                    <span className="text-xs text-mirai-text-muted">
+                    <span className="shrink-0 whitespace-nowrap text-xs text-mirai-text-muted">
                       {formatKindCounts(sessions.flatMap((s) => s.items))}
                     </span>
                   </summary>
@@ -105,7 +105,7 @@ export function PetitionListPage({ terms }: PetitionListPageProps) {
 function SessionPetitions({
   group,
 }: {
-  group: PetitionSessionGroup<BillWithContentLite>;
+  group: PetitionSessionGroup<PetitionBill>;
 }) {
   const { session, items } = group;
   return (
@@ -132,7 +132,7 @@ function SessionPetitions({
   );
 }
 
-function PetitionRow({ item }: { item: PetitionItem<BillWithContentLite> }) {
+function PetitionRow({ item }: { item: PetitionItem<PetitionBill> }) {
   const { bill } = item;
   return (
     <li className="flex flex-col gap-1.5 rounded-lg border border-mirai-border bg-white px-4 py-3">

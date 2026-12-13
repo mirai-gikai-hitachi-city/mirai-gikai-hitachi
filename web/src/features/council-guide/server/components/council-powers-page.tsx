@@ -41,9 +41,17 @@ export function CouncilPowersPage() {
             </li>
           ))}
         </ul>
-        <TextLink href={routes.petitions() as Route} className="text-sm">
-          請願・陳情を見る
-        </TextLink>
+        <div className="flex flex-wrap gap-x-4 gap-y-1">
+          <TextLink
+            href={routes.councilPetitions() as Route}
+            className="text-sm"
+          >
+            請願・陳情とは
+          </TextLink>
+          <TextLink href={routes.petitions() as Route} className="text-sm">
+            請願・陳情を見る
+          </TextLink>
+        </div>
       </section>
     </CouncilGuideLayout>
   );

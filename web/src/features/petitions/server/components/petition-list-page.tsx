@@ -46,6 +46,12 @@ export function PetitionListPage({ terms }: PetitionListPageProps) {
             市民などから市議会に出された要望です。請願は議員の紹介により提出するもので、陳情には紹介議員が要りません。委員会で審査したうえで、本会議で採択するかどうかを決めます。
             議会だより・会議録をもとにまとめました。
           </p>
+          <TextLink
+            href={routes.councilPetitions() as Route}
+            className="mt-2 flex text-sm"
+          >
+            請願・陳情の仕組みは「請願・陳情とは」へ
+          </TextLink>
         </Container>
       </div>
 

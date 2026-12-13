@@ -338,10 +338,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.7,
     },
-    // 請願・陳情は静的データで、審査の経緯は委員会の記録から引くため、その更新に連動させる
+    // 請願・陳情は議案（bills）から拾うので、議案の更新に連動させる
     {
       url: `${baseUrl}${routes.petitions()}`,
-      lastModified: latestCommitteeUpdatedAt,
+      lastModified: latestBillUpdatedAt,
       changeFrequency: "weekly" as const,
       priority: 0.7,
     },

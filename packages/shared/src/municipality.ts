@@ -52,11 +52,8 @@ export const SITE = {
   tagline: `${MUNICIPALITY.councilName}のことを説明`,
   /** サイト共通の説明（共有・検索結果・manifest） */
   description: `${MUNICIPALITY.councilName}に提出された議案・予算・条例などを、AIが解説します。`,
-  /**
-   * 本サイトの改変後ソースコード（AGPL-3.0 に基づく公開先）
-   * TODO(日立市版): 日立市版のリポジトリを GitHub に作ったら、その URL に替える（公開前に必須）
-   */
-  sourceCodeUrl: "https://github.com/mirai-gikai-kasama-city/mirai-gikai-kasama",
+  /** 本サイトの改変後ソースコード（AGPL-3.0 に基づく公開先） */
+  sourceCodeUrl: "https://github.com/mirai-gikai-hitachi-city/mirai-gikai-hitachi",
 } as const;
 
 /** 運営者（フッター・連絡先の枠・利用規約・プライバシーポリシー・構造化データ） */

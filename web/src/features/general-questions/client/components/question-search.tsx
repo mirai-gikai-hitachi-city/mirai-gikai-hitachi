@@ -130,7 +130,7 @@ export function QuestionSearch({
         {!isFiltering && (
           <p className="text-xs text-mirai-text-secondary">
             延べ{items.length}
-            件分の一般質問から、質問事項・議員名・会期名に含まれる言葉で検索できます。
+            件分の一般質問（会派代表質問を含む）から、質問事項・議員名・会期名に含まれる言葉で検索できます。
           </p>
         )}
       </section>
@@ -211,7 +211,7 @@ export function QuestionSearch({
                 議員で探す
               </h2>
               <p className="text-xs text-mirai-text-secondary">
-                現職の議員を議席番号の順に、現職以外で歴代在籍があった議員を着任日の新しい順（何期も務めた議員は、最後の任期の着任日）に並べています。数字は平成18年6月からの一般質問の回数です。
+                現職の議員を議席番号の順に、現職以外で歴代在籍があった議員を着任日の新しい順（何期も務めた議員は、最後の任期の着任日）に並べています。数字は令和元年（平成31年第1回定例会）からの一般質問と会派代表質問の回数です。
               </p>
             </div>
             <MemberButtons members={members} onSelect={chooseMember} />
@@ -307,6 +307,11 @@ function QuestionResultCard({ item }: { item: QuestionSearchItem }) {
         <span className="text-[15px] font-bold text-mirai-text">
           {item.memberName} 議員
         </span>
+        {item.isRepresentative && (
+          <span className="rounded bg-mirai-surface-tag px-1.5 py-0.5 text-xs font-medium text-mirai-text-secondary">
+            会派代表質問
+          </span>
+        )}
         <span className="text-xs text-mirai-text-muted">
           {item.sessionName}
           {item.questionDate && `・${formatDateWithDots(item.questionDate)}`}

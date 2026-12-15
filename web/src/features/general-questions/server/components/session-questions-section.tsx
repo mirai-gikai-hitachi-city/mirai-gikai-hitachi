@@ -1,8 +1,12 @@
 import type { Route } from "next";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { TextLink } from "@/components/ui/text-link";
+import { isVisibleHref } from "@/config/site-sections";
 import { routes } from "@/lib/routes";
-import { selectQuestionsForSession } from "../../shared/utils/group-questions";
+import {
+  countQuestionKinds,
+  selectQuestionsForSession,
+} from "../../shared/utils/group-questions";
 import {
   getAllGeneralQuestions,
   getQuestionLinkContext,
@@ -21,12 +25,14 @@ interface SessionQuestionsSectionProps {
 export async function SessionQuestionsSection({
   sessionKey,
 }: SessionQuestionsSectionProps) {
-  if (!sessionKey) return null;
+  // 一般質問のページ（/questions）を隠している間は、会期のまとめにも出さない
+  if (!sessionKey || !isVisibleHref(routes.questions())) return null;
   const records = selectQuestionsForSession(
     getAllGeneralQuestions(),
     sessionKey
   );
   if (records.length === 0) return null;
+  const kinds = countQuestionKinds(records);
   const context = await getQuestionLinkContext();
 
   return (
@@ -34,7 +40,9 @@ export async function SessionQuestionsSection({
       <div className="flex flex-col gap-1.5">
         <SectionHeading>この会期の一般質問</SectionHeading>
         <p className="text-xs font-medium text-mirai-text-muted">
-          {records.length}人の議員が市政について質問しました
+          {kinds.representative > 0
+            ? `一般質問は${kinds.general}人、会派代表質問は${kinds.representative}人の議員が市政について質問しました`
+            : `${records.length}人の議員が市政について質問しました`}
         </p>
       </div>
       <div className="flex flex-col gap-3">

@@ -3,9 +3,9 @@ import { memberListHref } from "./member-list-href";
 
 describe("memberListHref", () => {
   it("今の任期は /members のまま", () => {
-    expect(memberListHref("seat", "2022-12")).toBe("/members");
-    expect(memberListHref("faction", "2022-12")).toBe("/members/by-faction");
-    expect(memberListHref("committee", "2022-12")).toBe(
+    expect(memberListHref("seat", "2023-05")).toBe("/members");
+    expect(memberListHref("faction", "2023-05")).toBe("/members/by-faction");
+    expect(memberListHref("committee", "2023-05")).toBe(
       "/members/by-committee"
     );
   });

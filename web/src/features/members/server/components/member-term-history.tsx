@@ -1,9 +1,11 @@
 import type { Route } from "next";
 import type { ReactNode } from "react";
 import { TextLink } from "@/components/ui/text-link";
+import { isVisibleHref } from "@/config/site-sections";
 import { getCouncilTermById } from "@/features/general-questions/shared/utils/council-terms";
 import { routes } from "@/lib/routes";
 import {
+  AFFILIATION_LABEL,
   affiliationOf,
   DEPARTED_MEMBERS,
   toMemberKey,
@@ -55,7 +57,7 @@ function CurrentTermRows({ memberKey }: { memberKey: string }) {
   return (
     <>
       <Row label="議席">退任時{departed.seat}番</Row>
-      <Row label="党派・会派">
+      <Row label={AFFILIATION_LABEL}>
         {affiliationOf(departed) ?? NO_FACTION_LABEL}
       </Row>
       {departed.roles.length > 0 && (
@@ -148,12 +150,15 @@ export function MemberTermHistory({ memberKey }: { memberKey: string }) {
                 )}
               </dl>
               <div className="flex flex-wrap gap-x-4 gap-y-1">
-                <TextLink
-                  href={routes.sessionTerm(roster.id) as Route}
-                  className="text-xs"
-                >
-                  この任期のまとめ
-                </TextLink>
+                {/* 任期ごとのまとめ（/sessions/terms）は隠しているあいだリンクしない */}
+                {isVisibleHref(routes.sessionTerm(roster.id)) && (
+                  <TextLink
+                    href={routes.sessionTerm(roster.id) as Route}
+                    className="text-xs"
+                  >
+                    この任期のまとめ
+                  </TextLink>
+                )}
                 <TextLink
                   href={memberListHref("seat", roster.id) as Route}
                   className="text-xs"

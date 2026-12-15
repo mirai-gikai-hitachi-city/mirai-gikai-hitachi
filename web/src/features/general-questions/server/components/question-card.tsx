@@ -111,8 +111,10 @@ export function QuestionCard({
               </MemberLink>
             )}
           </Heading>
-          {record.isRepresentative && record.faction && (
-            <Badge variant="muted">代表質問（{record.faction}）</Badge>
+          {record.isRepresentative && (
+            <Badge variant="muted">
+              会派代表質問{record.faction && `（${record.faction}）`}
+            </Badge>
           )}
           {record.format && !compact && (
             <span className="text-xs text-mirai-text-muted">
@@ -120,6 +122,14 @@ export function QuestionCard({
             </span>
           )}
         </header>
+      )}
+      {/* 見出しを出さない議員ページでも、会派代表質問だと分かるようにする */}
+      {hideHeading && record.isRepresentative && (
+        <div>
+          <Badge variant="muted">
+            会派代表質問{record.faction && `（${record.faction}）`}
+          </Badge>
+        </div>
       )}
 
       <ol className="flex list-decimal flex-col gap-2 pl-5 text-sm leading-[1.7] text-mirai-text">
@@ -217,7 +227,7 @@ export function QuestionCard({
           {record.pdfUrl && !compact && (
             <TextLink external href={record.pdfUrl}>
               <FileText aria-hidden className="size-3.5" />
-              通告書（PDF）
+              発言通告一覧（PDF）
             </TextLink>
           )}
           {outlineFromDisclosure && (

@@ -7,42 +7,28 @@ import {
 } from "./presiding-officers";
 import { ALL_MEMBER_KEYS } from "./term-rosters";
 
+// 日立市版: 議長・副議長の記録があるのは今の任期（令和5年5月〜）だけ。
+// 笠間市の6つの任期を前提にしたテストは、日立市のデータで書き直した（2026-12-16）
+
 const terms = listPresidingOfficers();
 
 describe("listPresidingOfficers", () => {
-  it("6つの任期が新しい順に並ぶ", () => {
-    expect(terms.map((t) => t.roster.id)).toEqual([
-      "2022-12",
-      "2018-12",
-      "2014-12",
-      "2010-12",
-      "2006-12",
-      "2006-03",
-    ]);
+  it("今の任期だけ", () => {
+    expect(terms.map((t) => t.roster.id)).toEqual(["2023-05"]);
   });
 
-  it("どの任期でも議長・副議長が切れ目なくつながる（最初の会議から任期の終わりまで）", () => {
-    for (const term of terms) {
-      for (const officers of [term.chairs, term.viceChairs]) {
-        expect(
-          findPresidingGaps(officers, term.firstSittingOn, term.roster),
-          term.roster.id
-        ).toEqual([]);
-      }
-    }
-  });
-
-  it("任期ごとの人数（会議録で確かめた選挙の回数）", () => {
+  it("副議長は切れ目なくつながる。議長は令和7年5月14日（辞職の許可）〜16日（選挙）の間だけ空く", () => {
+    const [current] = terms;
     expect(
-      terms.map((t) => [t.roster.id, t.chairs.length, t.viceChairs.length])
-    ).toEqual([
-      ["2022-12", 2, 2],
-      ["2018-12", 2, 2],
-      ["2014-12", 2, 2],
-      ["2010-12", 2, 2],
-      ["2006-12", 2, 2],
-      ["2006-03", 1, 1],
-    ]);
+      findPresidingGaps(
+        current.viceChairs,
+        current.firstSittingOn,
+        current.roster
+      )
+    ).toEqual([]);
+    expect(
+      findPresidingGaps(current.chairs, current.firstSittingOn, current.roster)
+    ).toEqual(["蛭田 三雄 の退任 2025-05-14 ≠ 吉田 修一 の就任 2025-05-16"]);
   });
 
   it("全員が議員ページを持ち、出典がある", () => {
@@ -55,32 +41,26 @@ describe("listPresidingOfficers", () => {
     }
   });
 
-  it("途中で替わった人は辞職の許可、最後の人は任期満了（在任特例の期は解散、今の任期は務めている途中）", () => {
+  it("途中で替わった人は辞職の許可、今務めている人は終わりが無い", () => {
     for (const term of terms) {
       for (const officers of [term.chairs, term.viceChairs]) {
         for (const o of officers.slice(0, -1)) {
           expect(o.endReason, o.key).toBe("辞職を許可");
         }
-        const last = officers.at(-1);
-        const expected = term.roster.isCurrent
-          ? null
-          : term.roster.id === "2006-03"
-            ? "議会の解散"
-            : "任期満了";
-        expect(last?.endReason, term.roster.id).toBe(expected);
+        expect(officers.at(-1)?.endReason, term.roster.id).toBeNull();
       }
     }
   });
 
-  it("今の任期は令和4年12月27日の選挙と令和6年12月13日の交代", () => {
+  it("今の任期は令和5年5月17日の選挙と令和7年5月の交代", () => {
     const current = terms[0];
     expect(current.chairs.map((o) => [o.key, o.from, o.to])).toEqual([
-      ["大関久義", "令和4年12月27日", "令和6年12月13日"],
-      ["畑岡洋二", "令和6年12月13日", null],
+      ["蛭田三雄", "令和5年5月17日", "令和7年5月14日"],
+      ["吉田修一", "令和7年5月16日", null],
     ]);
     expect(current.viceChairs.map((o) => [o.key, o.from, o.to])).toEqual([
-      ["内桶克之", "令和4年12月27日", "令和6年12月13日"],
-      ["田村幸子", "令和6年12月13日", null],
+      ["白石敦", "令和5年5月17日", "令和7年5月16日"],
+      ["今野幸樹", "令和7年5月16日", null],
     ]);
   });
 });

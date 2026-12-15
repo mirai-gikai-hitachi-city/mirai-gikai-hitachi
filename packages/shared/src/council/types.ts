@@ -66,8 +66,11 @@ export interface PetitionRecord {
   sourceTitle: string;
 }
 
-/** 一般質問の質問形式（一括質問＝一括質問一括答弁。総括質問と書かれることもある） */
-export type QuestionFormat = "一問一答" | "一括質問";
+/**
+ * 一般質問の質問形式（一括質問＝一括質問一括答弁。総括質問と書かれることもある）。
+ * 分割質問（分割質問分割答弁）は日立市議会の方式
+ */
+export type QuestionFormat = "一問一答" | "一括質問" | "分割質問";
 
 /** 通告書PDFに載っている質問1件の要旨（⑴⑵…と、その下のア・イ…） */
 export interface QuestionOutlinePoint {
@@ -90,6 +93,8 @@ export interface QuestionOutlineItem {
 export interface QuestionDayoriEntry {
   kind: "問" | "答" | "要望" | "意見";
   text: string;
+  /** 紙面の印（日立市議会だよりの「議員」「産業経済部長」など）。紙面に無いときは省略 */
+  speaker?: string;
 }
 
 /**
@@ -103,6 +108,8 @@ export interface QuestionDayoriSummary {
   page: number;
   /** その号の公式サイトのページ */
   url: string;
+  /** 紙面の見出し（日立市議会だよりは議員ごとに1つの題を取り上げ、見出しを付けている） */
+  heading?: string;
   entries: QuestionDayoriEntry[];
 }
 
@@ -131,11 +138,16 @@ export interface GeneralQuestionRecord {
   dayIndex: number | null;
   /** 質問の順番 */
   order: number;
+  /**
+   * 質問の順番が日ごとに1から数え直されている（公式の発言順序のまま。日立市の令和3年第3回・第4回定例会）。
+   * 会期の中で順番が重なるので、並べ替えとアンカーに何日目かを使う
+   */
+  orderPerDay?: boolean;
   /** 議員の表示名（姓 名） */
   memberName: string;
   /** 姓（議員ページのキー） */
   familyName: string;
-  /** 会派名（代表質問のときだけ公式ページに載る） */
+  /** 会派名（代表質問のときだけ公式ページに載る。日立市は会派代表質問の会派名） */
   faction: string | null;
   /** 代表質問かどうか */
   isRepresentative: boolean;

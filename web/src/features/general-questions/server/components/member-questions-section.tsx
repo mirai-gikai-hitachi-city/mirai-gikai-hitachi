@@ -1,4 +1,6 @@
 import { Disclosure } from "@/components/ui/disclosure";
+import { isVisibleHref } from "@/config/site-sections";
+import { routes } from "@/lib/routes";
 import { groupQuestionsByTerm } from "../../shared/utils/council-terms";
 import {
   countQuestionItems,
@@ -26,6 +28,8 @@ export async function MemberQuestionsSection({
   familyName,
   fullName,
 }: MemberQuestionsSectionProps) {
+  // 一般質問のページ（/questions）を隠している間は、議員のページにも出さない
+  if (!isVisibleHref(routes.questions())) return null;
   const records = selectQuestionsByMember(getAllGeneralQuestions(), {
     familyName,
     fullName,

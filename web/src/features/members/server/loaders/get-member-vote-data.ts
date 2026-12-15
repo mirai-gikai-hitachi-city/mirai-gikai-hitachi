@@ -7,7 +7,10 @@ import { findPublishedBillProposerSources } from "@/features/bills/server/reposi
 import type { BillWithContentLite } from "@/features/bills/shared/types";
 import { parseMemberVotes } from "@/features/bills/shared/utils/member-votes";
 import { CACHE_TAGS } from "@/lib/cache-tags";
-import type { BillWithMemberVotes } from "../../shared/utils/aggregate-members";
+import {
+  type BillWithMemberVotes,
+  isSplitVote,
+} from "../../shared/utils/aggregate-members";
 import {
   getProposerType,
   type ProposerType,
@@ -19,7 +22,8 @@ import {
 import { ALL_MEMBER_KEYS } from "../../shared/utils/term-rosters";
 
 /**
- * 議員別賛否データ（member_votes）が紐づく公開済み議案を取得する。
+ * 議員別賛否データ（member_votes）が紐づく公開済み議案のうち、賛否が分かれたものを取得する。
+ * （日立市議会だよりは第216集まで全会一致の議案も表に載せているため、賛成だけの議案は除く）
  * getBillsLite()（unstable_cacheでキャッシュ済み）を土台にするため追加の
  * DBアクセスは発生しない。並び順はgetBillsLite()と同じ議決日の新しい順
  */
@@ -29,7 +33,9 @@ export async function getBillsWithMemberVotes(): Promise<
   const bills = await getBillsLite();
   return bills.flatMap((bill) => {
     const memberVotes = parseMemberVotes(bill.member_votes);
-    return memberVotes ? [{ bill, memberVotes }] : [];
+    return memberVotes && isSplitVote(memberVotes)
+      ? [{ bill, memberVotes }]
+      : [];
   });
 }
 

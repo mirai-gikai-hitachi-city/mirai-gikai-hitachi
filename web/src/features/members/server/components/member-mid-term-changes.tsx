@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import {
+  AFFILIATION_LABEL,
   affiliationOf,
   type ChangeSource,
   DEPARTED_MEMBERS,
@@ -144,10 +145,13 @@ export function MemberMidTermChanges() {
 
   const departures: MidTermChangeItem[] = DEPARTED_MEMBERS.map((member) => ({
     memberKey: toMemberKey(member.fullName),
-    caption: `退任時の議席${member.seat}番・${member.reading}`,
+    caption: `退任時の議席${member.seat}番${member.reading ? `・${member.reading}` : ""}`,
     fullName: member.fullName,
     rows: [
-      { label: "党派・会派", value: affiliationOf(member) ?? NO_FACTION_LABEL },
+      {
+        label: AFFILIATION_LABEL,
+        value: affiliationOf(member) ?? NO_FACTION_LABEL,
+      },
       ...(member.roles.length > 0
         ? [{ label: "主な役職", value: member.roles.join("、") }]
         : []),

@@ -1,0 +1,104 @@
+import { describe, expect, it } from "vitest";
+import { termForSessionKey } from "../utils/council-terms";
+import {
+  groupQuestionsBySession,
+  questionAnchorId,
+} from "../utils/group-questions";
+import { HITACHI_GENERAL_QUESTIONS } from "./hitachi-general-questions";
+import { HITACHI_DAYORI_QUESTION_SUMMARIES } from "./hitachi-general-questions-dayori";
+
+const general = HITACHI_GENERAL_QUESTIONS.filter((r) => !r.isRepresentative);
+const representative = HITACHI_GENERAL_QUESTIONS.filter(
+  (r) => r.isRepresentative
+);
+
+describe("日立市の一般質問・会派代表質問のデータ", () => {
+  it("令和元年（平成31年第1回定例会）から令和8年第4回定例会までの31会期", () => {
+    const sessions = groupQuestionsBySession(HITACHI_GENERAL_QUESTIONS);
+    expect(sessions).toHaveLength(31);
+    expect(sessions[0].sessionKey).toBe("hitachi-r8-4-teirei");
+    expect(sessions[sessions.length - 1].sessionKey).toBe(
+      "hitachi-h31-1-teirei"
+    );
+  });
+
+  it("一般質問328件・会派代表質問28件", () => {
+    expect(general).toHaveLength(328);
+    expect(representative).toHaveLength(28);
+  });
+
+  it("id と、会期ページのアンカーは重ならない", () => {
+    const ids = HITACHI_GENERAL_QUESTIONS.map((r) => r.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const group of groupQuestionsBySession(HITACHI_GENERAL_QUESTIONS)) {
+      const anchors = group.records.map(questionAnchorId);
+      expect(new Set(anchors).size, group.sessionKey).toBe(anchors.length);
+    }
+  });
+
+  it("どの記録も、会期キー・任期・質問日・議員名・質問事項がある", () => {
+    for (const r of HITACHI_GENERAL_QUESTIONS) {
+      expect(r.sessionKey, r.id).toMatch(/^hitachi-(h31|r\d+)-\d-teirei$/);
+      expect(termForSessionKey(r.sessionKey), r.id).not.toBeNull();
+      expect(r.questionDate, r.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(r.memberName, r.id).toMatch(/^\S+ \S+$/);
+      expect(r.memberName.startsWith(r.familyName), r.id).toBe(true);
+      expect(r.items.length, r.id).toBeGreaterThan(0);
+      expect(r.videoUrl, r.id).toMatch(
+        /^https:\/\/hitachi-city\.stream\.jfit\.co\.jp\/\?tpl=play_vod&inquiry_id=\d+$/
+      );
+    }
+  });
+
+  it("一般質問は質問方式と何日目かがあり、会派代表質問は会派名がある", () => {
+    for (const r of general) {
+      expect(["一問一答", "分割質問", "一括質問"], r.id).toContain(r.format);
+      expect(r.dayIndex, r.id).toBeGreaterThan(0);
+      expect(r.faction, r.id).toBeNull();
+    }
+    for (const r of representative) {
+      expect(r.faction, r.id).toBeTruthy();
+      expect(r.format, r.id).toBeNull();
+      expect(r.id, r.id).toContain("-daihyo-");
+    }
+  });
+
+  it("会派代表質問は、同じ会期の一般質問より前の日", () => {
+    for (const r of representative) {
+      const sameSession = general.filter((g) => g.sessionKey === r.sessionKey);
+      for (const g of sameSession) {
+        expect(
+          String(r.questionDate) < String(g.questionDate),
+          `${r.id} ${g.id}`
+        ).toBe(true);
+      }
+    }
+  });
+
+  it("議会だよりの要約は、ある記録の id に付いている", () => {
+    const ids = new Set(HITACHI_GENERAL_QUESTIONS.map((r) => r.id));
+    for (const id of Object.keys(HITACHI_DAYORI_QUESTION_SUMMARIES)) {
+      expect(ids.has(id), id).toBe(true);
+    }
+  });
+
+  it("議会だよりの問と答は、一般質問だけに付き、問から始まり、空の文が無い", () => {
+    const representativeIds = new Set(representative.map((r) => r.id));
+    const summaries = Object.entries(HITACHI_DAYORI_QUESTION_SUMMARIES);
+    // 第217集〜第240集のうち、PDF から文字を写せた分（2026-12-16 時点で212人分）
+    expect(summaries.length).toBe(212);
+    for (const [id, summary] of summaries) {
+      expect(representativeIds.has(id), id).toBe(false);
+      expect(summary.issue).toBeGreaterThanOrEqual(217);
+      expect(summary.issue).toBeLessThanOrEqual(240);
+      expect(summary.entries[0]?.kind, id).toBe("問");
+      expect(
+        summary.entries.some((e) => e.kind === "答"),
+        id
+      ).toBe(true);
+      for (const entry of summary.entries) {
+        expect(entry.text, id).toMatch(/[。」）]$/);
+      }
+    }
+  });
+});

@@ -1,11 +1,21 @@
 import { describe, expect, it } from "vitest";
+// 日立市版では画面が使う PAST_TERMS は空（日立市の前の任期の名簿はまだ無い）。
+// 形と関数は市に依らないので、笠間市のデータ（KASAMA_PAST_TERMS）で確かめ続ける
 import {
   committeesOf,
   findTermMember,
-  getPastTerm,
-  PAST_TERMS,
+  KASAMA_PAST_TERMS as PAST_TERMS,
+  PAST_TERMS as SHOWN_PAST_TERMS,
   seatOn,
 } from "./member-terms";
+
+const getPastTerm = (id: string) => PAST_TERMS.find((t) => t.id === id) ?? null;
+
+describe("PAST_TERMS（日立市版の画面）", () => {
+  it("日立市の前の任期の名簿はまだ無いので空（笠間市の議員を出さない）", () => {
+    expect(SHOWN_PAST_TERMS).toEqual([]);
+  });
+});
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 

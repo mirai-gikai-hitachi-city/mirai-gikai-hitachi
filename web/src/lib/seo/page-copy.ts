@@ -37,20 +37,20 @@ export const PAGE_COPY = {
     description: `${COUNCIL_NAME}の全ての会期（定例会・臨時会）を、年ごとに一覧で確認できます。会期を選ぶと、その会期に提出された議案の一覧と、議案ごとの解説・議決結果を見ることができます。`,
   },
   members: {
-    title: `${COUNCIL_NAME}の議員一覧｜党派・会派・委員会・賛否`,
-    description: `${COUNCIL_NAME}の現職の議員を議席番号の順に一覧にし、党派・会派・役職・所属委員会を公式名簿のとおり載せています。党派・会派ごと、所属委員会ごとにも見られます。議員ごとのページでは、賛否が分かれた議案での賛否と一般質問を確認できます。`,
+    title: `${COUNCIL_NAME}の議員一覧｜会派・委員会・賛否`,
+    description: `${COUNCIL_NAME}の現職の議員を議席番号の順に一覧にし、所属会派・期別・役職・所属委員会を公式名簿のとおり載せています。所属会派ごと、所属委員会ごとにも見られます。議員ごとのページでは、賛否が分かれた議案での賛否を確認できます。`,
   },
   membersByFaction: {
-    title: `${COUNCIL_NAME}の党派・会派ごとの議員`,
-    description: `${COUNCIL_NAME}の現職の議員を、公式名簿の党派・会派ごとにまとめています。会派に入っていない議員は党派でまとめています。議員ごとのページでは、賛否が分かれた議案での賛否と一般質問を確認できます。`,
+    title: `${COUNCIL_NAME}の所属会派ごとの議員`,
+    description: `${COUNCIL_NAME}の現職の議員を、公式名簿の所属会派ごとにまとめています。3人未満の無会派の議員は、名簿のグループ名ごとに分けています。議員ごとのページでは、賛否が分かれた議案での賛否を確認できます。`,
   },
   memberChairs: {
     title: `議長・副議長一覧（${COUNCIL_NAME}）`,
-    description: `平成18年3月の合併から、${COUNCIL_NAME}の議長・副議長を任期ごとに並べています。それぞれの就任と退任の日を、会議録の議長・副議長の選挙と辞職の記録をもとにまとめました。`,
+    description: `${COUNCIL_NAME}の議長・副議長を任期ごとに並べています。令和5年5月からの今の任期について、それぞれの就任と退任の日を、会議録の議長・副議長の選挙と辞職の記録をもとにまとめました。`,
   },
   membersByCommittee: {
     title: `${COUNCIL_NAME}の所属委員会ごとの議員`,
-    description: `${COUNCIL_NAME}の現職の議員を、公式名簿の所属委員会ごとにまとめています。常任委員会・議会運営委員会・予算決算委員会・広報委員会の委員長・副委員長と委員を確認でき、議員ごとのページも開けます。`,
+    description: `${COUNCIL_NAME}の現職の議員を、公式名簿の所属委員会ごとにまとめています。常任委員会・議会運営委員会・特別委員会・広報広聴委員会の委員長・副委員長と委員を確認でき、議員ごとのページも開けます。`,
   },
   committees: {
     title: `${COUNCIL_NAME}の委員会一覧`,
@@ -64,7 +64,7 @@ export const PAGE_COPY = {
   },
   questions: {
     title: `${COUNCIL_NAME}の一般質問を検索`,
-    description: `${COUNCIL_NAME}の定例会で議員が市長や市に質問する「一般質問」の通告内容を、公式の一覧からそのまま載せています。質問者と質問事項に、公式の会議録と録画へのリンクを添えています。`,
+    description: `${COUNCIL_NAME}の定例会で議員が市長や市に質問する「一般質問」と「会派代表質問」の通告内容を、公式の一覧からそのまま載せています。質問者と質問事項に、公式の録画へのリンクを添えています。`,
   },
   petitions: {
     title: `${COUNCIL_NAME}の請願・陳情`,
@@ -214,7 +214,7 @@ export function describeMember({
 }): string {
   const factionText = faction ? `（${faction}）` : "";
   return fitDescription(
-    `${COUNCIL_NAME} ${displayName} 議員${factionText}の、公式名簿による党派・会派・役職・所属委員会と、賛否が分かれた議案での賛否、一般質問の一覧です。賛否の数は議員の評価を示すものではありません。`
+    `${COUNCIL_NAME} ${displayName} 議員${factionText}の、公式名簿による所属会派・役職・所属委員会と、賛否が分かれた議案での賛否の一覧です。賛否の数は議員の評価を示すものではありません。`
   );
 }
 

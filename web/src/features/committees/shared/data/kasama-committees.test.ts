@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { MEMBER_PROFILES } from "@/features/members/shared/data/member-profiles";
+// 画面の名簿（MEMBER_PROFILES）は日立市議会になった。このファイルは笠間市の委員会のデータなので、笠間市の名簿と照らし合わせる
+import { KASAMA_MEMBER_PROFILES as MEMBER_PROFILES } from "@/features/members/shared/data/kasama-member-profiles";
 import { parseCommittee } from "@/features/members/shared/utils/group-members";
 import {
   COMMITTEE_NAME_HISTORY,

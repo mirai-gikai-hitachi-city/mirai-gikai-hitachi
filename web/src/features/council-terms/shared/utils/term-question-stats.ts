@@ -57,8 +57,11 @@ export function countTermQuestions(
   roster: TermRoster,
   records: readonly GeneralQuestionRecord[]
 ): TermQuestionStats {
+  // 会派代表質問（日立市）は一般質問の回数に入れない
   const inTerm = records.filter(
-    (record) => termForSessionKey(record.sessionKey)?.id === roster.id
+    (record) =>
+      !record.isRepresentative &&
+      termForSessionKey(record.sessionKey)?.id === roster.id
   );
   const sessions: TermQuestionSession[] = groupQuestionsBySession(inTerm)
     .map((group) => ({

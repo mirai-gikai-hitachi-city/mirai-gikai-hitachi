@@ -1,6 +1,9 @@
 /**
  * 笠間市議会 前の期（任期）の議員名簿（合併後〜令和4年12月）
  *
+ * 【日立市版での扱い】データは笠間市のまま KASAMA_PAST_TERMS に残し、画面が使う PAST_TERMS は空にしている
+ * （日立市の前の任期の名簿はまだ無い）。型と関数（committeesOf など）は市に依らず使う。
+ *
  * 今期（令和4年12月〜）は member-profiles.ts にある。ここには前の5つの期を持つ。
  * キーは賛否データ（bills.member_votes）の氏名と同じ字体の、空白なしのフルネーム。
  * 賛否データに無い人（平成26年12月より前だけの議員）は、会議録の表記にそろえた。
@@ -2130,14 +2133,24 @@ const TERM_2018_12: CouncilTerm = {
 // 公開するもの
 // ---------------------------------------------------------------------------
 
-/** 前の期。古い順 */
-export const PAST_TERMS: readonly CouncilTerm[] = [
+/**
+ * 笠間市議会の前の期。古い順。
+ * かさま議会ノートから引き継いだデータで、日立市版の画面では使っていない（形の見本とテストのために残す）
+ */
+export const KASAMA_PAST_TERMS: readonly CouncilTerm[] = [
   TERM_2006_03,
   TERM_2006_12,
   TERM_2010_12,
   TERM_2014_12,
   TERM_2018_12,
 ];
+
+/**
+ * 画面が使う前の期（日立市議会）。古い順。
+ * 日立市の前の任期（令和元年5月〜令和5年4月など）の名簿はまだ起こしていないので空。
+ * 起こしたら hitachi-member-terms.ts などに置いてここに並べる
+ */
+export const PAST_TERMS: readonly CouncilTerm[] = [];
 
 /** 期の id から期を引く。無ければ null */
 export function getPastTerm(id: string): CouncilTerm | null {

@@ -13,6 +13,7 @@ import {
   REJECTED_RESULT_LABELS,
   type VoteMark,
 } from "./types";
+import { VOTES_NOT_YET_NOTE } from "./votes";
 
 /** 日立市版のシードID専用の名前空間。変えると /bills/{id} の URL がすべて変わる */
 const HITACHI_SEED_NAMESPACE = "3c9b6f2e-81d4-4e6a-b7f0-5a2d9e1c4b68";
@@ -41,44 +42,47 @@ const FEATURED_TAGS: Partial<Record<KasamaTag, { priority: number; description: 
   条例: { priority: 2, description: "市民生活に関わるルールを定める条例案" },
 };
 
+/** 議会だよりの記号 → member_votes の値（除斥と議長は「採決に加わらず」） */
 const VOTE_VALUE: Record<VoteMark, "yes" | "no" | "absent" | "not_voting"> = {
   "○": "yes",
   "●": "no",
   欠: "absent",
+  除: "not_voting",
   "－": "not_voting",
 };
 
-/** 賛否をまだ転記していない会期の議案に付ける断り書き（web は「全会一致」と表示しない） */
-export const VOTES_NOT_YET_NOTE =
-  "議員ごとの賛否は、まだ載せていません（日立市議会だよりの「議員の賛否」から転記する予定です）";
+export { VOTES_NOT_YET_NOTE };
 
 /** bills.member_votes の中身 */
 export function buildMemberVotes(session: HitachiSession, bill: HitachiBill) {
+  if (bill.vote) {
+    const { vote } = bill;
+    if (vote.marks.length !== vote.members.length) {
+      throw new Error(`${session.slug} ${bill.billNumberLabel}: 賛否の数が議員数と違います`);
+    }
+    return {
+      imageUrl: vote.sourceUrl,
+      sourceUrl: vote.sourceUrl,
+      notes: [`出典は${vote.sourceLabel}`, ...vote.notes],
+      // 会派は表の見出しのとおり（無会派の議員は「無会派」）
+      entries: vote.members.map((member, index) => ({
+        name: member.name,
+        faction: member.faction,
+        vote: VOTE_VALUE[vote.marks[index]],
+      })),
+    };
+  }
   if (!session.votesTranscribed) {
     // entries が空なので web は議員別の表を出さず、全会一致とも表示しない
     return {
-      imageUrl: session.sourceUrl,
-      sourceUrl: session.sourceUrl,
-      notes: [VOTES_NOT_YET_NOTE],
+      imageUrl: session.voteSourceUrl ?? session.sourceUrl,
+      sourceUrl: session.voteSourceUrl ?? session.sourceUrl,
+      notes: [session.votesNote ?? VOTES_NOT_YET_NOTE],
       entries: [],
     };
   }
-  // 転記した会期で vote の無い議案は、議会だよりで「全員が賛成」とされたもの
-  if (!bill.vote) return null;
-  if (bill.vote.marks.length !== session.members.length) {
-    throw new Error(`${session.slug} ${bill.billNumberLabel}: 賛否の数が議員数と違います`);
-  }
-  const source = session.voteSourceUrl ?? session.sourceUrl;
-  return {
-    imageUrl: source,
-    sourceUrl: source,
-    notes: ["議長は採決に加わりません"],
-    entries: session.members.map((name, index) => ({
-      name,
-      faction: "議員",
-      vote: VOTE_VALUE[bill.vote!.marks[index]],
-    })),
-  };
+  // 転記した会期で表に載っていない議案は、議会だよりで「全員が賛成」とされたもの（web は「異議なく議決」）
+  return null;
 }
 
 export function buildBillContent(session: HitachiSession, bill: HitachiBill): string {

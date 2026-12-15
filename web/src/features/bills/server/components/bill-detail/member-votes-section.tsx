@@ -1,7 +1,4 @@
-import {
-  COUNCIL_NAME,
-  NEWSLETTER_NAME,
-} from "@mirai-gikai/shared/municipality";
+import { NEWSLETTER_NAME } from "@mirai-gikai/shared/municipality";
 import { ExternalLink } from "lucide-react";
 import type { Bill } from "../../../shared/types";
 import {
@@ -50,11 +47,10 @@ function UnanimousVotesBody() {
         </summary>
         <div className="mt-2 space-y-2">
           <p>
-            ※会議録では異議なく議決されています（欠席した議員がいる場合があります）。
+            ※{NEWSLETTER_NAME}
+            の「議員の賛否」に載っていない議案です。紙面には「記載のない議案等については、全員が賛成となりました」などと書かれています（欠席した議員がいる場合があります）。
           </p>
-          <p>
-            出典: {NEWSLETTER_NAME}、{COUNCIL_NAME} 会議録
-          </p>
+          <p>出典: {NEWSLETTER_NAME}「議員の賛否」</p>
         </div>
       </details>
     </>
@@ -209,7 +205,10 @@ export function MemberVotesSection({
             </ul>
           )}
 
-          <p>※賛否が分かれた議案のみ、議会だよりに議員別の賛否が載っています</p>
+          <p>
+            ※{NEWSLETTER_NAME}
+            の「議員の賛否」は、第216集（令和2年第4回定例会）まではすべての議案を、第217集（令和3年第1回臨時会・第1回定例会）からは賛否の分かれた議案だけを載せています
+          </p>
 
           <a
             href={sourceUrl}

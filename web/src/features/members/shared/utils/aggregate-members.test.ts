@@ -4,6 +4,7 @@ import {
   aggregateMemberSummaries,
   type BillWithMemberVotes,
   collectMemberVoteRecords,
+  isSplitVote,
 } from "./aggregate-members";
 
 function memberVotes(
@@ -73,5 +74,30 @@ describe("collectMemberVoteRecords", () => {
 
   it("登場しない議員は空配列を返す", () => {
     expect(collectMemberVoteRecords(items, "存在しない")).toEqual([]);
+  });
+});
+
+describe("isSplitVote", () => {
+  it("賛成と反対が両方あれば賛否が分かれた議案", () => {
+    expect(
+      isSplitVote(
+        memberVotes([
+          ["佐藤三夫", "日立市政クラブ", "yes"],
+          ["小林真美子", "無会派", "no"],
+        ])
+      )
+    ).toBe(true);
+  });
+
+  it("賛成と欠席・採決に加わらずだけなら分かれていない（全会一致）", () => {
+    expect(
+      isSplitVote(
+        memberVotes([
+          ["佐藤三夫", "日立市政クラブ", "yes"],
+          ["蛭田三雄", "日立市政クラブ", "not_voting"],
+          ["飛田謙一", "日立市政クラブ", "absent"],
+        ])
+      )
+    ).toBe(false);
   });
 });

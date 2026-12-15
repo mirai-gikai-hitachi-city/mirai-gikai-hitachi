@@ -3,8 +3,28 @@
  */
 import type { BillDescriptionSource } from "@mirai-gikai/shared/council/bill-source-section";
 
-/** ○賛成 ●反対 欠欠席 －議長（採決に加わらない） */
-export type VoteMark = "○" | "●" | "欠" | "－";
+/** ○賛成 ●反対 欠欠席 除除斥 －議長（採決に加わらない）。議会だよりの「議員の賛否」の記号 */
+export type VoteMark = "○" | "●" | "欠" | "除" | "－";
+
+/** 議会だよりの「議員の賛否」の列（氏名は空白を除き、字体は紙面のとおり。会派は表の見出しのとおり） */
+export interface VoteMember {
+  name: string;
+  faction: string;
+}
+
+/** 議会だよりの「議員の賛否」に載っている、1つの議案の賛否 */
+export interface NewsletterVote {
+  /** 表の列の順 */
+  members: readonly VoteMember[];
+  /** members と同じ順 */
+  marks: readonly VoteMark[];
+  /** 紙面の注記（議長・欠席・除斥など。そのまま写したもの） */
+  notes: readonly string[];
+  /** 議会だよりの PDF */
+  sourceUrl: string;
+  /** 例: 日立市議会だより第208集 3面 */
+  sourceLabel: string;
+}
 
 /** 日立市の「議案議決結果」の表の「議決結果」の欄の言葉 */
 export type HitachiResultLabel =
@@ -45,8 +65,11 @@ export interface HitachiBill {
   resultLabel: HitachiResultLabel;
   /** 議決日（YYYY-MM-DD）。継続審査はその会期の表の日付 */
   decidedOn: string;
-  /** 議員ごとの賛否（議会だよりの「議員の賛否」）。まだ転記していない会期は undefined */
-  vote?: { marks: readonly VoteMark[] };
+  /**
+   * 議員ごとの賛否（議会だよりの「議員の賛否」の表の行）。表に載っていない議案は undefined
+   * （転記した会期なら、議会だよりで「全員が賛成」とされた議案）
+   */
+  vote?: NewsletterVote;
   /** 解説の典拠。解説が無い（事実の転記だけの）議案は null */
   source: BillDescriptionSource | null;
   summary: string;
@@ -72,13 +95,13 @@ export interface HitachiSession {
   /** 議案の本文（分冊の PDF） */
   attachments: readonly { label: string; url: string }[];
   /**
-   * 議員ごとの賛否を議会だよりから転記した会期か。false の会期は、全会一致と表示しないよう
-   * 全議案に「まだ載せていない」の目印を入れる
+   * 議員ごとの賛否を議会だよりから転記し、表に載っていない議案も「全員が賛成」と確かめられた会期か。
+   * false の会期は、全会一致と表示しないよう、表に載っていない議案に「載せていない」の目印を入れる
    */
   votesTranscribed: boolean;
-  /** 賛否一覧が載っている議会だよりの PDF（転記した会期だけ） */
+  /** votesTranscribed が false の理由（議案ページの「議員別の賛否」に出す） */
+  votesNote?: string;
+  /** 賛否が載っている議会だよりの PDF（転記した会期だけ） */
   voteSourceUrl?: string;
-  /** その会期の議員名簿（賛否一覧の列の順）。転記した会期だけ */
-  members: readonly string[];
   bills: readonly HitachiBill[];
 }

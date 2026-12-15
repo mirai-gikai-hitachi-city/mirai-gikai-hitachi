@@ -10,7 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { buildCsvRows } from "./csv-rows";
-import { HITACHI_SESSIONS } from "./sessions";
+import { HITACHI_SESSIONS, MISSING_IN_FULL_VOTE_TABLES } from "./sessions";
 
 const CSV_DATA_DIR = path.join(import.meta.dirname, "../csv/data");
 
@@ -36,6 +36,15 @@ function writeCsv(
   );
   console.log(`✅ ${filename}: ${rows.length}件`);
 }
+
+if (MISSING_IN_FULL_VOTE_TABLES.length > 0) {
+  console.warn(
+    `⚠ 全議案を載せた議会だよりの表に行が無い議案（その会期は「まだ載せていない」のまま）: ${MISSING_IN_FULL_VOTE_TABLES.join("、")}`
+  );
+}
+const transcribed = HITACHI_SESSIONS.filter((s) => s.votesTranscribed).length;
+const withVote = HITACHI_SESSIONS.reduce((n, s) => n + s.bills.filter((b) => b.vote).length, 0);
+console.log(`議員の賛否: ${transcribed}/${HITACHI_SESSIONS.length}会期を転記、議員別の表がある議案 ${withVote}件`);
 
 const rows = buildCsvRows(HITACHI_SESSIONS);
 

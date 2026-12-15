@@ -23,12 +23,14 @@ import { env } from "@/lib/env";
 import { routes } from "@/lib/routes";
 import { formatDateWithDots } from "@/lib/utils/date";
 import {
+  AFFILIATION_LABEL,
   affiliationOf,
   familyNameOf,
   formatPresidingOfficerTerm,
   getMemberProfile,
   presidingOfficerTermsOf,
   ROSTER_AS_OF,
+  ROSTER_LATER_UPDATES,
   ROSTER_SOURCES,
 } from "../../shared/data/member-profiles";
 import { collectMemberVoteRecords } from "../../shared/utils/aggregate-members";
@@ -148,7 +150,7 @@ export async function MemberDetailPage({ memberKey }: MemberDetailPageProps) {
               この議員について
             </h2>
             <p className="mt-2 text-sm leading-[1.8] text-mirai-text">
-              前の任期の議員です（今の名簿には載っていません）。出ていた任期ごとの議席・会派・役職・委員会を下にまとめています。
+              今の名簿には載っていない議員です（任期の途中で退任した議員など）。在任していたときの議席・会派・役職と、退任の経緯を下にまとめています。
             </p>
           </section>
         ) : (
@@ -157,7 +159,7 @@ export async function MemberDetailPage({ memberKey }: MemberDetailPageProps) {
               この議員について
             </h2>
             <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-              <dt className="text-mirai-text-muted">党派・会派</dt>
+              <dt className="text-mirai-text-muted">{AFFILIATION_LABEL}</dt>
               <dd className="text-mirai-text">
                 {affiliationOf(profile) ?? NO_FACTION_LABEL}
               </dd>
@@ -187,6 +189,12 @@ export async function MemberDetailPage({ memberKey }: MemberDetailPageProps) {
               </dd>
               <dt className="text-mirai-text-muted">議席番号</dt>
               <dd className="text-mirai-text">{profile.seat}番</dd>
+              {profile.termCount && (
+                <>
+                  <dt className="text-mirai-text-muted">期別</dt>
+                  <dd className="text-mirai-text">{profile.termCount}</dd>
+                </>
+              )}
             </dl>
             {profile.note && (
               <p className="mt-3 text-xs text-mirai-text-muted">
@@ -194,7 +202,7 @@ export async function MemberDetailPage({ memberKey }: MemberDetailPageProps) {
               </p>
             )}
             <p className="mt-3 text-xs text-mirai-text-note">
-              ※{ROSTER_AS_OF}現在の公式名簿より。
+              ※{ROSTER_AS_OF}現在の公式名簿より。{ROSTER_LATER_UPDATES}。
               {ROSTER_SOURCES.map((source) => (
                 <a
                   key={source.url}
@@ -225,7 +233,7 @@ export async function MemberDetailPage({ memberKey }: MemberDetailPageProps) {
 
         <MemberTermHistory memberKey={memberKey} />
 
-        {/* 一般質問で取り上げたこと（公式サイトの一般質問一覧より。無ければ非表示） */}
+        {/* 一般質問で取り上げたこと（日立市の一般質問・会派代表質問のデータより。無ければ非表示） */}
         <MemberQuestionsSection
           familyName={profile ? familyNameOf(profile) : fullName.split(" ")[0]}
           fullName={fullName}
@@ -239,7 +247,7 @@ export async function MemberDetailPage({ memberKey }: MemberDetailPageProps) {
             </h2>
             {records.length === 0 && (
               <p className="text-xs text-mirai-text-secondary">
-                賛否が分かれた議案の記録はまだありません。
+                賛否が分かれた議案での賛否は、まだ載せていません（日立市議会だよりの「議員の賛否」から順に載せています）。
               </p>
             )}
           </div>
@@ -309,7 +317,7 @@ export async function MemberDetailPage({ memberKey }: MemberDetailPageProps) {
             className="mb-1"
           />
           <p>
-            ※賛否は、議会だよりの賛否一覧などに載る「賛否が分かれた議案」だけを載せています（議会だよりに賛否一覧が載り始めた平成28年12月からの記録）。それより前の採決は、議会だより・会議録に議員ごとの記録がありません。全会一致で議決された議案は含みません。
+            ※賛否は、日立市議会だよりの「議員の賛否」に載る「賛否が分かれた議案」だけを載せます。全員が賛成した議案は含みません。議会だよりの「議員の賛否」は第208集（平成31年第1回定例会の分）から載っています。
           </p>
           <p>
             ※「採決に加わらず」は、議長として採決に加わらないことなどを表します。賛成・反対の数は議員の評価を示すものではありません。個々の議案の内容と併せてご覧ください。

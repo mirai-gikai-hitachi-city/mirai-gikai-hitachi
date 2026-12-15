@@ -2,6 +2,7 @@ import type { Route } from "next";
 import { Container } from "@/components/layouts/container";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { TextLink } from "@/components/ui/text-link";
+import { isVisibleHref } from "@/config/site-sections";
 import { SourceBadge } from "@/features/sources/shared/components/source-badge";
 import { routes } from "@/lib/routes";
 import {
@@ -65,7 +66,7 @@ export function MemberChairsPage() {
             {PAGE_TITLE}
           </h1>
           <p className="text-xs leading-[1.7] text-mirai-text-secondary">
-            平成18年3月の合併から、議長・副議長を任期ごとに並べています（古い任期から）。就任と退任の日は、会議録の議長・副議長の選挙と辞職の記録をもとにまとめました。名前を選ぶと議員ごとのページを開きます。
+            議長・副議長を任期ごとに並べています（古い任期から。いまは令和5年5月からの今の任期だけ）。就任と退任の日は、会議録の議長・副議長の選挙と辞職の記録をもとにまとめました。名前を選ぶと議員ごとのページを開きます。
           </p>
         </div>
 
@@ -77,12 +78,17 @@ export function MemberChairsPage() {
               className="flex flex-col gap-3 rounded-md bg-white px-4 py-4"
             >
               <h2 id={`term-${roster.id}`} className="text-base font-bold">
-                <TextLink
-                  href={routes.sessionTerm(roster.id) as Route}
-                  className="text-base"
-                >
-                  {roster.label}
-                </TextLink>
+                {/* 任期ごとのまとめ（/sessions/terms）は隠しているあいだリンクしない */}
+                {isVisibleHref(routes.sessionTerm(roster.id)) ? (
+                  <TextLink
+                    href={routes.sessionTerm(roster.id) as Route}
+                    className="text-base"
+                  >
+                    {roster.label}
+                  </TextLink>
+                ) : (
+                  roster.label
+                )}
               </h2>
               <div className="grid gap-4 md:grid-cols-2">
                 <OfficerList label="議長" officers={chairs} />
@@ -115,14 +121,16 @@ export function MemberChairsPage() {
             ※議長・副議長は、議員の中から選挙で選ばれ、任期は議員の任期と同じです。任期の初めから、最初の会議で議長・副議長を選ぶまでは、議長・副議長はいません。
           </p>
           <p>
-            ※途中で替わったときは、本会議で辞職が許可された日に後任を選挙しています。合併後の在任特例の期は、平成18年11月17日の議会の解散で終わりました。
+            ※途中で替わったときは、本会議で辞職が許可された日を退任の日、後任の選挙の日を就任の日としています。令和7年5月は、5月14日に議長の辞職が許可され、5月16日に議長・副議長の選挙がありました（その間は議長がいません）。
           </p>
-          <TextLink
-            href={routes.councilOrganization()}
-            className="mt-1 text-xs"
-          >
-            議長・副議長の役目（市議会の組織）
-          </TextLink>
+          {isVisibleHref(routes.councilOrganization()) && (
+            <TextLink
+              href={routes.councilOrganization()}
+              className="mt-1 text-xs"
+            >
+              議長・副議長の役目（市議会の組織）
+            </TextLink>
+          )}
           <TextLink href={routes.sources()} className="text-xs">
             出典の種類と読み方について
           </TextLink>

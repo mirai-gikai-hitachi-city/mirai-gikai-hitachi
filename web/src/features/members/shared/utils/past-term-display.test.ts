@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
+// 日立市版では画面が使う PAST_TERMS は空。前の期の表示の関数は、笠間市のデータ（KASAMA_PAST_TERMS）で確かめ続ける
 import {
   type CouncilTerm,
   findTermMember,
-  getPastTerm,
-  PAST_TERMS,
+  KASAMA_PAST_TERMS as PAST_TERMS,
   type TermMember,
 } from "../data/member-terms";
+
+const getPastTerm = (id: string) => PAST_TERMS.find((t) => t.id === id) ?? null;
+
 import {
   affiliationNote,
   affiliationText,

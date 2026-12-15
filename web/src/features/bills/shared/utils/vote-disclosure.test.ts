@@ -38,6 +38,22 @@ describe("resolveVoteDisclosure", () => {
     }
   });
 
+  it("日立市の人事案件（選任同意・任命同意・推薦同意）も、賛否表が無ければ全会一致", () => {
+    for (const statusNote of ["選任同意", "任命同意", "推薦同意"]) {
+      expect(
+        resolveVoteDisclosure(
+          input({ sessionSlug: "hitachi-r8-3-teirei", statusNote })
+        )
+      ).toBe("unanimous");
+    }
+    // 継続審査は全会一致と言わない
+    expect(
+      resolveVoteDisclosure(
+        input({ sessionSlug: "hitachi-r8-3-teirei", statusNote: "継続審査" })
+      )
+    ).toBe("unknown");
+  });
+
   it("議決結果ページの無い田川市の会期は、可決系でも全会一致にしない", () => {
     expect(resolveVoteDisclosure(input({ sessionSlug: "r1-5-teirei" }))).toBe(
       "unknown"

@@ -146,7 +146,8 @@ describe("listPastCommitteeRosters", () => {
     expect(koho[0].termLabel).toBe("今の任期（令和4年12月〜）");
   });
 
-  it("実データ：髙野聖也議員の注記（令和4年6月2日の市の名簿）は教育福祉委員会にだけ付く", () => {
+  // 日立市版では前の期の名簿（PAST_TERMS）を空にしたので、笠間市の前の期の委員会名簿が引けない（2026-12-16 に止めた）
+  it.skip("実データ：髙野聖也議員の注記（令和4年6月2日の市の名簿）は教育福祉委員会にだけ付く", () => {
     const noteOf = (slug: string) =>
       listPastCommitteeRosters(slug)
         .flatMap((t) => t.snapshots)

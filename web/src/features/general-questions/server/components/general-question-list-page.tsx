@@ -13,6 +13,7 @@ import {
   termForSessionKey,
 } from "../../shared/utils/council-terms";
 import {
+  formatQuestionHeadcount,
   formatQuestionPeriod,
   type QuestionSessionGroup,
 } from "../../shared/utils/group-questions";
@@ -138,7 +139,8 @@ function SessionRow({ group }: { group: QuestionSessionGroup }) {
         </span>
         <span className="inline-flex items-center gap-1 text-xs text-mirai-text-muted">
           <CalendarDays aria-hidden className="size-3.5" />
-          {formatQuestionPeriod(group)}・{group.records.length}人
+          {formatQuestionPeriod(group)}・
+          {formatQuestionHeadcount(group.records)}
         </span>
       </span>
     </Link>

@@ -7,9 +7,9 @@ import { getPastTerm } from "../data/member-terms";
 import { TERM_ROSTERS, type TermRoster } from "./term-rosters";
 
 /**
- * 合併（平成18年3月）からの歴代の議長・副議長を、任期ごとにまとめたもの。
- * 前の5期は member-terms.ts の各議員の roles、今期は member-profiles.ts の
- * CURRENT_TERM_PRESIDING_OFFICERS から作る
+ * 歴代の議長・副議長を、任期ごとにまとめたもの。
+ * 前の期は member-terms.ts の PAST_TERMS の各議員の roles、今期は member-profiles.ts の
+ * CURRENT_TERM_PRESIDING_OFFICERS から作る（日立市版は今の任期だけ）
  */
 
 export type PresidingRole = "議長" | "副議長";
@@ -42,8 +42,11 @@ export interface TermPresidingOfficers {
   viceChairs: PresidingOfficer[];
 }
 
-/** 今の任期の最初の会議（令和4年第1回臨時会） */
-const CURRENT_TERM_FIRST_SITTING = "2022-12-27";
+/**
+ * 今の任期で議長・副議長を選挙した日（令和5年第1回臨時会の2日目、令和5年5月17日）。
+ * 切れ目の確かめ（findPresidingGaps）の起点
+ */
+const CURRENT_TERM_FIRST_SITTING = "2023-05-17";
 
 /** 任期の終わりまで務めた人の、終わり方。合併直後の在任特例の期は解散で終わった */
 function termEndReason(termId: string): string {

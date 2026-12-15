@@ -15,19 +15,23 @@ import {
 } from "../data/member-terms";
 
 /**
- * 6つの任期（合併直後の在任特例〜今の任期）の議員を、同じ形にそろえたもの。
- * 前の5期は member-terms.ts、今期は member-profiles.ts（現職・途中就任・途中退任）から作る。
+ * 任期ごとの議員を、同じ形にそろえたもの。
+ * 前の期は member-terms.ts の PAST_TERMS、今期は member-profiles.ts（現職・途中就任・途中退任）から作る。
+ * 日立市版では前の期の名簿がまだ無いので、今の任期（令和5年5月〜）だけ。
  * 任期ごとのまとめ（一般質問の回数など）と、議員ページの「これまでの任期」で使う
  */
 
-/** 今の任期の id */
-export const CURRENT_TERM_ID = "2022-12";
+/** 今の任期の id（council-terms.ts の COUNCIL_TERMS の id と同じ） */
+export const CURRENT_TERM_ID = "2023-05";
 
-/** 今の任期（令和4年12月24日〜令和8年12月23日） */
+/**
+ * 今の任期（令和5年5月1日〜令和9年4月30日）。
+ * 出典: 日立市議会 議員名簿の「議員任期：令和5年5月1日～令和9年4月30日」
+ */
 const CURRENT_TERM_PERIOD = {
-  startsOn: "2022-12-24",
-  endsOn: "2026-12-23",
-  label: "令和4年12月〜令和8年12月",
+  startsOn: "2023-05-01",
+  endsOn: "2027-04-30",
+  label: "令和5年5月〜令和9年4月",
 } as const;
 
 /** 議長だった期間（ISO 形式、両端を含む） */
@@ -188,7 +192,7 @@ function currentRoster(): TermRoster {
   };
 }
 
-/** 6つの任期。新しい順 */
+/** 名簿のある任期。新しい順 */
 export const TERM_ROSTERS: readonly TermRoster[] = [
   currentRoster(),
   ...[...PAST_TERMS].reverse().map(pastRoster),

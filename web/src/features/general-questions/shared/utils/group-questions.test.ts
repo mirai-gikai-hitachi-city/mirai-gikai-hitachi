@@ -4,6 +4,7 @@ import {
   compareSessionKeysDesc,
   countQuestionItems,
   formatQuestionDayLabel,
+  formatQuestionHeadcount,
   formatQuestionPeriod,
   groupQuestionsBySession,
   questionAnchorId,
@@ -261,5 +262,58 @@ describe("表示用の文字列", () => {
   it("質問事項の総数とアンカーid", () => {
     expect(countQuestionItems([sep1, sep2])).toBe(3);
     expect(questionAnchorId(sep6)).toBe("q-6");
+  });
+});
+
+describe("会派代表質問（日立市）", () => {
+  const daihyo1 = record({
+    id: "hitachi-r8-1-teirei-daihyo-1",
+    sessionKey: "hitachi-r8-1-teirei",
+    order: 1,
+    questionDate: "2026-03-09",
+    isRepresentative: true,
+    faction: "日立市政クラブ",
+  });
+  const daihyo2 = record({
+    id: "hitachi-r8-1-teirei-daihyo-2",
+    sessionKey: "hitachi-r8-1-teirei",
+    order: 2,
+    questionDate: "2026-03-09",
+    isRepresentative: true,
+    faction: "民主クラブ",
+  });
+  const ippan1 = record({
+    id: "hitachi-r8-1-teirei-1",
+    sessionKey: "hitachi-r8-1-teirei",
+    order: 1,
+    questionDate: "2026-03-10",
+    dayIndex: 1,
+  });
+
+  it("会派代表質問は一般質問より前に並び、日ごとに分かれる", () => {
+    const [group] = groupQuestionsBySession([ippan1, daihyo2, daihyo1]);
+    expect(group.records.map((r) => r.id)).toEqual([
+      "hitachi-r8-1-teirei-daihyo-1",
+      "hitachi-r8-1-teirei-daihyo-2",
+      "hitachi-r8-1-teirei-1",
+    ]);
+    expect(group.days.map((d) => d.date)).toEqual(["2026-03-09", "2026-03-10"]);
+    expect(
+      selectQuestionsForSession([ippan1, daihyo1], "hitachi-r8-1-teirei").map(
+        (r) => r.id
+      )
+    ).toEqual(["hitachi-r8-1-teirei-daihyo-1", "hitachi-r8-1-teirei-1"]);
+  });
+
+  it("アンカーは一般質問と重ならない", () => {
+    expect(questionAnchorId(daihyo1)).toBe("q-d1");
+    expect(questionAnchorId(ippan1)).toBe("q-1");
+  });
+
+  it("人数は一般質問と会派代表質問を分けて出す", () => {
+    expect(formatQuestionHeadcount([daihyo1, daihyo2, ippan1])).toBe(
+      "一般質問1人・会派代表質問2人"
+    );
+    expect(formatQuestionHeadcount([ippan1])).toBe("1人");
   });
 });

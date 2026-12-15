@@ -6,6 +6,7 @@ import { TextLink } from "@/components/ui/text-link";
 import { routes } from "@/lib/routes";
 import {
   countQuestionItems,
+  formatQuestionHeadcount,
   formatQuestionPeriod,
   type QuestionSessionGroup,
 } from "../../shared/utils/group-questions";
@@ -38,9 +39,12 @@ export function GeneralQuestionSessionPage({
           <p className="text-xs font-bold text-primary-accent">一般質問</p>
           <h1 className="mt-1 text-2xl font-bold leading-[1.4] text-mirai-text">
             {group.sessionName}の一般質問
+            {group.records.some((record) => record.isRepresentative) &&
+              "・会派代表質問"}
           </h1>
           <p className="mt-2 text-sm font-medium text-mirai-text-muted">
-            {formatQuestionPeriod(group)}・{group.records.length}人・
+            {formatQuestionPeriod(group)}・
+            {formatQuestionHeadcount(group.records)}・
             {countQuestionItems(group.records)}項目
           </p>
           <div className="mt-3">

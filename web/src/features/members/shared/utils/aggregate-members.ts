@@ -49,6 +49,16 @@ function sortByDateDesc<T extends BillLike>(
   });
 }
 
+/**
+ * 賛否が分かれた議案か（賛成と反対が両方ある）。
+ * 日立市議会だよりは第216集まで全会一致の議案も表に載せているので、
+ * 議員ページの「賛否が分かれた議案での賛否」にはこれで絞ったものだけを出す
+ */
+export function isSplitVote(memberVotes: MemberVotes): boolean {
+  const votes = memberVotes.entries.map((entry) => entry.vote);
+  return votes.includes("yes") && votes.includes("no");
+}
+
 const EMPTY_COUNTS: Record<MemberVoteValue, number> = {
   yes: 0,
   no: 0,

@@ -9,18 +9,16 @@ import {
   TERM_ROSTERS,
 } from "./term-rosters";
 
+// 日立市版: 名簿があるのは今の任期（令和5年5月〜令和9年4月）だけ。
+// 笠間市の前の5期を前提にしたテストは、日立市のデータで書き直した（2026-12-16）
+
 describe("TERM_ROSTERS", () => {
-  it("6つの任期が新しい順に並ぶ", () => {
-    expect(TERM_ROSTERS.map((t) => t.id)).toEqual([
-      "2022-12",
-      "2018-12",
-      "2014-12",
-      "2010-12",
-      "2006-12",
-      "2006-03",
-    ]);
+  it("今の任期だけ（日立市の前の任期の名簿はまだ無い）", () => {
+    expect(TERM_ROSTERS.map((t) => t.id)).toEqual(["2023-05"]);
     expect(TERM_ROSTERS[0].id).toBe(CURRENT_TERM_ID);
     expect(TERM_ROSTERS[0].isCurrent).toBe(true);
+    expect(TERM_ROSTERS[0].startsOn).toBe("2023-05-01");
+    expect(TERM_ROSTERS[0].endsOn).toBe("2027-04-30");
   });
 
   it("在任の始まり・終わりは任期の中にあり、始まり ≦ 終わり", () => {
@@ -33,109 +31,61 @@ describe("TERM_ROSTERS", () => {
     }
   });
 
-  it("今期は期の初めの22人と、補欠選挙の1人・退任の3人", () => {
+  it("今期は期の初めからの24人（うち退任1人）、補欠選挙は無い", () => {
     const current = getTermRoster(CURRENT_TERM_ID);
     if (!current) throw new Error("今期が無い");
     expect(countTermChanges(current)).toEqual({
-      initial: 22,
-      joined: 1,
-      left: 3,
+      initial: 24,
+      joined: 0,
+      left: 1,
     });
     // 今の議長も議長になった日が分かっているので、断りの印は立たない
     expect(current.members.some((m) => m.isChairNow)).toBe(false);
   });
 
-  it("今期の議長の期間を会議録の日付から読む（大関→畑岡、令和6年12月13日に交代）", () => {
+  it("今期の議長の期間を会議録の日付から読む（蛭田→吉田）", () => {
     const current = getTermRoster(CURRENT_TERM_ID);
     const chair = (key: string) =>
       current?.members.find((m) => m.key === key)?.chairPeriods;
-    expect(chair("大関久義")).toEqual([
-      { from: "2022-12-27", to: "2024-12-13" },
+    expect(chair("蛭田三雄")).toEqual([
+      { from: "2023-05-17", to: "2025-05-14" },
     ]);
-    expect(chair("畑岡洋二")).toEqual([
-      { from: "2024-12-13", to: "2026-12-23" },
+    expect(chair("吉田修一")).toEqual([
+      { from: "2025-05-16", to: "2027-04-30" },
     ]);
     // 副議長は議長の期間に入れない
-    expect(chair("田村幸子")).toEqual([]);
-    expect(chair("内桶克之")).toEqual([]);
+    expect(chair("白石敦")).toEqual([]);
+    expect(chair("今野幸樹")).toEqual([]);
   });
 
-  it("補欠選挙で入った人は投票日から在任（就任日ではない）", () => {
-    const iida = getTermRoster("2006-12")?.members.find(
-      (m) => m.key === "飯田正憲"
+  it("退任の日が分からない人は、表示用の文の最初の日付で区切る", () => {
+    const teruyama = getTermRoster(CURRENT_TERM_ID)?.members.find(
+      (m) => m.key === "照山晃央"
     );
-    expect(iida?.servedFrom).toBe("2010-04-11");
-    expect(iida?.joinedOn).toBe("平成22年4月11日（無投票）");
-  });
-
-  it("退任の日が資料に無い人は、表示用の文の日付で区切る", () => {
-    const nishiyama = getTermRoster("2006-03")?.members.find(
-      (m) => m.key === "西山猛"
-    );
-    expect(nishiyama?.servedTo).toBe("2006-10-31");
-  });
-
-  it("議長の期間を役職の日付から読む", () => {
-    const ishizaki = getTermRoster("2006-12")?.members.find(
-      (m) => m.key === "石﨑勝三"
-    );
-    expect(ishizaki?.chairPeriods).toEqual([
-      { from: "2007-01-05", to: "2008-12-16" },
-    ]);
+    expect(teruyama?.seat).toBe(11);
+    expect(teruyama?.servedTo).toBe("2026-09-30");
   });
 });
 
 describe("listMemberTerms / ALL_MEMBER_KEYS", () => {
-  it("前の期だけの議員も議員ページのキーに入る", () => {
-    expect(ALL_MEMBER_KEYS.has("鈴木努")).toBe(true);
-    expect(ALL_MEMBER_KEYS.has("長谷川愛子")).toBe(true);
-    expect(ALL_MEMBER_KEYS.has("畑岡洋二")).toBe(true);
+  it("現職と今期の途中で退任した議員が議員ページのキーに入り、笠間市の議員は入らない", () => {
+    expect(ALL_MEMBER_KEYS.has("吉田修一")).toBe(true);
+    expect(ALL_MEMBER_KEYS.has("照山晃央")).toBe(true);
+    expect(ALL_MEMBER_KEYS.has("畑岡洋二")).toBe(false);
+    expect(ALL_MEMBER_KEYS.size).toBe(24);
   });
 
-  it("何期も出ている人は、出ていた任期を新しい順に返す", () => {
-    expect(listMemberTerms("石﨑勝三").map((e) => e.roster.id)).toEqual([
-      "2022-12",
-      "2018-12",
-      "2014-12",
-      "2010-12",
-      "2006-12",
-      "2006-03",
+  it("出ていた任期を返す", () => {
+    expect(listMemberTerms("佐藤三夫").map((e) => e.roster.id)).toEqual([
+      "2023-05",
     ]);
-    expect(listMemberTerms("鈴木努").map((e) => e.roster.id)).toEqual([
-      "2006-03",
-    ]);
+    expect(listMemberTerms("畑岡洋二")).toEqual([]);
   });
 });
 
 describe("listPastMembersByLastJoined", () => {
-  const past = listPastMembersByLastJoined();
-
-  it("今の名簿の議員は入らず、今期の途中で退任した人・在任特例の議員は入る", () => {
-    const keys = past.map((m) => m.key);
-    expect(keys).not.toContain("畑岡洋二");
-    expect(keys).toContain("長谷川愛子");
-    expect(keys).toContain("鈴木努");
-    expect(new Set(keys).size).toBe(keys.length);
-  });
-
-  it("着任日の新しい順、同じ日なら議席の順", () => {
-    for (let i = 1; i < past.length; i++) {
-      const [a, b] = [past[i - 1], past[i]];
-      expect(a.lastJoinedOn >= b.lastJoinedOn, `${a.key} ${b.key}`).toBe(true);
-      if (a.lastJoinedOn === b.lastJoinedOn) {
-        expect(
-          (a.seat ?? Number.MAX_SAFE_INTEGER) <=
-            (b.seat ?? Number.MAX_SAFE_INTEGER),
-          `${a.key} ${b.key}`
-        ).toBe(true);
-      }
-    }
-  });
-
-  it("何期も務めた議員は、最後の任期の着任日で並ぶ", () => {
-    const ishida = past.find((m) => m.key === "石田安夫");
-    expect(ishida?.lastJoinedOn).toBe(getTermRoster("2018-12")?.startsOn);
-    const suzuki = past.find((m) => m.key === "鈴木努");
-    expect(suzuki?.lastJoinedOn).toBe(getTermRoster("2006-03")?.startsOn);
+  it("今の名簿の議員は入らず、今期の途中で退任した人は入る", () => {
+    const keys = listPastMembersByLastJoined().map((m) => m.key);
+    expect(keys).toEqual(["照山晃央"]);
   });
 });

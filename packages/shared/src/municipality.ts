@@ -24,6 +24,8 @@ export const MUNICIPALITY = {
   officialSiteUrl: "https://www.city.hitachi.lg.jp/",
   /** 議会だよりの名前 */
   newsletterName: "日立市議会だより",
+  /** 議会だよりの号の数え方（日立市は「第240集」。笠間市は「号」） */
+  newsletterIssueUnit: "集",
   /** 会議録 */
   minutes: {
     /** 会議録の呼び方 */
@@ -77,6 +79,7 @@ export const CITY_NAME = MUNICIPALITY.cityName;
 export const COUNCIL_NAME = MUNICIPALITY.councilName;
 export const OFFICIAL_SITE_NAME = MUNICIPALITY.officialSiteName;
 export const NEWSLETTER_NAME = MUNICIPALITY.newsletterName;
+export const NEWSLETTER_ISSUE_UNIT = MUNICIPALITY.newsletterIssueUnit;
 
 /** 正規表現に埋め込むための書き換え（「.」などをそのままの文字として扱う） */
 export function escapeRegExp(text: string): string {

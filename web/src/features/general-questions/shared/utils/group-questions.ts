@@ -20,9 +20,20 @@ export interface QuestionSessionGroup {
   records: GeneralQuestionRecord[];
 }
 
-/** 順番の昇順に並べたコピーを返す */
+/**
+ * 順番の昇順に並べたコピーを返す。会派代表質問（日立市）は一般質問とは別に1番から数えるので、
+ * 一般質問より前（会派代表質問は一般質問の前の日に行われる）にまとめる
+ */
 function sortByOrder(records: readonly GeneralQuestionRecord[]) {
-  return [...records].sort((a, b) => a.order - b.order);
+  return [...records].sort(
+    (a, b) =>
+      Number(b.isRepresentative) - Number(a.isRepresentative) ||
+      // 順番が日ごとに数え直されている会期は、何日目かを先に比べる
+      (a.orderPerDay && b.orderPerDay
+        ? (a.dayIndex ?? 0) - (b.dayIndex ?? 0)
+        : 0) ||
+      a.order - b.order
+  );
 }
 
 const SESSION_KEY_ORDER_PATTERN = new RegExp(
@@ -206,9 +217,42 @@ export function countQuestionItems(
   return records.reduce((sum, record) => sum + record.items.length, 0);
 }
 
-/** 会期ページ内で議員1人の質問を指すアンカーid */
+/**
+ * 会期ページ内で議員1人の質問を指すアンカーid。
+ * 会派代表質問は一般質問と番号が重なるので、別の頭（q-d）にする。
+ * 順番が日ごとに数え直されている会期は、何日目かを入れる（q-2-1 は2日目の1番）
+ */
 export function questionAnchorId(
-  record: Pick<GeneralQuestionRecord, "order">
+  record: Pick<GeneralQuestionRecord, "order"> &
+    Partial<
+      Pick<
+        GeneralQuestionRecord,
+        "isRepresentative" | "orderPerDay" | "dayIndex"
+      >
+    >
 ): string {
+  if (record.isRepresentative) return `q-d${record.order}`;
+  if (record.orderPerDay && record.dayIndex) {
+    return `q-${record.dayIndex}-${record.order}`;
+  }
   return `q-${record.order}`;
+}
+
+/** 会期内の一般質問と会派代表質問の人数（同じ議員が両方に出ることもあるので、件数で数える） */
+export function countQuestionKinds(records: readonly GeneralQuestionRecord[]): {
+  general: number;
+  representative: number;
+} {
+  const representative = records.filter((r) => r.isRepresentative).length;
+  return { general: records.length - representative, representative };
+}
+
+/** 「一般質問11人・会派代表質問3人」のような人数の表示（会派代表質問が無ければ「11人」） */
+export function formatQuestionHeadcount(
+  records: readonly GeneralQuestionRecord[]
+): string {
+  const { general, representative } = countQuestionKinds(records);
+  return representative > 0
+    ? `一般質問${general}人・会派代表質問${representative}人`
+    : `${general}人`;
 }

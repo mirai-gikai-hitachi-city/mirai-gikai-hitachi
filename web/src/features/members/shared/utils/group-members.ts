@@ -1,4 +1,4 @@
-import type { MemberProfile } from "../data/member-profiles";
+import { COMMITTEE_ORDER, type MemberProfile } from "../data/member-profiles";
 
 /** 議員一覧の1人分（議員ページのキーと名簿の情報） */
 export interface MemberListEntry {
@@ -67,16 +67,10 @@ export const CHAIR_LABEL = "議長";
 /** 議長以外で、名簿に所属委員会が書かれていない議員のグループ名 */
 export const NO_COMMITTEE_LABEL = "所属委員会の記載なし";
 
-/** 委員会を並べる順（常任委員会、議会運営委員会、予算決算の委員会、広報委員会）。無いものは末尾に名前順 */
-const COMMITTEE_ORDER = [
-  "総務企画委員会",
-  "教育福祉委員会",
-  "建設産業委員会",
-  "議会運営委員会",
-  "予算決算委員会",
-  "予算決算運営委員会",
-  "広報委員会",
-];
+/**
+ * 委員会を並べる順は名簿のデータ（member-profiles.ts の COMMITTEE_ORDER）に持つ。
+ * 日立市: 常任委員会、議会運営委員会、特別委員会、広報広聴委員会。無いものは末尾に名前順
+ */
 
 /** 委員会での役職（名簿のかっこ書き） */
 export type CommitteePosition = "委員長" | "副委員長";

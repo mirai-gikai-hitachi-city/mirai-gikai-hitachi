@@ -43,7 +43,8 @@ export async function generateMetadata({
   const title = `${COUNCIL_NAME} ${found.group.sessionName}の一般質問`;
   const description = describeQuestionSession({
     sessionName: found.group.sessionName,
-    memberNames: found.group.records.map((r) => r.memberName),
+    // 会派代表質問と一般質問の両方に出る議員がいるので、重ねない
+    memberNames: [...new Set(found.group.records.map((r) => r.memberName))],
   });
   return {
     title,

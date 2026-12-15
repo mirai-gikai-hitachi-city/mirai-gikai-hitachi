@@ -10,9 +10,12 @@
  *   （datesNote。会議録で確かめて直す）
  * - 継続審査: 表に「継続審査」とある議案は、次の会期の表に同じ番号・件名で結果が載る。
  *   その場合は前の会期の行を載せず、次の会期の議案に continuedFrom で前の会期を残す
- * - 議員ごとの賛否: 議会だよりの「議員の賛否」はまだ転記していない（votesTranscribed: false）
+ * - 議員ごとの賛否: 議会だよりの「議員の賛否」を写した hitachi/data/votes.json を、votes.ts で議案に付ける
+ *   （buildHitachiSessions の時点では、どの会期も votesTranscribed: false）
  */
 import results from "./data/results.json" with { type: "json" };
+import votes from "./data/votes.json" with { type: "json" };
+import { applyNewsletterVotes, type VotesData } from "./votes";
 import {
   HITACHI_RESULT_LABELS,
   type HitachiBill,
@@ -101,13 +104,18 @@ export function buildHitachiSessions(raw: readonly RawSession[]): HitachiSession
       sourceTitle: session.sourceTitle,
       attachments: session.attachments,
       votesTranscribed: false,
-      members: [],
       bills,
     };
   });
 }
 
-/** サイトに載せる日立市議会の会期（古い順） */
-export const HITACHI_SESSIONS: readonly HitachiSession[] = buildHitachiSessions(
-  results.sessions as RawSession[]
+const withVotes = applyNewsletterVotes(
+  buildHitachiSessions(results.sessions as RawSession[]),
+  votes as VotesData
 );
+
+/** 全議案を載せた号の表に行が無かった議案（build-csv.ts が知らせる） */
+export const MISSING_IN_FULL_VOTE_TABLES: readonly string[] = withVotes.missingInFullTables;
+
+/** サイトに載せる日立市議会の会期（古い順） */
+export const HITACHI_SESSIONS: readonly HitachiSession[] = withVotes.sessions;

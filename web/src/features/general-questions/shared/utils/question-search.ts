@@ -17,6 +17,11 @@ export interface QuestionSearchItem {
   sessionName: string;
   questionDate: string | null;
   order: number;
+  /** 会派代表質問（日立市）かどうか */
+  isRepresentative: boolean;
+  /** 順番が日ごとに数え直されている会期か（アンカーに使う） */
+  orderPerDay?: boolean;
+  dayIndex: number | null;
   memberName: string;
   /** 空白なしの氏名（現職なら議員ページのキーと同じ） */
   memberKey: string;
@@ -46,6 +51,9 @@ export function buildQuestionSearchItems(
     sessionName: record.sessionName,
     questionDate: record.questionDate,
     order: record.order,
+    isRepresentative: record.isRepresentative,
+    ...(record.orderPerDay ? { orderPerDay: true } : {}),
+    dayIndex: record.dayIndex,
     memberName: record.memberName,
     memberKey: compactMemberName(record.memberName),
     items: record.items,

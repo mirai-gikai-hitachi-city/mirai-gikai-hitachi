@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { routes } from "@/lib/routes";
 import {
+  AFFILIATION_LABEL,
   affiliationOf,
   type MemberProfile,
 } from "../../shared/data/member-profiles";
@@ -39,7 +40,10 @@ export function MemberCard({ memberKey, profile }: MemberCardProps) {
           <ChevronRight className="mt-4 h-4 w-4 shrink-0 text-mirai-text-muted" />
         </div>
         <p className="text-xs leading-[1.7] text-mirai-text-secondary">
-          党派・会派：{affiliationOf(profile) ?? NO_FACTION_LABEL}
+          {AFFILIATION_LABEL}：{affiliationOf(profile) ?? NO_FACTION_LABEL}
+          {profile.termCount && (
+            <span className="ml-2 inline-block">期別：{profile.termCount}</span>
+          )}
         </p>
         {profile.committees.length > 0 && (
           <p className="text-xs leading-[1.7] text-mirai-text-secondary">

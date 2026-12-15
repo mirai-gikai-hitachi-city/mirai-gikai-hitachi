@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildBillContent, buildCsvRows, buildMemberVotes, VOTES_NOT_YET_NOTE } from "./csv-rows";
-import { buildHitachiSessions, HITACHI_SESSIONS } from "./sessions";
+import { buildHitachiSessions, HITACHI_SESSIONS, MISSING_IN_FULL_VOTE_TABLES } from "./sessions";
 
 describe("HITACHI_SESSIONS", () => {
   it("会期キーは hitachi- で始まり、重ならない", () => {
@@ -21,9 +21,46 @@ describe("HITACHI_SESSIONS", () => {
   });
 
   it("賛否を転記していない会期の議案は、全会一致と言わない目印を持つ", () => {
-    const session = HITACHI_SESSIONS[0];
+    // 令和4年第1回臨時会: 第221集の表は第1回定例会だけが対象で、「全員が賛成」の文がかかるか分からない
+    const session = HITACHI_SESSIONS.find((s) => s.slug === "hitachi-r4-1-rinji")!;
     expect(session.votesTranscribed).toBe(false);
-    expect(buildMemberVotes(session, session.bills[0])?.notes).toEqual([VOTES_NOT_YET_NOTE]);
+    const votes = buildMemberVotes(session, session.bills[0]);
+    expect(votes?.entries).toEqual([]);
+    expect(votes?.notes[0]).toMatch(/^議員ごとの賛否は、まだ載せていません（日立市議会だより第221集/);
+  });
+
+  it("議会だよりの賛否: 令和4年第1回臨時会のほかは転記済みで、全議案を載せた号の会期は全議案に表がある", () => {
+    const notYet = HITACHI_SESSIONS.filter((s) => !s.votesTranscribed).map((s) => s.slug);
+    expect(notYet).toEqual(["hitachi-r4-1-rinji"]);
+    expect(MISSING_IN_FULL_VOTE_TABLES).toEqual([]);
+    // 第208集（平成31年第1回定例会）〜第216集（令和2年第4回定例会）は全議案を載せている
+    const r24 = HITACHI_SESSIONS.find((s) => s.slug === "hitachi-r2-4-teirei")!;
+    expect(r24.bills.every((b) => b.vote)).toBe(true);
+    expect(r24.bills.find((b) => b.billNumberLabel === "議案第128号")?.title).toContain("指定管理者");
+  });
+
+  it("賛否が分かれた議案は議員別の表、表に載らない議案は全員賛成（member_votes 無し）", () => {
+    const r83 = HITACHI_SESSIONS.find((s) => s.slug === "hitachi-r8-3-teirei")!;
+    const bill52 = r83.bills.find((b) => b.billNumberLabel === "議案第52号")!;
+    const votes = buildMemberVotes(r83, bill52)!;
+    expect(votes.entries).toHaveLength(24);
+    expect(votes.entries.find((e) => e.name === "小林真美子")?.vote).toBe("no");
+    expect(votes.entries.find((e) => e.name === "吉田修一")?.vote).toBe("not_voting");
+    expect(votes.notes[0]).toBe("出典は日立市議会だより第240集 3面「議員の賛否」");
+    const other = r83.bills.find((b) => b.billNumberLabel !== "議案第52号")!;
+    expect(buildMemberVotes(r83, other)).toBeNull();
+  });
+
+  it("否決された議案（令和7年第1回臨時会 議案第1号）にも議員別の表がある", () => {
+    const session = HITACHI_SESSIONS.find((s) => s.slug === "hitachi-r7-1-rinji")!;
+    const bill = session.bills.find((b) => b.billNumberLabel === "議案第1号")!;
+    expect(bill.resultLabel).toBe("原案否決");
+    const votes = buildMemberVotes(session, bill)!;
+    expect(votes.entries.filter((e) => e.vote === "yes")).toHaveLength(4);
+  });
+
+  it("まだ載せていない会期が無いときの既定の注記", () => {
+    expect(VOTES_NOT_YET_NOTE).toMatch(/^議員ごとの賛否は、まだ載せていません/);
   });
 
   it("本文の出典に市の議決結果のページが入る", () => {

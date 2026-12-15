@@ -1,0 +1,277 @@
+{
+  "source": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/index.html",
+  "note": "日立市議会だよりの各号のページと PDF（scrape-newsletters.ts が作る）。sessionNames は号のページの「今号は、…の内容を掲載しています」の文",
+  "issues": [
+    {
+      "issue": 208,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009870/1003768.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/768/gikaiho_208.pdf",
+      "sessionNames": [],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_003_768_gikaiho_208.pdf"
+    },
+    {
+      "issue": 209,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009870/1003767.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/767/gikaiho_209.pdf",
+      "sessionNames": [],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_003_767_gikaiho_209.pdf"
+    },
+    {
+      "issue": 210,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009870/1003766.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/766/gikaiho_210.pdf",
+      "sessionNames": [],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_003_766_gikaiho_210.pdf"
+    },
+    {
+      "issue": 211,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009870/1003765.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/765/gikaiho_211.pdf",
+      "sessionNames": [],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_003_765_gikaiho_211.pdf"
+    },
+    {
+      "issue": 212,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009870/1003764.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/764/gikaiho_212.pdf",
+      "sessionNames": [],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_003_764_gikaiho_212.pdf"
+    },
+    {
+      "issue": 213,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009869/1003763.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/763/gikaiho_213.pdf",
+      "sessionNames": [],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_003_763_gikaiho_213.pdf"
+    },
+    {
+      "issue": 214,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009869/1003762.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/762/gikaiho_214.pdf",
+      "sessionNames": [],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_003_762_gikaiho_214.pdf"
+    },
+    {
+      "issue": 215,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009869/1003761.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/761/gikaiho_215.pdf",
+      "sessionNames": [],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_003_761_gikaiho_215.pdf"
+    },
+    {
+      "issue": 216,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009869/1003760.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/760/gikaiho_216.pdf",
+      "sessionNames": [],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_003_760_gikaiho_216.pdf"
+    },
+    {
+      "issue": 217,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1009868/1003759.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/759/gikaiho_217.pdf",
+      "sessionNames": [],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_003_759_gikaiho_217.pdf"
+    },
+    {
+      "issue": 218,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1009868/1003758.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/758/gikaiho_218.pdf",
+      "sessionNames": [],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_003_758_gikaiho_218.pdf"
+    },
+    {
+      "issue": 219,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1009868/1003757.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/757/gikaiho_219.pdf",
+      "sessionNames": [],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_003_757_gikaiho_219.pdf"
+    },
+    {
+      "issue": 220,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1009868/1003756.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/756/gikaiho_220.pdf",
+      "sessionNames": [],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_003_756_gikaiho_220.pdf"
+    },
+    {
+      "issue": 221,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1009867/1003755.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/755/gikaiho_221.pdf",
+      "sessionNames": [
+        "令和4年第1回臨時会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_003_755_gikaiho_221.pdf"
+    },
+    {
+      "issue": 222,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1009867/1003754.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/754/gikaiho_222.pdf",
+      "sessionNames": [
+        "令和4年第2回定例会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_003_754_gikaiho_222.pdf"
+    },
+    {
+      "issue": 223,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1009867/1003753.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/753/gikaiho_223.pdf",
+      "sessionNames": [
+        "令和4年第3回定例会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_003_753_gikaiho_223.pdf"
+    },
+    {
+      "issue": 224,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1009867/1003752.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/752/gikaiho_224.pdf",
+      "sessionNames": [
+        "令和4年第4回定例会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_003_752_gikaiho_224.pdf"
+    },
+    {
+      "issue": 225,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1009866/1005029.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/005/029/gikaiho_225.pdf",
+      "sessionNames": [
+        "令和5年第1回定例会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_005_029_gikaiho_225.pdf"
+    },
+    {
+      "issue": 226,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1009866/1007821.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/007/821/gikaiho_226.pdf",
+      "sessionNames": [
+        "令和5年第1回臨時会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_007_821_gikaiho_226.pdf"
+    },
+    {
+      "issue": 227,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1009866/1007822.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/007/822/gikaiho_227.pdf",
+      "sessionNames": [
+        "令和5年第2回定例会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_007_822_gikaiho_227.pdf"
+    },
+    {
+      "issue": 228,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1009866/1007823.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/007/823/gikaiho_228.pdf",
+      "sessionNames": [
+        "令和5年第3回定例会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_007_823_gikaiho_228.pdf"
+    },
+    {
+      "issue": 229,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1009866/1011449.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/011/449/gikaiho_229.pdf",
+      "sessionNames": [
+        "令和5年第4回定例会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_011_449_gikaiho_229.pdf"
+    },
+    {
+      "issue": 230,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1012187/1012188.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/012/188/20240420_0002.pdf",
+      "sessionNames": [
+        "令和6年第1回定例会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_012_188_20240420_0002.pdf"
+    },
+    {
+      "issue": 231,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1012187/1013646.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/013/646/gikaiho_231.pdf",
+      "sessionNames": [
+        "令和6年第2回定例会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_013_646_gikaiho_231.pdf"
+    },
+    {
+      "issue": 232,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1012187/1014505.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/014/505/gikaidayori232.pdf",
+      "sessionNames": [
+        "令和6年第3回定例会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_014_505_gikaidayori232.pdf"
+    },
+    {
+      "issue": 233,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1012187/1015272.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/015/272/gikaidayori233.pdf",
+      "sessionNames": [
+        "令和6年第4回定例会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_015_272_gikaidayori233.pdf"
+    },
+    {
+      "issue": 234,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1016330/1016329.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/016/329/20250415_0001.pdf",
+      "sessionNames": [
+        "令和7年第1回臨時会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_016_329_20250415_0001.pdf"
+    },
+    {
+      "issue": 235,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1016330/1016981.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/016/981/gikaiho_235.pdf",
+      "sessionNames": [
+        "令和7年第2回臨時会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_016_981_gikaiho_235.pdf"
+    },
+    {
+      "issue": 236,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1016330/1017984.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/017/984/20251024_0001.pdf",
+      "sessionNames": [
+        "令和7年第3回定例会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_017_984_20251024_0001.pdf"
+    },
+    {
+      "issue": 237,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1016330/1018605.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/018/605/gikaiho_237.pdf",
+      "sessionNames": [
+        "令和7年第4回定例会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_018_605_gikaiho_237.pdf"
+    },
+    {
+      "issue": 238,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1019771/1019776.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/019/776/gikaiho_238.pdf",
+      "sessionNames": [
+        "令和8年第1回臨時会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_019_776_gikaiho_238.pdf"
+    },
+    {
+      "issue": 239,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1019771/1020580.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/020/580/20260724_0001.pdf",
+      "sessionNames": [
+        "令和8年第2回定例会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_020_580_20260724_0001.pdf"
+    },
+    {
+      "issue": 240,
+      "pageUrl": "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1019771/1021320.html",
+      "pdfUrl": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/021/320/20261021_0001.pdf",
+      "sessionNames": [
+        "令和8年第3回定例会"
+      ],
+      "pdfCacheFile": "www.city.hitachi.lg.jp__res_projects_default_project__page__001_021_320_20261021_0001.pdf"
+    }
+  ]
+}

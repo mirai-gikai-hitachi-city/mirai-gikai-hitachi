@@ -13,25 +13,41 @@ import { SourceBadge } from "@/features/sources/shared/components/source-badge";
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import {
+  AFFILIATION_LABEL,
+  AFFILIATION_NOTE,
+  COUNCIL_SEATS,
+  MEMBER_PROFILES,
   ROSTER_AS_OF,
+  ROSTER_LATER_UPDATES,
   ROSTER_SOURCES,
   VACANT_SEATS,
 } from "../../shared/data/member-profiles";
-import { NO_FACTION_LABEL } from "../../shared/utils/group-members";
 import {
   availableViews,
   type MemberListView,
   memberListHref,
 } from "../../shared/utils/member-list-href";
-import { CURRENT_TERM_ID } from "../../shared/utils/term-rosters";
+import { CURRENT_TERM_ID, TERM_ROSTERS } from "../../shared/utils/term-rosters";
 
 export type { MemberListView };
 
 const VIEWS: { view: MemberListView; label: string; verb: string }[] = [
   { view: "seat", label: "議席番号順", verb: "並べています" },
-  { view: "faction", label: "党派・会派ごと", verb: "まとめています" },
+  {
+    view: "faction",
+    label: `${AFFILIATION_LABEL}ごと`,
+    verb: "まとめています",
+  },
   { view: "committee", label: "所属委員会ごと", verb: "まとめています" },
 ];
+
+/** 名簿のある任期だけを選べるようにする（日立市版はまだ今の任期だけ） */
+const SELECTABLE_TERMS = COUNCIL_TERMS.filter((term) =>
+  TERM_ROSTERS.some((roster) => roster.id === term.id)
+);
+
+/** 欠員の人数（定数 − 現職） */
+const VACANCY_COUNT = COUNCIL_SEATS - Object.keys(MEMBER_PROFILES).length;
 
 const CHIP_CLASS =
   "inline-flex rounded-full border px-3 py-1.5 text-xs font-medium transition-colors";
@@ -77,30 +93,33 @@ export function MemberListShell({
           </h1>
         </div>
 
-        <nav aria-label="任期" className="mb-3">
-          <p className="mb-1.5 text-xs font-bold text-mirai-text-muted">
-            任期を選ぶ
-          </p>
-          <ul className="flex flex-wrap gap-2">
-            {COUNCIL_TERMS.map((term) => {
-              const current = term.id === termId;
-              return (
-                <li key={term.id}>
-                  <Link
-                    href={hrefForTerm(term.id) as Route}
-                    aria-current={current ? "page" : undefined}
-                    className={cn(
-                      CHIP_CLASS,
-                      current ? CHIP_CURRENT : CHIP_OTHER
-                    )}
-                  >
-                    {term.shortLabel}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+        {/* 選べる任期が1つしか無いときは、任期の切り替えを出さない */}
+        {SELECTABLE_TERMS.length > 1 && (
+          <nav aria-label="任期" className="mb-3">
+            <p className="mb-1.5 text-xs font-bold text-mirai-text-muted">
+              任期を選ぶ
+            </p>
+            <ul className="flex flex-wrap gap-2">
+              {SELECTABLE_TERMS.map((term) => {
+                const current = term.id === termId;
+                return (
+                  <li key={term.id}>
+                    <Link
+                      href={hrefForTerm(term.id) as Route}
+                      aria-current={current ? "page" : undefined}
+                      className={cn(
+                        CHIP_CLASS,
+                        current ? CHIP_CURRENT : CHIP_OTHER
+                      )}
+                    >
+                      {term.shortLabel}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        )}
 
         <nav aria-label="議員一覧の見せ方" className="mb-4">
           <p className="mb-1.5 text-xs font-bold text-mirai-text-muted">
@@ -150,13 +169,22 @@ export function MemberListShell({
             <>
               <p>
                 ※今の任期の議員を載せています（{ROSTER_AS_OF}
-                現在の公式名簿より）。前の任期の議員は、上の「任期を選ぶ」から見られます。議席
-                {VACANT_SEATS.join("番・")}番は欠員です。
+                現在の公式名簿より）。
+                {SELECTABLE_TERMS.length > 1
+                  ? "前の任期の議員は、上の「任期を選ぶ」から見られます。"
+                  : "前の任期の議員は、まだ載せていません。"}
+                {VACANT_SEATS.length > 0
+                  ? `議席${VACANT_SEATS.join("番・")}番は欠員です。`
+                  : VACANCY_COUNT > 0
+                    ? `定数${COUNCIL_SEATS}のうち欠員は${VACANCY_COUNT}人です。`
+                    : ""}
               </p>
               <p>
-                ※氏名・ふりがな・党派・会派・役職・所属委員会は公式名簿のとおりです。党派・会派は名簿の「党派「所属会派」」の欄で、空欄の議員は「
-                {NO_FACTION_LABEL}」としています。
+                ※氏名・ふりがな・{AFFILIATION_LABEL}
+                ・役職・所属委員会は公式名簿のとおりです。{ROSTER_LATER_UPDATES}
+                。
               </p>
+              <p>※{AFFILIATION_NOTE}</p>
             </>
           ) : (
             <p>
@@ -164,7 +192,7 @@ export function MemberListShell({
             </p>
           )}
           <p>
-            ※賛否が分かれた議案での賛否と一般質問は、議員ごとのページで確認できます。
+            ※賛否が分かれた議案での賛否は、議員ごとのページで確認できます（議会だよりから順に載せています）。一般質問・会派代表質問も、議員ごとのページで確認できます。
           </p>
           {isCurrent && (
             <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">

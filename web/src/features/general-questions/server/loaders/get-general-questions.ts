@@ -5,14 +5,8 @@ import { cache } from "react";
 import { getCommitteeMeetingListItems } from "@/features/committees/server/loaders/get-committee-meeting-list-items";
 import { getAllDietSessions } from "@/features/diet-sessions/server/loaders/get-all-diet-sessions";
 import { getMemberNameSet } from "@/features/members/server/loaders/get-member-vote-data";
-import { AI_QUESTION_SUMMARIES } from "../../shared/data/general-questions-ai-summaries";
-import { GENERAL_QUESTIONS } from "../../shared/data/general-questions-data";
-import { DAYORI_QUESTION_SUMMARIES } from "../../shared/data/general-questions-dayori";
-import { withDayoriItems } from "../../shared/data/general-questions-dayori-items";
-import { DAYORI_ENTRY_TOPICS } from "../../shared/data/general-questions-dayori-topics";
-import { withItemFixes } from "../../shared/data/general-questions-item-fixes";
-import { MINUTES_GENERAL_QUESTIONS } from "../../shared/data/general-questions-minutes";
-import { PENDING_GENERAL_QUESTIONS } from "../../shared/data/general-questions-pending";
+import { HITACHI_GENERAL_QUESTIONS } from "../../shared/data/hitachi-general-questions";
+import { HITACHI_DAYORI_QUESTION_SUMMARIES } from "../../shared/data/hitachi-general-questions-dayori";
 import {
   groupQuestionsBySession,
   type QuestionSessionGroup,
@@ -40,32 +34,19 @@ export interface QuestionLinkContext extends MemberLinkContext {
 }
 
 /**
- * 一般質問の全記録。会議録検索システムから自動生成した記録に、まだそこに載っていない会期の
- * 手で起こした記録（通告一覧の PDF から）と、通告が公開されていない時期（平成26年8月まで）に
- * 会議録から起こした記録を足す。同じ会期が自動生成のほうに入ったら、そちらを使う。
- * 議会だよりの「問」「答」を写したものがあれば、id で合わせる。
- * 題は通告を優先する。通告の誤りを直したもの、通告の無い時期に議会だよりの見出しにそろえたものがあれば差し替える
+ * 一般質問・会派代表質問の全記録（日立市。令和元年〜）。
+ * 市の公式サイトの表と発言通告一覧、本会議の録画のサイトから自動生成した記録
+ * （packages/seed/hitachi/scrape-questions.ts）に、議会だよりの「問」「答」を写したものがあれば id で合わせる。
+ *
+ * 笠間市のデータ（general-questions-data.ts など）は消さずに残しているが、日立市版では読み込まない。
+ * 笠間市にしかない仕組み（通告の公開が無い時期を会議録・議会だよりで補ったもの、AI による要約、
+ * 議会だよりの問と答の題への振り分け）は、日立市では材料が無いので使わない
  */
-const SCRAPED_SESSION_KEYS = new Set(
-  GENERAL_QUESTIONS.map((r) => r.sessionKey)
-);
-const ALL_GENERAL_QUESTIONS: readonly GeneralQuestionRecord[] = [
-  ...PENDING_GENERAL_QUESTIONS.filter(
-    (record) => !SCRAPED_SESSION_KEYS.has(record.sessionKey)
-  ),
-  ...GENERAL_QUESTIONS,
-  ...MINUTES_GENERAL_QUESTIONS,
-].map((record) => {
-  const dayoriSummary = DAYORI_QUESTION_SUMMARIES[record.id];
-  const minutesSummary = AI_QUESTION_SUMMARIES[record.id];
-  const dayoriEntryTopics = DAYORI_ENTRY_TOPICS[record.id];
-  return {
-    ...withDayoriItems(withItemFixes(record)),
-    ...(dayoriSummary ? { dayoriSummary } : {}),
-    ...(dayoriSummary && dayoriEntryTopics ? { dayoriEntryTopics } : {}),
-    ...(minutesSummary ? { minutesSummary } : {}),
-  };
-});
+const ALL_GENERAL_QUESTIONS: readonly GeneralQuestionRecord[] =
+  HITACHI_GENERAL_QUESTIONS.map((record) => {
+    const dayoriSummary = HITACHI_DAYORI_QUESTION_SUMMARIES[record.id];
+    return dayoriSummary ? { ...record, dayoriSummary } : record;
+  });
 
 /** 一般質問の全記録（公式サイトから作った静的データ） */
 export function getAllGeneralQuestions(): readonly GeneralQuestionRecord[] {

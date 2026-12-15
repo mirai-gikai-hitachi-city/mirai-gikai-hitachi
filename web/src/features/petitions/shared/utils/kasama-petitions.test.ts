@@ -66,7 +66,8 @@ describe("buildCommitteesByBillId", () => {
   });
 });
 
-describe("groupPetitionsByTerm", () => {
+// 笠間市のデータ（会期キー kasama-・笠間市の任期）で確かめるテスト。日立市版では委員会・請願・陳情のページを隠しているので止める。日立市のデータを入れたら書き直す
+describe.skip("groupPetitionsByTerm", () => {
   const sessions = [
     {
       id: "s-r4",

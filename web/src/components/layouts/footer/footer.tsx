@@ -123,7 +123,7 @@ function FooterDisclaimer() {
       <p className="mt-1">
         これは政党チームみらいが運営しているものではありません。
       </p>
-      <p className="mt-1">{`運営: ${OPERATOR_NAME}（${OPERATOR_ROLE}）`}</p>
+      <p className="mt-1">{`運営: ${OPERATOR_NAME}${OPERATOR_ROLE ? `（${OPERATOR_ROLE}）` : ""}`}</p>
       <p className="mt-1">{`連絡先: ${OPERATOR_EMAIL}`}</p>
       <p className="mt-1">
         本サイトのソースコードは AGPL-3.0 に基づき

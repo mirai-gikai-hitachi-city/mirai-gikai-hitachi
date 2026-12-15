@@ -131,7 +131,7 @@ export async function GET(request: Request) {
           width: 1140,
           height: 560,
           borderRadius: 30,
-          backgroundColor: "#4a7f1c",
+          backgroundColor: "#1f5f99",
           padding: 6,
           position: "relative",
         }}
@@ -171,7 +171,7 @@ export async function GET(request: Request) {
               maxHeight: OG_BILL_NAME_MAX_HEIGHT,
               fontSize: 32,
               fontWeight: 800,
-              color: "#356012",
+              color: "#154573",
               lineHeight: 1.5,
               overflow: "hidden",
               wordBreak: "break-all",
@@ -196,7 +196,7 @@ export async function GET(request: Request) {
             paddingBottom: 10,
             borderBottomLeftRadius: 30,
             borderTopRightRadius: 30,
-            backgroundColor: "#4a7f1c",
+            backgroundColor: "#1f5f99",
           }}
         >
           <span

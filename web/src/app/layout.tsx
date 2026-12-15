@@ -78,7 +78,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#7fc247",
+  themeColor: "#4f97d4",
 };
 
 const websiteJsonLd = {
@@ -113,7 +113,7 @@ export default function RootLayout({
       <body
         className={`${notoSansJP.variable} ${notoSerifJP.variable} font-sans antialiased bg-background`}
       >
-        <NextTopLoader showSpinner={false} color="#4a7f1c" />
+        <NextTopLoader showSpinner={false} color="#1f5f99" />
         <JsonLd data={websiteJsonLd} />
         {children}
         <Analytics />

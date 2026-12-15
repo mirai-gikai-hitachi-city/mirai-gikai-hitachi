@@ -2,24 +2,14 @@ import { describe, expect, it } from "vitest";
 import { buildSessionSummaryBreadcrumbItems } from "./session-breadcrumb";
 
 describe("buildSessionSummaryBreadcrumbItems", () => {
-  it("任期ごとのまとめと、その会期の任期を挟んだ 4 段にする", () => {
+  // 日立市版は任期ごとのまとめ（/sessions）を隠しているので、会期一覧を挟む 3 段にする
+  it("任期ごとのまとめを隠しているときは、会期一覧を挟む", () => {
     expect(
-      buildSessionSummaryBreadcrumbItems("令和8年第3回定例会", "2026-09-01")
+      buildSessionSummaryBreadcrumbItems("令和8年第3回定例会", "2026-09-03")
     ).toEqual([
       { label: "TOP", href: "/" },
-      { label: "任期ごとのまとめ", href: "/sessions" },
-      { label: "今の任期（令和4年12月〜）", href: "/sessions/terms/2022-12" },
+      { label: "会期一覧", href: "/archive" },
       { label: "令和8年第3回定例会のまとめ" },
-    ]);
-  });
-
-  it("任期の表に無い日付なら任期を挟まない", () => {
-    expect(
-      buildSessionSummaryBreadcrumbItems("合併前の会期", "2005-06-01")
-    ).toEqual([
-      { label: "TOP", href: "/" },
-      { label: "任期ごとのまとめ", href: "/sessions" },
-      { label: "合併前の会期のまとめ" },
     ]);
   });
 });

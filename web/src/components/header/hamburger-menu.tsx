@@ -22,6 +22,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { isVisibleHref } from "@/config/site-sections";
 import { routes, SESSION_ARCHIVE_LABEL } from "@/lib/routes";
 import { RubyToggle } from "@/lib/rubyful";
 import { COUNCIL_GUIDE_NAV_LINKS } from "./council-guide-nav-links";
@@ -42,7 +43,7 @@ type NavGroup = {
  * ヘッダーのメニューと同じ順（そもそもを知るページ → くわしく調べるページ）に並べる。
  * ホームとかさま議会ノートとはは、見出し無しで最初と最後に置く（2026-12-06 運営者の依頼）
  */
-const NAV_GROUPS: NavGroup[] = [
+const ALL_NAV_GROUPS: NavGroup[] = [
   {
     heading: null,
     links: [{ label: "ホーム", href: routes.home(), icon: Home }],
@@ -82,6 +83,12 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
 ];
+
+/** 日立市のデータが無く隠しているページ（site-sections.ts）を外し、空になった見出しも出さない */
+const NAV_GROUPS: NavGroup[] = ALL_NAV_GROUPS.map((group) => ({
+  ...group,
+  links: group.links.filter((link) => isVisibleHref(link.href)),
+})).filter((group) => group.links.length > 0);
 
 type InfoLinkItem = {
   label: string;

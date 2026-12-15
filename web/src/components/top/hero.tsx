@@ -13,7 +13,7 @@ export function Hero({ sessions }: { sessions: HeaderSessionLink[] }) {
       {/* md未満は固定ヘッダー（TOPではボタン行を隠して1段）に見出しが隠れないよう
           ヘッダー高ぶんの上余白を確保する。md以上はmain-layoutのmtが効く */}
       <div className="relative overflow-hidden pt-24 pb-12 md:pt-14 md:pb-16">
-        {/* 丘の連なりの背景画像（装飾）。空の部分が見出しの後ろに来るよう上端にそろえる */}
+        {/* 海の波の背景画像（装飾）。空の部分が見出しの後ろに来るよう上端にそろえる */}
         <Image
           src="/img/hero_background.png"
           alt=""
@@ -27,11 +27,8 @@ export function Hero({ sessions }: { sessions: HeaderSessionLink[] }) {
           <div className="relative flex flex-col gap-6">
             {/* 文節単位のinline-blockで、拡大フォント環境でも語の途中で折り返さないようにする */}
             <h1 className="font-bold text-2xl md:text-3xl leading-relaxed text-mirai-text">
-              <span className="inline-block">合併から20年。</span>
-              <br />
               <span className="inline-block">{COUNCIL_NAME}の</span>
-              <span className="inline-block">20年分の情報を</span>
-              <span className="inline-block">詰め込みました。</span>
+              <span className="inline-block">令和元年からの議案を、</span>
               <br />
               <span className="inline-block">できるだけ</span>
               <span className="inline-block">見やすく整理し、</span>

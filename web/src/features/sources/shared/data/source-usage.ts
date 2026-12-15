@@ -1,4 +1,4 @@
-import { routes, SESSION_ARCHIVE_LABEL } from "@/lib/routes";
+import { routes } from "@/lib/routes";
 
 /** サイトのどこで何に使っているか */
 export interface SourceUsage {
@@ -18,44 +18,39 @@ export interface SourceOrigin {
 
 export const SOURCE_USAGES: readonly SourceUsage[] = [
   {
-    material: "かさま市議会だより",
-    usedFor: "議案の番号・件名・審議結果・議決日、議員別の賛否",
-    page: { label: SESSION_ARCHIVE_LABEL, href: routes.sessionArchive() },
+    material: "日立市議会「議案等の議決結果」",
+    usedFor: "議案の番号・件名・議決結果・議決日",
+    page: { label: "会期一覧", href: routes.archive() },
+  },
+  {
+    material: "日立市議会だより",
+    usedFor: "議員別の賛否（賛否が分かれた議案）",
   },
   {
     material: "本会議の会議録",
-    usedFor: "議案の解説（提案理由・討論・採決の人数）",
-  },
-  {
-    material: "委員会の記録",
-    usedFor: "議案の解説（委員会での審査・質疑）",
-  },
-  {
-    material: "一般質問通告",
-    usedFor: "一般質問の質問者・質問事項、会議録と録画へのリンク",
-    page: { label: "一般質問", href: routes.questions() },
+    usedFor: "議案の解説（提案理由・討論）",
   },
 ];
 
 export const SOURCE_ORIGINS: readonly SourceOrigin[] = [
   {
-    label: "笠間市議会（笠間市公式サイト）",
-    url: "https://www.city.kasama.lg.jp/page/dir000033.html",
+    label: "日立市議会（日立市公式ウェブサイト）",
+    url: "https://www.city.hitachi.lg.jp/gikai/index.html",
   },
   {
-    label: "かさま市議会だより",
-    url: "https://www.city.kasama.lg.jp/page/dir000035.html",
+    label: "日立市議会 議案等の議決結果",
+    url: "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003722/index.html",
   },
   {
-    label: "笠間市議会 会議録",
-    url: "https://www.city.kasama.lg.jp/page/dir000042.html",
+    label: "日立市議会だより",
+    url: "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/index.html",
   },
   {
-    label: "笠間市議会 一般質問通告",
-    url: "http://kasama.gijiroku.com/g07_Shitsumon.asp",
+    label: "日立市議会 会議録",
+    url: "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/",
   },
   {
-    label: "笠間市議会 委員会記録",
-    url: "https://www.city.kasama.lg.jp/page/dir014589.html",
+    label: "日立市議会 本会議録画",
+    url: "https://hitachi-city.stream.jfit.co.jp/",
   },
 ];

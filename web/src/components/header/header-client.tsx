@@ -24,6 +24,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { isVisibleHref } from "@/config/site-sections";
 import { InterviewHeaderActions } from "@/features/interview-session/client/components/interview-header-actions";
 import { isInterviewPage } from "@/lib/page-layout-utils";
 import { routes, SESSION_ARCHIVE_LABEL } from "@/lib/routes";
@@ -62,7 +63,7 @@ const MAIN_NAV_LINKS: NavLinkItem[] = [
     icon: Landmark,
     withSessionMenu: true,
   },
-];
+].filter((link) => isVisibleHref(link.href));
 
 type NavCategory = {
   label: string;
@@ -71,18 +72,21 @@ type NavCategory = {
   items: NavLinkItem[];
 };
 
-// 大分類2つ。PCはカーソルを合わせると、スマホは押すと中分類が開く
-const NAV_CATEGORIES: NavCategory[] = [
-  {
-    label: "そもそもを知るページ",
-    icon: BookOpen,
-    items: COUNCIL_GUIDE_NAV_LINKS,
-  },
-  {
-    label: "くわしく調べるページ",
-    items: MAIN_NAV_LINKS,
-  },
-];
+// 大分類2つ。PCはカーソルを合わせると、スマホは押すと中分類が開く。
+// 中身が全部隠れている（site-sections.ts）大分類は出さない
+const NAV_CATEGORIES: NavCategory[] = (
+  [
+    {
+      label: "そもそもを知るページ",
+      icon: BookOpen,
+      items: COUNCIL_GUIDE_NAV_LINKS,
+    },
+    {
+      label: "くわしく調べるページ",
+      items: MAIN_NAV_LINKS,
+    },
+  ] satisfies NavCategory[]
+).filter((category) => category.items.length > 0);
 
 const DESKTOP_LINK_CLASS =
   "flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2 text-[13px] font-medium text-mirai-text transition-colors hover:bg-muted/50 xl:px-3 xl:text-sm";

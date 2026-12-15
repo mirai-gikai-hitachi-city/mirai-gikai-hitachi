@@ -1,5 +1,6 @@
 import type { Route } from "next";
 import Link from "next/link";
+import { isVisibleHref } from "@/config/site-sections";
 import { routes, SESSION_ARCHIVE_LABEL } from "@/lib/routes";
 import { OPERATOR_NAME } from "@/lib/seo/operator-json-ld";
 
@@ -25,7 +26,7 @@ const links: FooterLinkItem[] = [
     label: "プライバシーポリシー",
     href: routes.privacy(),
   },
-];
+].filter((link) => isVisibleHref(link.href));
 
 /**
  * デスクトップメニュー: フッターリンク（サイドバー内）

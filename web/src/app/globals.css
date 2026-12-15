@@ -145,8 +145,8 @@
   --color-mirai-progress-fill: #9bd4b5;
 
   /* グラフの積み上げ棒で、注目する部分（bg-primary）の残りを塗る明るい段
-     （キーカラーを明るくした #7fc247）。白地に対して約2.2:1。値は必ず文字でも並べる */
-  --color-mirai-chart-remainder: #7fc247;
+     （キーカラーを明るくした #4f97d4）。白地に対して約2.2:1。値は必ず文字でも並べる */
+  --color-mirai-chart-remainder: #4f97d4;
 
   /* BillCover背景（議案カード用の動的カバー）: カテゴリ系統 × 濃淡3段階。
      キーカラーを薄めた緑（トークン名は terracotta のまま）を含む、彩度を抑えた薄い色面（フラット）。
@@ -188,8 +188,8 @@
 }
 
 :root {
-  /* 角丸は8px基調（DADSを踏襲）、背景は白、キーカラーは緑
-     （primary は白地で4.8:1、primary-accent は7.4:1） */
+  /* 角丸は8px基調（DADSを踏襲）、背景は白、キーカラーは海の青（日立市版）
+     （primary は白地で約6.9:1、primary-accent は約10:1） */
   --radius: 0.5rem;
   --background: #ffffff;
   --foreground: #231f1c;
@@ -197,10 +197,10 @@
   --card-foreground: #231f1c;
   --popover: oklch(1 0 0);
   --popover-foreground: #231f1c;
-  --primary: #4a7f1c;
-  --primary-accent: #356012;
-  --mirai-gradient-start: #96d958;
-  --mirai-gradient-end: #e1f7b7;
+  --primary: #1f5f99;
+  --primary-accent: #154573;
+  --mirai-gradient-start: #6aaee6;
+  --mirai-gradient-end: #dcedfb;
   --primary-foreground: oklch(0.985 0 0);
   --secondary: #f6f2ed;
   --secondary-foreground: #2e2925;

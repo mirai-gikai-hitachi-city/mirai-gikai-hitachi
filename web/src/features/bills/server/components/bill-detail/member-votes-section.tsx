@@ -50,7 +50,7 @@ function UnanimousVotesBody() {
         </summary>
         <div className="mt-2 space-y-2">
           <p>
-            ※会議録では異議なく議決されています（欠席した議員がいる場合があります）。議会だよりに議員別の賛否が載るのは、賛否が分かれた議案だけです（平成28年12月発行の第44号から）
+            ※会議録では異議なく議決されています（欠席した議員がいる場合があります）。
           </p>
           <p>
             出典: {NEWSLETTER_NAME}、{COUNCIL_NAME} 会議録
@@ -62,7 +62,7 @@ function UnanimousVotesBody() {
 }
 
 /**
- * 議員ごとの賛否の記録が無い議案の表示（平成28年12月より前の起立採決、無記名投票など）。
+ * 議員ごとの賛否の記録が無い議案の表示（まだ転記していない議案、起立採決、無記名投票など）。
  * 理由は seed が議案ごとに notes へ入れた文をそのまま出す
  */
 function UnrecordedVotesBody({ notes }: { notes: string[] }) {
@@ -73,9 +73,6 @@ function UnrecordedVotesBody({ notes }: { notes: string[] }) {
           {note}
         </p>
       ))}
-      <p className="mt-4 text-xs text-mirai-text-note">
-        ※議会だよりに議員別の賛否が載るのは、平成28年12月発行の第44号からです。それより前の本会議は起立による採決で、議会だより・会議録のどちらにも議員ごとの賛否や人数の記録がありません
-      </p>
     </>
   );
 }

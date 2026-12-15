@@ -52,7 +52,7 @@ describe("buildBillSourceRefs", () => {
     ]);
     expect(refs[1].scope).toContain("解説");
     expect(refs[1].href).toBe(
-      "https://www.city.kasama.lg.jp/page/dir000042.html"
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/"
     );
   });
 

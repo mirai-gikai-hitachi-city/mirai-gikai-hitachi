@@ -2,62 +2,51 @@ import type { GeneralQuestionRecord } from "@mirai-gikai/shared/council/types";
 import { escapeRegExp, MUNICIPALITY } from "@mirai-gikai/shared/municipality";
 
 /**
- * 笠間市議会議員の任期。一般選挙で12月24日から4年。
- * 定例会は12月23日より前に終わるので、会期の年だけで任期が決まる
- * （例: 令和4年第4回定例会は令和4年11月で、令和4年12月23日までの任期に入る）
+ * 日立市議会議員の任期。4月の一般選挙の後、5月1日から4年（4月30日まで）。
+ * 出典: 日立市議会議員名簿（https://www.city.hitachi.lg.jp/gikai/shigikai/1003703.html）の
+ * 「任期 令和5年5月1日〜令和9年4月30日」。前の任期は一般選挙の日（H27.4.26・H31.4.21）から数えた
  */
 export interface CouncilTerm {
-  /** 任期の id（member-terms.ts の期の id と同じ。例: "2018-12"、在任特例は "2006-03"） */
+  /** 任期の id（任期が始まった年と月。例: "2023-05"） */
   id: string;
-  /** 任期が終わる年（西暦）。この年の12月23日まで */
+  /** 任期が終わる年（西暦）。この年の4月30日まで */
   endYear: number;
+  /** 任期の初日（YYYY-MM-DD） */
+  startDate: string;
+  /** 任期の最終日（YYYY-MM-DD） */
+  endDate: string;
   /** 見出しに使う名前 */
   label: string;
   /** 一覧のカードなど、狭いところに使う短い名前 */
   shortLabel: string;
-  /** 任期が始まった年（4年より短い任期だけ書く。省略時は endYear の3年前） */
-  firstYear?: number;
 }
 
 /** 新しい順 */
 export const COUNCIL_TERMS: readonly CouncilTerm[] = [
   {
-    id: "2022-12",
-    endYear: 2026,
-    label: "今の任期（令和4年12月〜）",
+    id: "2023-05",
+    endYear: 2027,
+    startDate: "2023-05-01",
+    endDate: "2027-04-30",
+    label: "今の任期（令和5年5月〜）",
     shortLabel: "今の任期",
   },
   {
-    id: "2018-12",
-    endYear: 2022,
-    label: "平成30年12月〜令和4年12月の任期",
-    shortLabel: "平成30〜令和4年",
+    id: "2019-05",
+    endYear: 2023,
+    startDate: "2019-05-01",
+    endDate: "2023-04-30",
+    label: "令和元年5月〜令和5年4月の任期",
+    shortLabel: "令和元〜5年",
   },
+  // 平成31年第1回定例会（3月）だけがこの任期。サイトに載せているのは令和元年からの議案と、この1会期
   {
-    id: "2014-12",
-    endYear: 2018,
-    label: "平成26年12月〜平成30年12月の任期",
-    shortLabel: "平成26〜30年",
-  },
-  {
-    id: "2010-12",
-    endYear: 2014,
-    label: "平成22年12月〜平成26年12月の任期",
-    shortLabel: "平成22〜26年",
-  },
-  {
-    id: "2006-12",
-    endYear: 2010,
-    label: "平成18年12月〜平成22年12月の任期",
-    shortLabel: "平成18〜22年",
-  },
-  // 平成18年3月19日の合併から、旧1市2町の議員がそのまま在任（在任特例）。11月17日に自主解散し、12月24日に一般選挙
-  {
-    id: "2006-03",
-    endYear: 2006,
-    label: "合併〜平成18年11月（在任特例）",
-    shortLabel: "平成18年（合併直後）",
-    firstYear: 2006,
+    id: "2015-05",
+    endYear: 2019,
+    startDate: "2015-05-01",
+    endDate: "2019-04-30",
+    label: "平成27年5月〜平成31年4月の任期",
+    shortLabel: "平成27〜31年",
   },
 ];
 
@@ -66,45 +55,50 @@ export function getCouncilTermById(id: string): CouncilTerm | null {
   return COUNCIL_TERMS.find((term) => term.id === id) ?? null;
 }
 
-/** 会期キーの頭（kasama- など）は有っても無くてもよい */
-const SESSION_KEY_YEAR_PATTERN = new RegExp(
-  `^(?:${escapeRegExp(MUNICIPALITY.sessionKeyPrefix)}-)?([hr])(\\d+)-`
+/** 会期キーの頭（hitachi- など）は有っても無くてもよい */
+const SESSION_KEY_PATTERN = new RegExp(
+  `^(?:${escapeRegExp(MUNICIPALITY.sessionKeyPrefix)}-)?([hr])(\\d+)-(\\d+)(?:-(teirei|rinji))?`
 );
 
 /**
- * 会期のキー（"kasama-r8-3-teirei"、"h26-3" など）の元号の年を西暦にする。
+ * 会期のキー（"hitachi-r8-3-teirei"、"h26-3" など）の元号の年を西暦にする。
  * 読めなければ null
  */
 export function sessionKeyYear(sessionKey: string): number | null {
-  const m = sessionKey.match(SESSION_KEY_YEAR_PATTERN);
+  const m = sessionKey.match(SESSION_KEY_PATTERN);
   if (!m) return null;
   const year = Number(m[2]);
   return m[1] === "r" ? 2018 + year : 1988 + year;
 }
 
-/** その年の1月1日〜12月23日が入る任期。表に無ければ null */
-function termForYear(year: number): CouncilTerm | null {
-  return (
-    COUNCIL_TERMS.find(
-      (term) =>
-        term.endYear >= year && year >= (term.firstYear ?? term.endYear - 3)
-    ) ?? null
-  );
+/**
+ * 会期のキーから、その会期のおおよその日付を作る（任期を決めるためだけに使う）。
+ * 日立市の定例会は第1回が3月、第2回が6月、第3回が9月、第4回が12月。
+ * 臨時会は月が分からないので年の半ば（改選の年は、5月の臨時会が新しい任期になる）
+ */
+function approximateSessionDate(sessionKey: string): string | null {
+  const m = sessionKey.match(SESSION_KEY_PATTERN);
+  const year = sessionKeyYear(sessionKey);
+  if (!m || year === null) return null;
+  const month = m[4] === "rinji" ? 7 : Math.min(Number(m[3]) * 3, 12);
+  return `${year}-${String(month).padStart(2, "0")}-01`;
 }
 
 /** 会期のキーが入る任期。表に無い年なら null */
 export function termForSessionKey(sessionKey: string): CouncilTerm | null {
-  const year = sessionKeyYear(sessionKey);
-  return year === null ? null : termForYear(year);
+  const date = approximateSessionDate(sessionKey);
+  return date === null ? null : termForDate(date);
 }
 
-/**
- * 日付（YYYY-MM-DD）が入る任期。12月24日以降は次の任期になる。表に無ければ null
- */
+/** 日付（YYYY-MM-DD）が入る任期。表に無ければ null */
 export function termForDate(date: string): CouncilTerm | null {
-  const year = Number(date.slice(0, 4));
-  if (!Number.isFinite(year)) return null;
-  return termForYear(date.slice(5) >= "12-24" ? year + 1 : year);
+  if (!/^\d{4}-\d{2}-\d{2}/.test(date)) return null;
+  const day = date.slice(0, 10);
+  return (
+    COUNCIL_TERMS.find(
+      (term) => term.startDate <= day && day <= term.endDate
+    ) ?? null
+  );
 }
 
 export interface TermGroup<T> {

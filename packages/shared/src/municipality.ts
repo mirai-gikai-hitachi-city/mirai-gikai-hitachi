@@ -15,44 +15,47 @@ export const MUNICIPALITY = {
   /** 都道府県 */
   prefecture: "茨城県",
   /** 市町村名（例: 笠間市） */
-  cityName: "笠間市",
+  cityName: "日立市",
   /** 議会の名前（例: 笠間市議会） */
-  councilName: "笠間市議会",
+  councilName: "日立市議会",
   /** 公式サイトの呼び方（出典の表示に使う） */
-  officialSiteName: "笠間市公式サイト",
+  officialSiteName: "日立市公式ウェブサイト",
   /** 公式サイトのトップページ */
-  officialSiteUrl: "https://www.city.kasama.lg.jp/",
+  officialSiteUrl: "https://www.city.hitachi.lg.jp/",
   /** 議会だよりの名前 */
-  newsletterName: "かさま市議会だより",
+  newsletterName: "日立市議会だより",
   /** 会議録 */
   minutes: {
     /** 会議録の呼び方 */
-    systemName: "笠間市議会 会議録",
+    systemName: "日立市議会 会議録",
     /** 会議録（検索システム）のトップページ */
-    topUrl: "https://www.city.kasama.lg.jp/page/dir000042.html",
+    topUrl: "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/",
   },
   /** 本会議中継 */
   broadcast: {
-    /** 中継の呼び方 */
-    name: "笠間市議会の本会議中継",
-    url: "http://kasama.gijiroku.com/",
+    /** 中継の呼び方（日立市は生中継が無く、録画の配信） */
+    name: "日立市議会の本会議録画",
+    url: "https://hitachi-city.stream.jfit.co.jp/",
   },
   /**
-   * 会期キーの頭に付ける文字（例: kasama-r8-3-teirei の kasama）。
+   * 会期キーの頭に付ける文字（例: hitachi-r8-3-teirei の hitachi）。
    * seed のデータ取り込みで付けている値と揃える
    */
-  sessionKeyPrefix: "kasama",
+  sessionKeyPrefix: "hitachi",
 } as const;
 
 /** サイト */
 export const SITE = {
   /** サイト名（ページの題名の後ろ、共有時の siteName、管理画面の名前） */
-  name: "かさま議会ノート",
+  name: "ひたち議会ノート",
   /** トップページの題名の後半（「サイト名｜ここ」の形で使う） */
   tagline: `${MUNICIPALITY.councilName}のことを説明`,
   /** サイト共通の説明（共有・検索結果・manifest） */
   description: `${MUNICIPALITY.councilName}に提出された議案・予算・条例などを、AIが解説します。`,
-  /** 本サイトの改変後ソースコード（AGPL-3.0 に基づく公開先） */
+  /**
+   * 本サイトの改変後ソースコード（AGPL-3.0 に基づく公開先）
+   * TODO(日立市版): 日立市版のリポジトリを GitHub に作ったら、その URL に替える（公開前に必須）
+   */
   sourceCodeUrl: "https://github.com/mirai-gikai-kasama-city/mirai-gikai-kasama",
 } as const;
 
@@ -62,8 +65,11 @@ export const OPERATOR = {
   name: "すがのゆういち",
   /** 氏名（漢字と読み）。画面右下に常に出す連絡先の枠で使う */
   fullName: "菅野裕一（すがのゆういち）",
-  /** 立場。サイトを見る人が判断できるよう、フッターとサイトの説明に表示する */
-  role: "笠間市議会議員一般選挙の候補者",
+  /**
+   * 立場。サイトを見る人が判断できるよう、フッターとサイトの説明に表示する。
+   * 日立市版では載せない（null）。運営者の判断（2026-12-15）
+   */
+  role: null as string | null,
   /** 連絡先 */
   email: "yuichi.sugano.ksm@gmail.com",
 } as const;

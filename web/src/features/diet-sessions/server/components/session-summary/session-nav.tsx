@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
+import { isVisibleHref } from "@/config/site-sections";
 import { routes } from "@/lib/routes";
 import type { AdjacentSessions } from "../../../shared/utils/session-summary";
 
@@ -11,11 +12,14 @@ interface SessionNavProps {
 /**
  * 会期まとめページ下部のナビゲーション。
  * start_date順で隣接する会期のまとめページへのリンク（存在する場合のみ）に加え、
- * 常に会期一覧ページ（/sessions）へのリンクを表示する
+ * 会期一覧へのリンクを表示する（/sessions を隠している版では、議案の会期一覧 /archive へ）
  */
 export function SessionNav({ adjacent }: SessionNavProps) {
   const { previous, next } = adjacent;
   const hasAdjacent = previous !== null || next !== null;
+  const sessionListHref = isVisibleHref(routes.sessionArchive())
+    ? routes.sessionArchive()
+    : routes.archive();
 
   return (
     <nav className="flex flex-col gap-4 border-t border-mirai-border pt-6 text-sm font-medium text-mirai-text">
@@ -46,7 +50,7 @@ export function SessionNav({ adjacent }: SessionNavProps) {
         </div>
       )}
       <Link
-        href={routes.sessionArchive() as Route}
+        href={sessionListHref as Route}
         className="inline-flex items-center justify-center gap-1 text-primary-accent hover:underline"
       >
         会期一覧へ

@@ -35,7 +35,7 @@ describe("createShareMessage", () => {
       } as BillWithContent["bill_content"],
     };
     expect(createShareMessage(bill)).toBe(
-      "わかりやすいタイトル #かさま議会ノート"
+      "わかりやすいタイトル #ひたち議会ノート"
     );
   });
 
@@ -44,7 +44,7 @@ describe("createShareMessage", () => {
       ...baseBill,
       bill_content: undefined,
     };
-    expect(createShareMessage(bill)).toBe("正式法案名称 #かさま議会ノート");
+    expect(createShareMessage(bill)).toBe("正式法案名称 #ひたち議会ノート");
   });
 
   it("falls back to bill.name when bill_content.title is null", () => {
@@ -54,11 +54,11 @@ describe("createShareMessage", () => {
         title: null,
       } as unknown as BillWithContent["bill_content"],
     };
-    expect(createShareMessage(bill)).toBe("正式法案名称 #かさま議会ノート");
+    expect(createShareMessage(bill)).toBe("正式法案名称 #ひたち議会ノート");
   });
 
-  it("includes hashtag #かさま議会ノート", () => {
+  it("includes hashtag #ひたち議会ノート", () => {
     const message = createShareMessage(baseBill);
-    expect(message).toContain("#かさま議会ノート");
+    expect(message).toContain("#ひたち議会ノート");
   });
 });

@@ -6,6 +6,7 @@ import {
   type LucideIcon,
   UsersRound,
 } from "lucide-react";
+import { isVisibleHref } from "@/config/site-sections";
 import type { CouncilGuidePageKey } from "@/features/council-guide/shared/data/council-guide";
 import { councilGuideNavItems } from "@/features/council-guide/shared/utils/council-guide-nav";
 
@@ -25,8 +26,10 @@ export const COUNCIL_GUIDE_NAV_LINKS: {
   label: string;
   href: string;
   icon: LucideIcon;
-}[] = councilGuideNavItems().map((item) => ({
-  label: item.title,
-  href: item.href,
-  icon: ICONS[item.key],
-}));
+}[] = councilGuideNavItems()
+  .filter((item) => isVisibleHref(item.href))
+  .map((item) => ({
+    label: item.title,
+    href: item.href,
+    icon: ICONS[item.key],
+  }));

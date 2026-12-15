@@ -143,8 +143,8 @@ describe("groupQuestionsBySession", () => {
   it("日付が分からなくても、新しい会期は先頭に来て、何日目かでまとめる", () => {
     const pending = (order: number, dayIndex: number) =>
       record({
-        id: `kasama-r8-7-teirei-${order}`,
-        sessionKey: "kasama-r8-7-teirei",
+        id: `hitachi-r8-7-teirei-${order}`,
+        sessionKey: "hitachi-r8-7-teirei",
         order,
         dayIndex,
       });
@@ -155,7 +155,7 @@ describe("groupQuestionsBySession", () => {
       pending(2, 1),
     ]);
     expect(groups.map((g) => g.sessionKey)).toEqual([
-      "kasama-r8-7-teirei",
+      "hitachi-r8-7-teirei",
       "r8-6-teirei",
     ]);
     expect(groups[0].days.map((d) => [d.dayIndex, d.records.length])).toEqual([
@@ -178,14 +178,16 @@ describe("compareSessionKeysDesc", () => {
     ).toEqual(["r10-1-teirei", "r9-1-teirei", "h31-1-teirei"]);
   });
 
-  it("笠間市の kasama- 付きのキーも数値で比べる", () => {
+  it("日立市の hitachi- 付きのキーも数値で比べる", () => {
     expect(
-      ["kasama-r9-1-teirei", "kasama-r10-1-teirei", "kasama-h31-1-teirei"].sort(
-        compareSessionKeysDesc
-      )
+      [
+        "hitachi-r9-1-teirei",
+        "hitachi-r10-1-teirei",
+        "kasama-h31-1-teirei",
+      ].sort(compareSessionKeysDesc)
     ).toEqual([
-      "kasama-r10-1-teirei",
-      "kasama-r9-1-teirei",
+      "hitachi-r10-1-teirei",
+      "hitachi-r9-1-teirei",
       "kasama-h31-1-teirei",
     ]);
   });

@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { isVisibleHref } from "@/config/site-sections";
 import { routes } from "@/lib/routes";
 import { formatDateWithDots } from "@/lib/utils/date";
 import type { DietSession } from "../../shared/types";
@@ -96,12 +97,26 @@ export function CurrentDietSession({
             この会期の一般質問（{questions.count}人）を見る
           </SessionLink>
         )}
-        {latest != null && (
-          <SessionLink href={routes.sessionSummary(latest.session.id) as Route}>
-            この会期のまとめを見る
-          </SessionLink>
-        )}
-        {latest == null && (
+        {latest != null &&
+          (isVisibleHref(routes.sessionSummary(latest.session.id)) ? (
+            <SessionLink
+              href={routes.sessionSummary(latest.session.id) as Route}
+            >
+              この会期のまとめを見る
+            </SessionLink>
+          ) : (
+            // 会期のまとめ（/sessions）を隠している版は、会期の議案の一覧へ
+            <SessionLink
+              href={
+                (latest.session.slug
+                  ? routes.archiveSessionBills(latest.session.slug)
+                  : routes.archive()) as Route
+              }
+            >
+              この会期の議案を見る
+            </SessionLink>
+          ))}
+        {latest == null && isVisibleHref(routes.sessionArchive()) && (
           <SessionLink href={routes.sessionArchive()}>
             これまでの会期を任期ごとに見る
           </SessionLink>

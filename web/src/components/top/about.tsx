@@ -21,10 +21,10 @@ export function About() {
             </h3>
             <p className="text-[15px] leading-[28px] text-black">
               {SITE_NAME}は、{COUNCIL_NAME}
-              でどんなことが行われてきたか、分かりやすく伝えるプラットフォームです。合併から20年、これまでの市議会の歩みと現在地を市民に届けることを目指して、継続的にアップデートしていきます。
+              でどんなことが行われてきたか、分かりやすく伝えるプラットフォームです。これまでの市議会の歩みと現在地を市民に届けることを目指して、継続的にアップデートしていきます。
             </p>
             <p className="text-[15px] leading-[28px] text-black">
-              {`このサイトは${OPERATOR_NAME}が運営しています。${OPERATOR_NAME}は${OPERATOR_ROLE}です。`}
+              {`このサイトは${OPERATOR_NAME}が運営しています。${OPERATOR_ROLE ? `${OPERATOR_NAME}は${OPERATOR_ROLE}です。` : ""}`}
             </p>
             <TextLink href={routes.sources()} className="text-sm">
               情報のもと（出典）について

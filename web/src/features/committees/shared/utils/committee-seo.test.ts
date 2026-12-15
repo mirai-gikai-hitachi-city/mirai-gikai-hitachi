@@ -142,7 +142,7 @@ describe("buildCommitteeMeetingJsonLd", () => {
     });
     expect(data.publisher).toEqual({
       "@type": "Organization",
-      name: "かさま議会ノート",
+      name: "ひたち議会ノート",
     });
   });
 

@@ -1,11 +1,11 @@
 {
-  "name": "かさま議会ノート",
-  "short_name": "かさま議会ノート",
-  "description": "笠間市議会に提出された議案・予算・条例などを、AIが解説します。",
+  "name": "ひたち議会ノート",
+  "short_name": "ひたち議会ノート",
+  "description": "日立市議会に提出された議案・予算・条例などを、AIが解説します。",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#7fc247",
+  "theme_color": "#4f97d4",
   "orientation": "portrait-primary",
   "icons": [
     {

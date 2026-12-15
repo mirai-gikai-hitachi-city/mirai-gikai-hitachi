@@ -34,8 +34,8 @@ export interface QuestionLinkContext extends MemberLinkContext {
 }
 
 /**
- * 一般質問・会派代表質問の全記録（日立市。令和元年〜）。
- * 市の公式サイトの表と発言通告一覧、本会議の録画のサイトから自動生成した記録
+ * 一般質問・会派代表質問の全記録（日立市。平成26年第1回定例会〜）。
+ * 市の公式サイトの表と発言通告一覧、本会議の録画のサイト、会議録から自動生成した記録
  * （packages/seed/hitachi/scrape-questions.ts）に、議会だよりの「問」「答」を写したものがあれば id で合わせる。
  *
  * 笠間市のデータ（general-questions-data.ts など）は消さずに残しているが、日立市版では読み込まない。

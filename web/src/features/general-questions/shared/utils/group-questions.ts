@@ -162,20 +162,42 @@ export function compactMemberName(name: string): string {
 }
 
 /**
+ * 資料によって字体が違う文字（議会だよりは「髙安」、会議録・録画は「高安」など）。
+ * 表示は資料のままにし、同じ人かどうかの照合のときだけそろえる
+ */
+const NAME_VARIANT_CHARS: ReadonlyArray<readonly [string, string]> = [
+  ["髙", "高"],
+  ["﨑", "崎"],
+];
+
+/** 照合用に、空白を除き字体の違いをそろえた氏名 */
+export function matchKeyOfMemberName(name: string): string {
+  let key = compactMemberName(name);
+  for (const [variant, standard] of NAME_VARIANT_CHARS) {
+    key = key.replaceAll(variant, standard);
+  }
+  return key;
+}
+
+/**
  * 特定の議員の一般質問を新しい順に返す。
  * 姓だけでは同姓の別人（例: 髙瀬冨士夫と髙瀬春美）が混ざるため、
- * フルネームが分かっている場合はそれも一致する記録に絞る
+ * フルネームが分かっている場合はそれも一致する記録に絞る（字体の違いは同じとみなす）
  */
 export function selectQuestionsByMember(
   records: readonly GeneralQuestionRecord[],
   member: { familyName: string; fullName: string | null }
 ): GeneralQuestionRecord[] {
-  const fullName = member.fullName ? compactMemberName(member.fullName) : null;
+  const fullName = member.fullName
+    ? matchKeyOfMemberName(member.fullName)
+    : null;
+  const familyName = matchKeyOfMemberName(member.familyName);
   return records
     .filter(
       (record) =>
-        record.familyName === member.familyName &&
-        (fullName === null || compactMemberName(record.memberName) === fullName)
+        matchKeyOfMemberName(record.familyName) === familyName &&
+        (fullName === null ||
+          matchKeyOfMemberName(record.memberName) === fullName)
     )
     .sort(compareQuestionRecordsDesc);
 }

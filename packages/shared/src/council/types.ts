@@ -158,9 +158,10 @@ export interface GeneralQuestionRecord {
   /**
    * 質問事項をどこから取ったか。省略時は一般質問通告。"minutes" は通告が公開されていない時期
    * （平成26年8月まで）に、会議録で議員が読み上げた題から起こしたもの。
-   * "dayori" は議会だよりの見出しを使ったもの（議会だよりに無い題は会議録から。運営者の判断。2026-11-26）
+   * "dayori" は議会だよりの見出しを使ったもの（議会だよりに無い題は会議録から。運営者の判断。2026-11-26）。
+   * "dayoriList" は議会だよりに載っている質問項目の一覧（日立市議会だよりの会派代表質問の「全質問項目」）から写したもの
    */
-  itemsSource?: "minutes" | "dayori";
+  itemsSource?: "minutes" | "dayori" | "dayoriList";
   /** 議会だよりの一般質問のページ（問と答の要約）。まだ写していない・無いときは省略 */
   dayoriSummary?: QuestionDayoriSummary;
   /**

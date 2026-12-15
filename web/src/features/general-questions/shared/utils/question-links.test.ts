@@ -10,6 +10,14 @@ describe("resolveMemberPageKey", () => {
     expect(resolveMemberPageKey({ name: "石井 栄" }, context)).toBe("石井栄");
   });
 
+  it("資料による字体の違い（高安／髙安）は同じ人として、議員ページのキーを返す", () => {
+    const withVariant = { memberNames: new Set(["髙安博明", "石井栄"]) };
+    expect(resolveMemberPageKey({ name: "高安 博明" }, withVariant)).toBe(
+      "髙安博明"
+    );
+    expect(resolveMemberPageKey({ name: "高橋 央" }, withVariant)).toBeNull();
+  });
+
   it("同じ名字の別人をフルネームで見分ける", () => {
     expect(resolveMemberPageKey({ name: "田村 幸子" }, context)).toBe(
       "田村幸子"

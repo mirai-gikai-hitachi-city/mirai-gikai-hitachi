@@ -6,6 +6,7 @@ import {
 } from "../utils/group-questions";
 import { HITACHI_GENERAL_QUESTIONS } from "./hitachi-general-questions";
 import { HITACHI_DAYORI_QUESTION_SUMMARIES } from "./hitachi-general-questions-dayori";
+import { HITACHI_GENERAL_QUESTIONS_H26_H30 } from "./hitachi-general-questions-h26-h30";
 
 const general = HITACHI_GENERAL_QUESTIONS.filter((r) => !r.isRepresentative);
 const representative = HITACHI_GENERAL_QUESTIONS.filter(
@@ -13,18 +14,63 @@ const representative = HITACHI_GENERAL_QUESTIONS.filter(
 );
 
 describe("日立市の一般質問・会派代表質問のデータ", () => {
-  it("令和元年（平成31年第1回定例会）から令和8年第4回定例会までの31会期", () => {
+  it("平成26年第1回定例会から令和8年第4回定例会までの51会期", () => {
     const sessions = groupQuestionsBySession(HITACHI_GENERAL_QUESTIONS);
-    expect(sessions).toHaveLength(31);
+    expect(sessions).toHaveLength(51);
     expect(sessions[0].sessionKey).toBe("hitachi-r8-4-teirei");
     expect(sessions[sessions.length - 1].sessionKey).toBe(
-      "hitachi-h31-1-teirei"
+      "hitachi-h26-1-teirei"
     );
   });
 
-  it("一般質問328件・会派代表質問28件", () => {
-    expect(general).toHaveLength(328);
-    expect(representative).toHaveLength(28);
+  it("一般質問501件・会派代表質問48件（うち平成26〜30年は173件・20件）", () => {
+    expect(general).toHaveLength(501);
+    expect(representative).toHaveLength(48);
+    expect(
+      HITACHI_GENERAL_QUESTIONS_H26_H30.filter((r) => !r.isRepresentative)
+    ).toHaveLength(173);
+    expect(
+      HITACHI_GENERAL_QUESTIONS_H26_H30.filter((r) => r.isRepresentative)
+    ).toHaveLength(20);
+  });
+
+  it("会派代表質問は、毎年3月の定例会（改選の年は6月の定例会）にある", () => {
+    const sessionKeys = [
+      ...new Set(representative.map((r) => r.sessionKey)),
+    ].sort();
+    expect(sessionKeys).toEqual(
+      [
+        "hitachi-h26-1-teirei",
+        "hitachi-h27-2-teirei",
+        "hitachi-h28-1-teirei",
+        "hitachi-h29-1-teirei",
+        "hitachi-h30-1-teirei",
+        "hitachi-r1-2-teirei",
+        "hitachi-r2-1-teirei",
+        "hitachi-r3-1-teirei",
+        "hitachi-r4-1-teirei",
+        "hitachi-r5-2-teirei",
+        "hitachi-r6-1-teirei",
+        "hitachi-r7-1-teirei",
+        "hitachi-r8-1-teirei",
+      ].sort()
+    );
+  });
+
+  it("平成26年第1回定例会（録画が無い）は会議録へのリンクがあり、質問事項の出どころが分かる", () => {
+    const h26 = HITACHI_GENERAL_QUESTIONS.filter(
+      (r) => r.sessionKey === "hitachi-h26-1-teirei"
+    );
+    expect(h26).toHaveLength(11);
+    for (const r of h26) {
+      expect(r.videoUrl, r.id).toBeNull();
+      expect(r.minutesUrl, r.id).toMatch(
+        /^https:\/\/www\.city\.hitachi\.ibaraki\.dbsr\.jp\/index\.php\/\d+\?Template=doc-all-frame&VoiceType=all&DocumentID=\d+$/
+      );
+      expect(r.itemsSource, r.id).toBe(
+        r.isRepresentative ? "dayoriList" : "minutes"
+      );
+    }
   });
 
   it("id と、会期ページのアンカーは重ならない", () => {
@@ -38,15 +84,20 @@ describe("日立市の一般質問・会派代表質問のデータ", () => {
 
   it("どの記録も、会期キー・任期・質問日・議員名・質問事項がある", () => {
     for (const r of HITACHI_GENERAL_QUESTIONS) {
-      expect(r.sessionKey, r.id).toMatch(/^hitachi-(h31|r\d+)-\d-teirei$/);
+      expect(r.sessionKey, r.id).toMatch(
+        /^hitachi-(h2[6-9]|h3[01]|r\d+)-\d-teirei$/
+      );
       expect(termForSessionKey(r.sessionKey), r.id).not.toBeNull();
       expect(r.questionDate, r.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(r.memberName, r.id).toMatch(/^\S+ \S+$/);
       expect(r.memberName.startsWith(r.familyName), r.id).toBe(true);
       expect(r.items.length, r.id).toBeGreaterThan(0);
-      expect(r.videoUrl, r.id).toMatch(
-        /^https:\/\/hitachi-city\.stream\.jfit\.co\.jp\/\?tpl=play_vod&inquiry_id=\d+$/
-      );
+      // 平成26年第1回定例会だけは録画が無い
+      if (r.sessionKey !== "hitachi-h26-1-teirei") {
+        expect(r.videoUrl, r.id).toMatch(
+          /^https:\/\/hitachi-city\.stream\.jfit\.co\.jp\/\?tpl=play_vod&inquiry_id=\d+$/
+        );
+      }
     }
   });
 

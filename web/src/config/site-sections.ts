@@ -16,9 +16,7 @@ const HIDDEN_SECTION_PREFIXES = [
   "/petitions",
   // そもそもを知るページ（笠間市公式サイトの説明から書いたもの）
   "/council",
-  // 前の任期の議員一覧（日立市の前の任期の名簿はまだ無い）。
-  // 今の任期の議員一覧（/members、by-faction、by-committee、chairs）と議員ごとのページは日立市の名簿で公開（2026-12-16）
-  "/members/terms",
+  // 議員一覧（/members と前の任期の /members/terms）・議員ごとのページは日立市の名簿で公開（2026-12-16）
   // 任期ごとのまとめ（笠間市の任期の区切り）。会期ごとのまとめ（/sessions/[id]）は公開する
   "/sessions/terms",
 ] as const;

@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
-// 日立市版では画面が使う PAST_TERMS は空。前の期の表示の関数は、笠間市のデータ（KASAMA_PAST_TERMS）で確かめ続ける
+// 前の期の表示の関数は、笠間市のデータ（KASAMA_PAST_TERMS）で確かめ続ける。
+// 画面が使う日立市の前の任期（PAST_TERMS）は「日立市の前の任期」で確かめる
 import {
   type CouncilTerm,
   findTermMember,
+  PAST_TERMS as HITACHI_PAST_TERMS,
   KASAMA_PAST_TERMS as PAST_TERMS,
   type TermMember,
 } from "../data/member-terms";
@@ -61,11 +63,10 @@ describe("会派の欠け", () => {
     ]);
   });
 
-  it("平成22年より前の期は、会派の資料が見つかっていないことを断る", () => {
-    expect(affiliationNote(term("2006-12"))).toContain(
-      "平成22年より前は会派を書いた資料が見つかっていません"
-    );
-    expect(affiliationNote(term("2014-12"))).toContain("記録なし");
+  it("会派の欠けがある期だけ、どの資料で確かめたかと「記録なし」を断る", () => {
+    // 断りの文は日立市の資料（議会だより・会議録の名乗り）に合わせて書き直した（笠間市の「平成22年より前」の文は使わない）
+    expect(affiliationNote(term("2006-12"))).toContain("記録なし");
+    expect(affiliationNote(term("2014-12"))).toContain("議員の賛否");
   });
 
   it("党派・会派ごとにまとめると「記録なし」は最後", () => {
@@ -175,5 +176,62 @@ describe("議席と役職", () => {
     );
     expect(roleLines(member("2006-03", "鈴木努"))).toEqual([]);
     expect(roleLines(member("2006-03", "鈴木努"))).not.toContain(NO_RECORD);
+  });
+});
+
+describe("日立市の前の任期", () => {
+  const hitachi = (id: string) => {
+    const found = HITACHI_PAST_TERMS.find((t) => t.id === id);
+    if (!found) throw new Error(`${id} が無い`);
+    return found;
+  };
+
+  it("会派の資料が無い人の数と、党派・会派ごとの見せ方を出せる期", () => {
+    expect(
+      HITACHI_PAST_TERMS.map((t) => [t.id, countMissingAffiliations(t)])
+    ).toEqual([
+      // 平成23〜27年は会議録の名乗りだけ。名乗りが見つからなかった9人は「記録なし」
+      ["2011-05", 9],
+      // 内山英信議員は議会だよりの賛否の表（第204集〜）より前に逝去
+      ["2015-05", 1],
+      ["2019-05", 0],
+    ]);
+    expect(HITACHI_PAST_TERMS.filter(hasFactionView).map((t) => t.id)).toEqual([
+      "2015-05",
+      "2019-05",
+    ]);
+    expect(affiliationNote(hitachi("2019-05"))).toBeNull();
+  });
+
+  it("「日本共産党」の名乗りは政党として扱い、「無会派」は会派に数えない", () => {
+    const kobayashi2011 = findTermMember(hitachi("2011-05"), "小林真美子");
+    expect(kobayashi2011?.affiliations[0]).toMatchObject({
+      asWritten: "日本共産党",
+      party: "日本共産党",
+      faction: null,
+    });
+    const groups = groupPastMembersByFaction(hitachi("2019-05"));
+    expect(groups.map((g) => [g.label, g.members.length])).toEqual([
+      ["日立市政クラブ", 9],
+      ["民主クラブ", 8],
+      ["公明党", 5],
+      ["ひたち未来", 4],
+      ["無会派", 2],
+    ]);
+  });
+
+  it("退任は退任した順、議席は議席の変更を反映する", () => {
+    expect(midTermDepartures(hitachi("2015-05")).map((m) => m.key)).toEqual([
+      "内山英信",
+      "髙安博明",
+    ]);
+    expect(midTermDepartures(hitachi("2019-05")).map((m) => m.key)).toEqual([
+      "茅根茂彦",
+      "瀬谷幸伸",
+    ]);
+    const takayasu = findTermMember(hitachi("2015-05"), "髙安博明");
+    if (!takayasu) throw new Error("髙安博明が無い");
+    expect(seatWhenLeft(takayasu)).toBe(7);
+    expect(seatText(takayasu)).toBe("9番 → 7番（平成29年6月22日から）");
   });
 });

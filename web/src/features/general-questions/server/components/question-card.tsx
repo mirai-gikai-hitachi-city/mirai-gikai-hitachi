@@ -1,4 +1,5 @@
 import type { GeneralQuestionRecord } from "@mirai-gikai/shared/council/types";
+import { NEWSLETTER_NAME } from "@mirai-gikai/shared/municipality";
 import { FileText, MessageSquareText, Video } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
@@ -240,6 +241,12 @@ export function QuestionCard({
             <SourceBadge
               kind="official"
               detail="質問事項は議会だよりの見出しから（議会だよりに無い題は会議録から）"
+            />
+          )}
+          {record.itemsSource === "dayoriList" && !compact && (
+            <SourceBadge
+              kind="official"
+              detail={`質問事項は${NEWSLETTER_NAME}の「全質問項目」から`}
             />
           )}
         </footer>

@@ -1,6 +1,7 @@
 /**
  * 日立市議会だより（市の公式サイト）の各号のページと PDF を取得し、
- * 号と会期の対応を hitachi/data/newsletters.json に書き出す。
+ * 号と会期の対応を hitachi/data/newsletters.json（第208集〜）と
+ * hitachi/data/newsletters-h26-h30.json（第187〜207集）に書き出す。
  *
  * 実行方法:
  *   pnpm --filter @mirai-gikai/seed hitachi:scrape-newsletters
@@ -19,8 +20,12 @@ const CACHE_DIR = path.join(import.meta.dirname, ".cache");
 const OUT = path.join(import.meta.dirname, "data/newsletters.json");
 const USER_AGENT = "hitachi-gikai-note-seed";
 const WAIT_MS = 1600;
-/** 令和元年（平成31年第1回定例会）の内容を載せた号より前は取らない */
+/** 令和元年（平成31年第1回定例会）の内容を載せた号。これより前の号は OUT_OLDER に分けて書く */
 const FIRST_ISSUE = 208;
+/** 公開されているいちばん古い号（平成26年第1回定例会） */
+const OLDEST_ISSUE = 187;
+/** 第187〜207集（newsletters.json は一般質問の取り込みも読むので、混ぜずに別のファイルにする） */
+const OUT_OLDER = path.join(import.meta.dirname, "data/newsletters-h26-h30.json");
 
 let lastFetch = 0;
 
@@ -45,40 +50,44 @@ async function fetchCached(url: string): Promise<Buffer> {
   return body;
 }
 
+function writeIssues(out: string, note: string, issues: unknown[]) {
+  fs.writeFileSync(out, `${JSON.stringify({ source: INDEX_URL, note, issues }, null, 2)}\n`, "utf-8");
+  console.log(`✅ ${issues.length}号 → ${out}`);
+}
+
 async function main() {
   const top = parseNewsletterIndex((await fetchCached(INDEX_URL)).toString("utf-8"), INDEX_URL);
   const issues = [...top.issues];
-  // 令和2年と平成31年・令和元年は「過去の情報」の下。それより前の年は取らない
+  // 令和2年より前の号は「過去の情報」の下の年ごとの一覧（平成26年〜令和2年）
   for (const yearUrl of top.yearIndexLinks) {
-    if (!/\/(1009869|1009870)\/index\.html$/.test(yearUrl)) continue;
+    if (!/\/(1009869|1009870|1009872|1009873|1009874|1009875|1009876)\/index\.html$/.test(yearUrl)) continue;
     const year = parseNewsletterIndex((await fetchCached(yearUrl)).toString("utf-8"), yearUrl);
     for (const link of year.issues) {
       if (!issues.some((i) => i.issue === link.issue)) issues.push(link);
     }
   }
 
-  const result = [];
+  type Entry = ReturnType<typeof parseNewsletterIssuePage> & { pdfCacheFile: string };
+  const result: Entry[] = [];
+  const older: Entry[] = [];
   for (const link of issues.sort((a, b) => a.issue - b.issue)) {
-    if (link.issue < FIRST_ISSUE) continue;
+    if (link.issue < OLDEST_ISSUE) continue;
     const page = parseNewsletterIssuePage((await fetchCached(link.url)).toString("utf-8"), link.url);
     await fetchCached(page.pdfUrl);
-    result.push({ ...page, pdfCacheFile: path.basename(cacheFile(page.pdfUrl)) });
+    const entry = { ...page, pdfCacheFile: path.basename(cacheFile(page.pdfUrl)) };
+    (link.issue < FIRST_ISSUE ? older : result).push(entry);
   }
 
-  fs.writeFileSync(
+  writeIssues(
     OUT,
-    `${JSON.stringify(
-      {
-        source: INDEX_URL,
-        note: "日立市議会だよりの各号のページと PDF（scrape-newsletters.ts が作る）。sessionNames は号のページの「今号は、…の内容を掲載しています」の文",
-        issues: result,
-      },
-      null,
-      2
-    )}\n`,
-    "utf-8"
+    "日立市議会だよりの各号のページと PDF（scrape-newsletters.ts が作る）。sessionNames は号のページの「今号は、…の内容を掲載しています」の文",
+    result
   );
-  console.log(`✅ ${result.length}号 → ${OUT}`);
+  writeIssues(
+    OUT_OLDER,
+    "日立市議会だより第187〜207集（平成26年〜平成30年の会期）のページと PDF（scrape-newsletters.ts が作る）。議案の一覧は results-h26-h30.json に写した",
+    older
+  );
 }
 
 main().catch((error) => {

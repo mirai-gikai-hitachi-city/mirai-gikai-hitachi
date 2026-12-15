@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
-// 日立市版では画面が使う PAST_TERMS は空（日立市の前の任期の名簿はまだ無い）。
-// 形と関数は市に依らないので、笠間市のデータ（KASAMA_PAST_TERMS）で確かめ続ける
+// 画面が使う PAST_TERMS は日立市の前の3つの任期（hitachi-member-terms.ts）。下の「PAST_TERMS（日立市）」で確かめる。
+// 形と関数は市に依らないので、笠間市のデータ（KASAMA_PAST_TERMS）でも確かめ続ける
+import { HITACHI_MEMBER_PROFILES } from "./hitachi-member-profiles";
 import {
+  type CouncilTerm,
   committeesOf,
   findTermMember,
   KASAMA_PAST_TERMS as PAST_TERMS,
@@ -11,15 +13,206 @@ import {
 
 const getPastTerm = (id: string) => PAST_TERMS.find((t) => t.id === id) ?? null;
 
-describe("PAST_TERMS（日立市版の画面）", () => {
-  it("日立市の前の任期の名簿はまだ無いので空（笠間市の議員を出さない）", () => {
-    expect(SHOWN_PAST_TERMS).toEqual([]);
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** 期の途中の議席の変更で、その日にいる議員の議席が重ならないか */
+function seatClashes(term: CouncilTerm): string[] {
+  const clashes: string[] = [];
+  const dates = new Set(
+    term.members.flatMap((m) => m.seatChanges.map((c) => c.date))
+  );
+  for (const date of dates) {
+    const present = term.members.filter((m) => {
+      if (m.joined && date < m.joined.seatAssignedOn) return false;
+      if (m.left?.date && m.left.date < date) return false;
+      if (m.left && !m.left.date) return false;
+      return true;
+    });
+    const seats = present
+      .map((m) => seatOn(m, date))
+      .filter((s): s is number => s !== null);
+    if (new Set(seats).size !== seats.length) clashes.push(date);
+  }
+  return clashes;
+}
+
+describe("PAST_TERMS（日立市）", () => {
+  const byId = (id: string) => {
+    const term = SHOWN_PAST_TERMS.find((t) => t.id === id);
+    if (!term) throw new Error(`${id} が無い`);
+    return term;
+  };
+
+  it("平成23年5月からの3つの任期が古い順に並び、どれも定数28で28人から始まる", () => {
+    expect(SHOWN_PAST_TERMS.map((t) => t.id)).toEqual([
+      "2011-05",
+      "2015-05",
+      "2019-05",
+    ]);
+    for (let i = 1; i < SHOWN_PAST_TERMS.length; i++) {
+      expect(
+        SHOWN_PAST_TERMS[i].startsOn > SHOWN_PAST_TERMS[i - 1].endsOn
+      ).toBe(true);
+    }
+    for (const term of SHOWN_PAST_TERMS) {
+      expect(term.seats).toBe(28);
+      expect(term.members.filter((m) => m.initialSeat !== null)).toHaveLength(
+        28
+      );
+      // 補欠選挙の記録は無い
+      expect(term.members.filter((m) => m.joined)).toEqual([]);
+    }
+  });
+
+  it("日付は ISO 形式で任期の中。議席の変更は議長の選挙の日（本議席の指定の日）以降", () => {
+    for (const term of SHOWN_PAST_TERMS) {
+      for (const d of [term.startsOn, term.endsOn, term.firstSittingOn]) {
+        expect(d).toMatch(ISO_DATE);
+      }
+      expect(term.electionOn).toMatch(ISO_DATE);
+      for (const m of term.members) {
+        for (const c of m.seatChanges) {
+          expect(c.date >= term.firstSittingOn).toBe(true);
+          expect(c.date <= term.endsOn).toBe(true);
+        }
+        if (m.left?.date) expect(m.left.date <= term.endsOn).toBe(true);
+      }
+    }
+  });
+
+  it("議席は1〜28で重ならず、議席の変更の後も重ならない", () => {
+    for (const term of SHOWN_PAST_TERMS) {
+      const seats = term.members.map((m) => m.initialSeat);
+      expect(new Set(seats).size).toBe(seats.length);
+      for (const m of term.members) {
+        for (const s of [m.initialSeat, ...m.seatChanges.map((c) => c.seat)]) {
+          expect(s).toBeGreaterThanOrEqual(1);
+          expect(s).toBeLessThanOrEqual(28);
+        }
+      }
+      expect(seatClashes(term), term.id).toEqual([]);
+    }
+  });
+
+  it("key は空白なしのフルネーム。ふりがなは公式資料に無いのですべて null", () => {
+    for (const term of SHOWN_PAST_TERMS) {
+      for (const m of term.members) {
+        expect(m.key).toBe(m.fullName.replace(/\s+/g, ""));
+        expect(m.fullName).toMatch(/^\S+ \S+$/);
+        expect(m.reading).toBeNull();
+      }
+    }
+  });
+
+  it("今の議員と同じ人は、今の名簿と同じ字体の key でつながる", () => {
+    const pastKeys = new Set(
+      SHOWN_PAST_TERMS.flatMap((t) => t.members.map((m) => m.key))
+    );
+    const continuing = Object.keys(HITACHI_MEMBER_PROFILES).filter((key) =>
+      pastKeys.has(key)
+    );
+    expect(continuing.sort()).toEqual(
+      [
+        "下山田幹子",
+        "三代勝也",
+        "今野幸樹",
+        "伊藤智毅",
+        "佐藤三夫",
+        "助川悟",
+        "吉田修一",
+        "堀江紀和",
+        "小林真美子",
+        "永山堯康",
+        "添田絹代",
+        "白石敦",
+        "粕谷圭",
+        "篠田砂江子",
+        "蛭田三雄",
+        "藤森結花",
+        "豊田茂",
+        "飛田謙一",
+      ].sort()
+    );
+  });
+
+  it("議会だよりの賛否の表と同じ字体（髙安博明）", () => {
+    const keys = new Set(
+      SHOWN_PAST_TERMS.flatMap((t) => t.members.map((m) => m.key))
+    );
+    expect(keys.has("髙安博明")).toBe(true);
+    expect(keys.has("高安博明")).toBe(false);
+  });
+
+  it("委員会の名簿は、その期の議員だけで、1人が常任委員会に2つ入っていない", () => {
+    const standing = /^(総務産業|教育福祉|環境建設)委員会$/;
+    for (const term of SHOWN_PAST_TERMS) {
+      const keys = new Set(term.members.map((m) => m.key));
+      expect(term.committeeSelections).toHaveLength(2);
+      for (const sel of term.committeeSelections) {
+        const standingNames: string[] = [];
+        for (const c of sel.committees) {
+          const names = [c.chair, c.viceChair, ...c.members].filter(
+            (n): n is string => n !== null
+          );
+          for (const n of names)
+            expect(keys.has(n), `${term.id} ${n}`).toBe(true);
+          expect(new Set(names).size).toBe(names.length);
+          if (standing.test(c.name)) standingNames.push(...names);
+        }
+        expect(new Set(standingNames).size, sel.label).toBe(
+          standingNames.length
+        );
+      }
+    }
+  });
+
+  it("任期の途中の退任は4人（逝去2人・辞職2人）で、出典がある", () => {
+    const left = SHOWN_PAST_TERMS.flatMap((t) =>
+      t.members
+        .filter((m) => m.left)
+        .map((m) => [t.id, m.key, m.left?.date] as const)
+    );
+    expect(left).toEqual([
+      ["2015-05", "髙安博明", "2018-10-31"],
+      ["2015-05", "内山英信", "2017-11-05"],
+      ["2019-05", "瀬谷幸伸", "2022-10-11"],
+      ["2019-05", "茅根茂彦", "2021-05-06"],
+    ]);
+    for (const term of SHOWN_PAST_TERMS) {
+      expect(term.sources.length).toBeGreaterThan(0);
+      for (const m of term.members) {
+        if (m.left) expect(m.left.sources.length).toBeGreaterThan(0);
+        for (const r of m.roles) expect(r.sources.length).toBeGreaterThan(0);
+        for (const a of m.affiliations)
+          expect(a.source.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("議席の変更を日付で当てる（平成29年6月22日の変更）", () => {
+    const okabe = findTermMember(byId("2015-05"), "岡部光雄");
+    if (!okabe) throw new Error("岡部光雄が無い");
+    expect(seatOn(okabe, "2015-05-14")).toBe(16);
+    expect(seatOn(okabe, "2015-05-18")).toBe(6);
+    expect(seatOn(okabe, "2017-06-22")).toBe(14);
+  });
+
+  it("委員会の所属（令和3年5月18日の選任）", () => {
+    expect(
+      committeesOf(byId("2019-05"), "三代勝也").map((a) => [
+        a.asOf,
+        a.committee,
+        a.position,
+      ])
+    ).toEqual([
+      ["令和元年5月17日の選任", "環境建設委員会", "委員長"],
+      ["令和3年5月18日の選任", "議会運営委員会", "副委員長"],
+      ["令和3年5月18日の選任", "環境建設委員会", "委員長"],
+    ]);
   });
 });
 
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-
-describe("PAST_TERMS", () => {
+describe("PAST_TERMS（笠間市のデータで形と関数を確かめる）", () => {
   it("5つの期が古い順に並び、任期が重ならない", () => {
     expect(PAST_TERMS.map((t) => t.id)).toEqual([
       "2006-03",

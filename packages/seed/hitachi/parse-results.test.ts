@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import results from "./data/results.json" with { type: "json" };
 import {
+  parseMinutesLibrary,
   parseResultsIndex,
   parseSessionPage,
   parseSessionTitle,
@@ -87,6 +89,37 @@ describe("parseSessionPage", () => {
     expect(() =>
       parseSessionPage(`<h1>令和8年第3回（9月）定例会議案議決結果</h1><table><caption>その他</caption><tr><th>a</th><th>b</th><th>c</th></tr></table>`, PAGE)
     ).toThrow("知らない表");
+  });
+});
+
+describe("parseMinutesLibrary", () => {
+  it("会議録一覧の年の見出しとリンクの期間を読む（令和元年〔平成31年〕は 2019）", () => {
+    const html = `
+      <dl class="cell">
+        <dt class="cell__title">令和元年〔平成31年〕</dt>
+        <dd class="cell__item"><a href="/index.php/9322474?Template=list&amp;QueryType=New&amp;Cabinet=1&amp;TermStart=2019-03-06&amp;TermEnd=2019-03-22">第１回定例会</a></dd>
+        <dd class="cell__item"><a href="/index.php/9322474?Template=list&amp;QueryType=New&amp;Cabinet=2&amp;TermStart=2019-05-15&amp;TermEnd=2019-05-20">第１回臨時会</a></dd>
+      </dl>`;
+    expect(parseMinutesLibrary(html)).toEqual([
+      { year: 2019, number: 1, kind: "定例会", startDate: "2019-03-06", endDate: "2019-03-22" },
+      { year: 2019, number: 1, kind: "臨時会", startDate: "2019-05-15", endDate: "2019-05-20" },
+    ]);
+  });
+});
+
+describe("results.json の会期の初日・最終日", () => {
+  it("録画か会議録一覧で確かめた日で、議決年月日は会期の中にある", () => {
+    for (const s of results.sessions) {
+      expect(["stream", "minutes"], s.slug).toContain(s.datesSource);
+      for (const b of s.bills) {
+        expect(b.decidedOn >= s.startDate && b.decidedOn <= s.endDate, `${s.slug} ${b.billNumberLabel}`).toBe(true);
+      }
+    }
+    expect(results.sessions.find((s) => s.slug === "hitachi-h31-1-teirei")).toMatchObject({
+      startDate: "2019-03-06",
+      endDate: "2019-03-22",
+      datesSource: "minutes",
+    });
   });
 });
 

@@ -22,6 +22,7 @@ import {
   ROSTER_SOURCES,
   VACANT_SEATS,
 } from "../../shared/data/member-profiles";
+import { getPastTerm } from "../../shared/data/member-terms";
 import {
   availableViews,
   type MemberListView,
@@ -41,7 +42,7 @@ const VIEWS: { view: MemberListView; label: string; verb: string }[] = [
   { view: "committee", label: "所属委員会ごと", verb: "まとめています" },
 ];
 
-/** 名簿のある任期だけを選べるようにする（日立市版はまだ今の任期だけ） */
+/** 名簿のある任期だけを選べるようにする（日立市版は平成23年5月からの4つの任期） */
 const SELECTABLE_TERMS = COUNCIL_TERMS.filter((term) =>
   TERM_ROSTERS.some((roster) => roster.id === term.id)
 );
@@ -77,6 +78,7 @@ export function MemberListShell({
   const isCurrent = termId === CURRENT_TERM_ID;
   const isTop = view === "seat" && isCurrent;
   const views = availableViews(termId);
+  const pastTerm = isCurrent ? null : getPastTerm(termId);
   const termLabel =
     COUNCIL_TERMS.find((term) => term.id === termId)?.shortLabel ?? "";
   const viewItem = VIEWS.find((item) => item.view === view) ?? VIEWS[0];
@@ -187,9 +189,31 @@ export function MemberListShell({
               <p>※{AFFILIATION_NOTE}</p>
             </>
           ) : (
-            <p>
-              ※前の任期の議員は、会議録（議長・副議長の選挙、議席の指定、委員の選任、一般質問の冒頭の名乗りなど）と議会だより（委員会の紹介・会派別名簿）から起こしています。資料に無い項目は「記録なし」としています。
-            </p>
+            <>
+              <p>
+                ※前の任期の議員は、会議録（仮議席の指定、議長・副議長の選挙、議席の変更、委員の選任、辞職の報告、一般質問の冒頭の名乗りなど）と議会だより（「議員の賛否」の表の会派の見出し）から起こしています。資料に無い項目は「記録なし」としています。ふりがなは、この任期の公式資料に載っていないため出していません。
+              </p>
+              {pastTerm && (
+                <>
+                  <p>※出典：{pastTerm.sources.join("、")}</p>
+                  {pastTerm.sourceLinks && pastTerm.sourceLinks.length > 0 && (
+                    <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                      {pastTerm.sourceLinks.map((source) => (
+                        <a
+                          key={source.url}
+                          href={source.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary-accent underline underline-offset-[3px] hover:opacity-70"
+                        >
+                          {source.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+            </>
           )}
           <p>
             ※賛否が分かれた議案での賛否は、議員ごとのページで確認できます（議会だよりから順に載せています）。一般質問・会派代表質問も、議員ごとのページで確認できます。

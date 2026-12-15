@@ -1,7 +1,10 @@
 /**
  * 日立市議会だよりの「議員の賛否」（hitachi/data/votes.json）を、会期の議案に付ける（純粋関数）。
  *
- * ## 議会だよりの載せ方（第208〜240集で確かめた）
+ * ## 議会だよりの載せ方（第187〜240集で確かめた）
+ * - 第187〜203集（平成26年第1回定例会〜平成29年第4回定例会）: 「議員の賛否」の表が無い。
+ *   全会一致の記載も無いので、これらの会期は「まだ載せていません」（理由は会期の votesNote）
+ * - 第204集（平成30年第1回定例会）〜第207集: すべての議案の賛否を表に載せている（votes-h30.json）
  * - 第208集（平成31年第1回定例会）〜第216集（令和2年第1回臨時会・第4回定例会）:
  *   すべての議案の賛否を表に載せている（番号だけで件名は無い）
  * - 第217集（令和3年第1回臨時会・第1回定例会）から: 賛否の分かれた議案だけを載せ、
@@ -174,7 +177,7 @@ export function applyNewsletterVotes(sessions: readonly HitachiSession[], data: 
       bills,
       votesTranscribed: transcribed,
       ...(source ? { voteSourceUrl: source.pdfUrl } : {}),
-      ...(transcribed ? {} : { votesNote: notYetNote(session, data) }),
+      ...(transcribed ? {} : { votesNote: session.votesNote ?? notYetNote(session, data) }),
     };
   });
   return { sessions: result, missingInFullTables };

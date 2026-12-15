@@ -11,12 +11,12 @@ describe("memberListHref", () => {
   });
 
   it("前の任期は /members/terms/[任期]", () => {
-    expect(memberListHref("seat", "2006-03")).toBe("/members/terms/2006-03");
-    expect(memberListHref("faction", "2010-12")).toBe(
-      "/members/terms/2010-12/by-faction"
+    expect(memberListHref("seat", "2011-05")).toBe("/members/terms/2011-05");
+    expect(memberListHref("faction", "2015-05")).toBe(
+      "/members/terms/2015-05/by-faction"
     );
-    expect(memberListHref("committee", "2018-12")).toBe(
-      "/members/terms/2018-12/by-committee"
+    expect(memberListHref("committee", "2019-05")).toBe(
+      "/members/terms/2019-05/by-committee"
     );
   });
 });

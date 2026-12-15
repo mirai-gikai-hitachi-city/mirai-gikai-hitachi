@@ -1,5 +1,5 @@
 /**
- * 日立市議会の一般質問・会派代表質問（令和元年〜）を読み取り、web の静的データに書き出す。
+ * 日立市議会の一般質問・会派代表質問（平成26年第1回定例会〜）を読み取り、web の静的データに書き出す。
  *
  * 実行方法:
  *   pnpm --filter @mirai-gikai/seed hitachi:scrape-questions
@@ -13,6 +13,10 @@
  * - 日立市議会映像配信（本会議の録画）の「本会議 一般質問」「本会議 会派代表質問」の日ごとのページ：
  *   議員ごとの質問項目・質問内容（発言通告一覧と同じ文）と録画のリンク、実際に質問した日
  * - 発言通告一覧（PDF）：PDFJS_DIST があれば、録画のサイトの文と1字ずつ照合する（空白・全角半角の違いは除く）
+ * - 市の表が無い平成26年第2回〜平成30年第4回定例会：録画のサイトの日ごとの並びを、会議録（日立市議会会議録）で
+ *   議長が発言を許した順と照らす。質問方式は会議録で議長が言った方式（「一問一答方式により行います」など）
+ * - 平成26年第1回定例会（録画が無い）：会議録の質問者・質問日・質問方式と、hitachi/data/questions-h26-1.json に
+ *   手で写した質問事項（一般質問は会議録で議員が読み上げた題、会派代表質問は議会だより第187集の「全質問項目」）
  *
  * - 取得したページは hitachi/.cache/ に置き、2回目からはそこから読む。市のサイトへは1回ごとに1.6秒あける
  * - 書いてあるとおりに写す（言い換えない）。照合で合わないもの・読めないものは最後に一覧で出す
@@ -21,6 +25,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { GeneralQuestionRecord, QuestionFormat } from "@mirai-gikai/shared/council/types";
+import {
+  type MinutesListItem,
+  type MinutesQuestionDay,
+  minutesHtmlToText,
+  parseMinutesList,
+  parseMinutesQuestionDay,
+} from "./parse-question-minutes";
 import {
   compactForCompare,
   compactName,
@@ -40,10 +51,23 @@ const OUT = path.join(
   import.meta.dirname,
   "../../../web/src/features/general-questions/shared/data/hitachi-general-questions.ts"
 );
+/** 平成26〜30年の分は別のファイルにする（1つのファイルが大きくなりすぎて biome で整形できないため） */
+const OUT_OLD = path.join(
+  import.meta.dirname,
+  "../../../web/src/features/general-questions/shared/data/hitachi-general-questions-h26-h30.ts"
+);
 const USER_AGENT = "hitachi-gikai-note-seed";
 const WAIT_MS = 1600;
-/** 令和元年（平成31年第1回定例会）から */
+/** 市の表があるのは令和元年（平成31年第1回定例会）から */
 const FIRST_YEAR = 2019;
+/** 平成26年第1回定例会からのせる（それより前の年は、録画も市の表も無い） */
+const OLDEST_YEAR = 2014;
+/** 会議録検索システム */
+const MINUTES_BASE = "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/";
+/** 一覧・文書を開くときのパスの番号（どの番号でも開ける） */
+const MINUTES_PATH_ID = "9295162";
+/** 平成26年第1回定例会の質問事項（手で写したもの） */
+const H26_1_FILE = path.join(import.meta.dirname, "data/questions-h26-1.json");
 
 /**
  * 録画のサイトの文が発言通告一覧（PDF）と違うところ。通告一覧のほうに合わせる（2026-12-16 に PDF と照合して見つけたもの）
@@ -100,6 +124,81 @@ async function fetchCached(url: string, binary = false): Promise<Buffer> {
 
 async function fetchText(url: string): Promise<string> {
   return (await fetchCached(url)).toString("utf-8");
+}
+
+/** 会議録検索システムは、文書を開いた状態をクッキーで持つ */
+let minutesCookie = "";
+
+async function fetchMinutesPage(url: string): Promise<string> {
+  const wait = lastFetch + WAIT_MS - Date.now();
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  lastFetch = Date.now();
+  const res = await fetch(url, {
+    headers: { "User-Agent": USER_AGENT, ...(minutesCookie ? { Cookie: minutesCookie } : {}) },
+  });
+  const setCookie = res.headers.getSetCookie?.() ?? [];
+  if (setCookie.length > 0) minutesCookie = setCookie.map((c) => c.split(";")[0]).join("; ");
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  console.log(`取得: ${url}`);
+  return Buffer.from(await res.arrayBuffer()).toString("utf-8");
+}
+
+/** 会議録の一覧（開催日の範囲） */
+async function minutesList(start: string, end: string): Promise<MinutesListItem[]> {
+  const url = `${MINUTES_BASE}${MINUTES_PATH_ID}?Template=list&QueryType=New&TermStart=${start}&TermEnd=${end}`;
+  const html = await fetchText(url);
+  const total = html.match(/文書\s*(\d+)\s*件/);
+  const items = parseMinutesList(html);
+  if (total && Number(total[1]) > items.length) throw new Error(`${url}: 一覧が2ページ以上あります（${total[1]}件）`);
+  return items;
+}
+
+/** 会議録の文書の URL（開くと全文の画面になる） */
+function minutesDocUrl(documentId: string): string {
+  return `${MINUTES_BASE}${MINUTES_PATH_ID}?Template=doc-all-frame&VoiceType=all&DocumentID=${documentId}`;
+}
+
+/** 会議録の文書1つ（1日分の本文）のテキスト。.cache/minutes_doc_{番号}.txt に置く */
+async function minutesDocText(item: MinutesListItem): Promise<string> {
+  const file = path.join(CACHE_DIR, `minutes_doc_${item.documentId}.txt`);
+  if (fs.existsSync(file)) return fs.readFileSync(file, "utf-8");
+  const frame = await fetchMinutesPage(minutesDocUrl(item.documentId));
+  const pathId = frame.match(/\/index\.php\/(\d+)\?Template=doc-page/)?.[1];
+  if (!pathId) throw new Error(`会議録の画面を読めません: ${item.documentId}`);
+  await fetchMinutesPage(`${MINUTES_BASE}${pathId}?Template=doc-all-voicelist`);
+  const text = minutesHtmlToText(await fetchMinutesPage(`${MINUTES_BASE}${pathId}?Template=doc-print-window`));
+  if (!text.includes(`${item.date} :`)) throw new Error(`別の会議録が開きました: ${item.documentId} ${text.slice(0, 80)}`);
+  fs.mkdirSync(CACHE_DIR, { recursive: true });
+  fs.writeFileSync(file, text, "utf-8");
+  return text;
+}
+
+/** 開催日の範囲の、一般質問・会派代表質問の日の会議録（本文） */
+async function minutesQuestionDays(
+  start: string,
+  end: string
+): Promise<(MinutesQuestionDay & { documentId: string })[]> {
+  const days: (MinutesQuestionDay & { documentId: string })[] = [];
+  for (const item of (await minutesList(start, end)).filter((i) => /本文/.test(i.title))) {
+    const day = parseMinutesQuestionDay(await minutesDocText(item));
+    if (day.kind) days.push({ ...day, documentId: item.documentId });
+  }
+  return days.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/** 平成26年第1回定例会の、手で写した質問事項 */
+interface H26FirstSessionData {
+  sessionName: string;
+  /** 会議録で一般質問・会派代表質問の日を探す開催日の範囲 */
+  minutesRange: [string, string];
+  dayori: { issue: number; pageUrl: string };
+  general: { name: string; items: string[] }[];
+  representative: {
+    name: string;
+    faction: string;
+    page: number;
+    outline: { title: string; points: (string | { text: string; subPoints: string[] })[] }[];
+  }[];
 }
 
 /** 年ごとのページのリンク（トップと「過去の情報」） */
@@ -199,6 +298,8 @@ async function main() {
     name: m[2].trim(),
   }));
   const streamDays: StreamDay[] = [];
+  /** 録画のサイトの日ごとのページの URL */
+  const streamDayUrls = new Map<StreamDay, string>();
   for (const s of streamSessions) {
     let year: number;
     try {
@@ -206,12 +307,14 @@ async function main() {
     } catch {
       continue;
     }
-    if (year < FIRST_YEAR) continue;
+    if (year < OLDEST_YEAR) continue;
     const daysHtml = await fetchText(s.url);
     for (const m of daysHtml.matchAll(/href="([^"]*tpl=gikai_result[^"]*)">([^<]*)<\/a>/g)) {
       if (!/一般質問|会派代表質問/.test(m[2])) continue;
       const dayUrl = new URL(m[1].replace(/&amp;/g, "&"), s.url).toString();
-      streamDays.push(parseStreamQuestionDay(await fetchText(dayUrl), dayUrl));
+      const day = parseStreamQuestionDay(await fetchText(dayUrl), dayUrl);
+      streamDays.push(day);
+      streamDayUrls.set(day, dayUrl);
     }
   }
 
@@ -309,6 +412,151 @@ async function main() {
     }
   }
 
+  // 4. 市の表が無い会期（平成26年第2回〜平成30年第4回定例会）：録画のサイトの並びと質問事項を使い、
+  //    発言の順は会議録で確かめ、質問方式は会議録で議長が言った方式を写す
+  const oldSessionNames = [...new Set(streamDays.map((d) => d.sessionName))]
+    .filter((name) => parseSessionName(name).year < FIRST_YEAR)
+    .sort((a, b) => {
+      const first = (name: string) => streamDays.filter((d) => d.sessionName === name).map((d) => d.date).sort()[0];
+      return first(b).localeCompare(first(a));
+    });
+  for (const name of oldSessionNames) {
+    const session = parseSessionName(name);
+    const days = streamDays.filter((d) => d.sessionName === name).sort((a, b) => a.date.localeCompare(b.date));
+    const minutesDays = await minutesQuestionDays(days[0].date, days[days.length - 1].date);
+    for (const md of minutesDays) {
+      if (!days.some((d) => d.date === md.date && d.kind === md.kind)) {
+        problems.push({ where: name, what: `会議録の ${md.date} の質問が録画のサイトに無い（データに入れていない）` });
+      }
+    }
+    for (const kind of ["representative", "general"] as const) {
+      let order = 0;
+      days
+        .filter((d) => d.kind === kind)
+        .forEach((day, dayIdx) => {
+          const where = `${name}の${kind === "general" ? "一般質問" : "会派代表質問"}（${day.date}）`;
+          const md = minutesDays.find((m) => m.date === day.date && m.kind === kind);
+          const streamNames = day.rows.map((r) => compactName(r.name));
+          const minutesNames = md?.speakers.map((s) => s.name) ?? [];
+          const sameOrder = md !== undefined && streamNames.join("/") === minutesNames.join("/");
+          if (!md) {
+            problems.push({ where, what: "会議録にこの日の質問が見当たりません（並びは録画のサイトのまま。質問方式は空）" });
+          } else if (!sameOrder) {
+            problems.push({
+              where,
+              what: `録画のサイトと会議録で質問者の並びが違います（質問方式は空）：録画 ${streamNames.join("・")}／会議録 ${minutesNames.join("・")}`,
+            });
+          }
+          day.rows.forEach((row, rowIdx) => {
+            order += 1;
+            usedStreamRows.add(row);
+            const speaker = sameOrder ? md.speakers[rowIdx] : null;
+            if (kind === "general" && speaker && speaker.format === null) {
+              problems.push({ where, what: `${row.name}：会議録に質問方式が無いか、読めません（${speaker.formatText ?? "記載なし"}）` });
+            }
+            const { outline, unreadLines } = parseQuestionText(row.text);
+            for (const line of unreadLines) problems.push({ where, what: `${row.name}：${line}` });
+            const displayed = displayName([row.name]);
+            if (outline.length === 0 || !displayed) {
+              problems.push({ where, what: `${row.name}：質問項目か氏名を読めません（データに入れていない）` });
+              return;
+            }
+            records.push({
+              id: `${session.sessionKey}-${kind === "representative" ? "daihyo-" : ""}${order}`,
+              sessionKey: session.sessionKey,
+              sessionName: session.name,
+              questionDate: day.date,
+              dayIndex: kind === "representative" ? null : dayIdx + 1,
+              order,
+              memberName: displayed.memberName,
+              familyName: displayed.familyName,
+              faction: kind === "representative" ? row.faction : null,
+              isRepresentative: kind === "representative",
+              format: kind === "representative" ? null : (speaker?.format ?? null),
+              items: outline.map((item) => item.title),
+              outline: outline.some((item) => item.points.length > 0) ? outline : null,
+              videoUrl: row.videoUrl,
+              ...(md ? { minutesUrl: minutesDocUrl(md.documentId) } : {}),
+              sourceUrl: streamDayUrls.get(day) ?? STREAM_BASE,
+              pdfUrl: null,
+            });
+          });
+        });
+    }
+  }
+
+  // 5. 平成26年第1回定例会（録画が無い）：質問者・発言の順・質問日・質問方式は会議録から、質問事項は手で写したものから
+  const h26: H26FirstSessionData = JSON.parse(fs.readFileSync(H26_1_FILE, "utf-8"));
+  const h26Session = parseSessionName(h26.sessionName);
+  const h26Days = await minutesQuestionDays(h26.minutesRange[0], h26.minutesRange[1]);
+  for (const kind of ["representative", "general"] as const) {
+    const where = `${h26.sessionName}の${kind === "general" ? "一般質問" : "会派代表質問"}（会議録）`;
+    const entries = kind === "general" ? h26.general : h26.representative;
+    const used = new Set<string>();
+    let order = 0;
+    h26Days
+      .filter((d) => d.kind === kind)
+      .forEach((day, dayIdx) => {
+        for (const speaker of day.speakers) {
+          order += 1;
+          const entry = entries.find((e) => compactName(e.name) === speaker.name);
+          if (!entry) {
+            problems.push({ where, what: `${speaker.name}：質問事項を写していない（データに入れていない）` });
+            continue;
+          }
+          used.add(entry.name);
+          const displayed = displayName([entry.name]);
+          if (!displayed) throw new Error(`姓と名の区切りがありません: ${entry.name}`);
+          const minutesUrl = minutesDocUrl(day.documentId);
+          const base = {
+            id: `${h26Session.sessionKey}-${kind === "representative" ? "daihyo-" : ""}${order}`,
+            sessionKey: h26Session.sessionKey,
+            sessionName: h26Session.name,
+            questionDate: day.date,
+            dayIndex: kind === "representative" ? null : dayIdx + 1,
+            order,
+            memberName: displayed.memberName,
+            familyName: displayed.familyName,
+            isRepresentative: kind === "representative",
+            videoUrl: null,
+            minutesUrl,
+            pdfUrl: null,
+          };
+          if ("outline" in entry) {
+            const outline = entry.outline.map((item) => ({
+              title: item.title,
+              points: item.points.map((p) => (typeof p === "string" ? { text: p, subPoints: [] } : p)),
+            }));
+            records.push({
+              ...base,
+              faction: entry.faction,
+              format: null,
+              items: outline.map((item) => item.title),
+              itemsSource: "dayoriList",
+              outline: outline.some((item) => item.points.length > 0) ? outline : null,
+              sourceUrl: h26.dayori.pageUrl,
+            });
+          } else {
+            if (speaker.format === null) {
+              problems.push({ where, what: `${speaker.name}：会議録に質問方式が無いか、読めません（${speaker.formatText ?? "記載なし"}）` });
+            }
+            records.push({
+              ...base,
+              faction: null,
+              format: speaker.format,
+              items: entry.items,
+              itemsSource: "minutes",
+              outline: null,
+              sourceUrl: minutesUrl,
+            });
+          }
+        }
+      });
+    for (const entry of entries) {
+      if (!used.has(entry.name)) problems.push({ where, what: `${entry.name}：会議録の質問者に見当たりません` });
+    }
+  }
+
   // 録画のサイトにあって、市の表に無い質問
   for (const d of streamDays) {
     for (const r of d.rows) {
@@ -318,10 +566,12 @@ async function main() {
     }
   }
 
-  // 4. 書き出し
+  // 6. 書き出し
   const general = records.filter((r) => !r.isRepresentative);
   const representative = records.filter((r) => r.isRepresentative);
   const sessionCount = new Set(records.map((r) => r.sessionKey)).size;
+  /** 市の表が無い会期（平成26〜30年）の記録か */
+  const isOld = (r: GeneralQuestionRecord) => parseSessionName(r.sessionName).year < FIRST_YEAR;
   const now = new Date();
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   const header = `/**
@@ -330,15 +580,46 @@ async function main() {
  * 出典: 日立市公式ウェブサイト「定例会の一般質問・会派代表質問」 ${CITY_TOP}
  *       （発言順序・質問者・質問方式・会派名・発言通告一覧）
  *       日立市議会映像配信 ${STREAM_BASE} （質問項目・質問内容・録画・質問した日）
+ *       平成26年第2回〜平成30年第4回定例会は市の表が無いので、録画のサイトの並びを
+ *       日立市議会会議録 ${MINUTES_BASE} の発言の順と照らし、質問方式は会議録で議長が言った方式を写した
+ *       平成26年第1回定例会は録画も無いので、質問者・質問日・質問方式は会議録から、
+ *       質問事項は一般質問が会議録で議員が読み上げた題、会派代表質問が日立市議会だより第187集の「全質問項目」から写した
  * 一般質問 ${general.length}件・会派代表質問 ${representative.length}件（${sessionCount}会期）、${today} 取得
+ * 平成26〜30年の分は hitachi-general-questions-h26-h30.ts にある
+ */
+
+import type { GeneralQuestionRecord } from "@mirai-gikai/shared/council/types";
+import { HITACHI_GENERAL_QUESTIONS_H26_H30 } from "./hitachi-general-questions-h26-h30";
+
+/** 平成31年第1回定例会から（市の表がある会期） */
+const FROM_H31: readonly GeneralQuestionRecord[] = ${JSON.stringify(
+    records.filter((r) => !isOld(r)),
+    null,
+    2
+  )};
+
+/** 平成26年第1回定例会からの全部（新しい会期が先） */
+export const HITACHI_GENERAL_QUESTIONS: readonly GeneralQuestionRecord[] = [
+  ...FROM_H31,
+  ...HITACHI_GENERAL_QUESTIONS_H26_H30,
+];
+`;
+  const old = records.filter(isOld);
+  const oldFile = `/**
+ * 【自動生成】手で編集しないでください。
+ * 生成コマンド: pnpm --filter @mirai-gikai/seed hitachi:scrape-questions
+ * 平成26年第1回〜平成30年第4回定例会の一般質問・会派代表質問（作り方と出典は hitachi-general-questions.ts の説明）
+ * 一般質問 ${old.filter((r) => !r.isRepresentative).length}件・会派代表質問 ${old.filter((r) => r.isRepresentative).length}件（${new Set(old.map((r) => r.sessionKey)).size}会期）、${today} 取得
  */
 
 import type { GeneralQuestionRecord } from "@mirai-gikai/shared/council/types";
 
-export const HITACHI_GENERAL_QUESTIONS: readonly GeneralQuestionRecord[] = ${JSON.stringify(records, null, 2)};
+export const HITACHI_GENERAL_QUESTIONS_H26_H30: readonly GeneralQuestionRecord[] = ${JSON.stringify(old, null, 2)};
 `;
   fs.writeFileSync(OUT, header, "utf-8");
+  fs.writeFileSync(OUT_OLD, oldFile, "utf-8");
   console.log(`書き出し: ${OUT}`);
+  console.log(`書き出し: ${OUT_OLD}`);
   console.log(`一般質問 ${general.length}件・会派代表質問 ${representative.length}件・${sessionCount}会期`);
   if (problems.length > 0) {
     console.log(`\n確認が要るもの（${problems.length}件）`);

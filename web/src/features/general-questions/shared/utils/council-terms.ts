@@ -4,7 +4,9 @@ import { escapeRegExp, MUNICIPALITY } from "@mirai-gikai/shared/municipality";
 /**
  * 日立市議会議員の任期。4月の一般選挙の後、5月1日から4年（4月30日まで）。
  * 出典: 日立市議会議員名簿（https://www.city.hitachi.lg.jp/gikai/shigikai/1003703.html）の
- * 「任期 令和5年5月1日〜令和9年4月30日」。前の任期は一般選挙の日（H27.4.26・H31.4.21）から数えた
+ * 「任期 令和5年5月1日〜令和9年4月30日」。前の任期は一般選挙の日（H23.4.24・H27.4.26・H31.4.21）から数えた。
+ * 前の任期の始まりと終わりの日を書いた公式の資料は見つかっていない。今の任期と同じ区切り（5月1日から4年）で書いている
+ * （平成23年5月からの任期の最初の本会議は平成23年5月17日の臨時会。議員の名簿 hitachi-member-terms.ts と同じ）
  */
 export interface CouncilTerm {
   /** 任期の id（任期が始まった年と月。例: "2023-05"） */
@@ -39,7 +41,6 @@ export const COUNCIL_TERMS: readonly CouncilTerm[] = [
     label: "令和元年5月〜令和5年4月の任期",
     shortLabel: "令和元〜5年",
   },
-  // 平成31年第1回定例会（3月）だけがこの任期。サイトに載せているのは令和元年からの議案と、この1会期
   {
     id: "2015-05",
     endYear: 2019,
@@ -47,6 +48,15 @@ export const COUNCIL_TERMS: readonly CouncilTerm[] = [
     endDate: "2019-04-30",
     label: "平成27年5月〜平成31年4月の任期",
     shortLabel: "平成27〜31年",
+  },
+  // 一般質問は平成26年第1回定例会（3月）から載せている。この任期のうち平成26年・27年の会期だけ
+  {
+    id: "2011-05",
+    endYear: 2015,
+    startDate: "2011-05-01",
+    endDate: "2015-04-30",
+    label: "平成23年5月〜平成27年4月の任期",
+    shortLabel: "平成23〜27年",
   },
 ];
 

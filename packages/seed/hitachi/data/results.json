@@ -212,9 +212,9 @@
       "reports": [],
       "elections": [],
       "attachments": [],
-      "startDate": "2019-03-11",
+      "startDate": "2019-03-06",
       "endDate": "2019-03-22",
-      "datesSource": "known-days"
+      "datesSource": "minutes"
     },
     {
       "slug": "hitachi-r1-1-rinji",
@@ -252,9 +252,9 @@
       "reports": [],
       "elections": [],
       "attachments": [],
-      "startDate": "2019-05-17",
+      "startDate": "2019-05-15",
       "endDate": "2019-05-20",
-      "datesSource": "known-days"
+      "datesSource": "minutes"
     },
     {
       "slug": "hitachi-r1-2-teirei",
@@ -354,7 +354,7 @@
       "attachments": [],
       "startDate": "2019-06-12",
       "endDate": "2019-06-27",
-      "datesSource": "known-days"
+      "datesSource": "minutes"
     },
     {
       "slug": "hitachi-r1-3-teirei",
@@ -578,9 +578,9 @@
       "reports": [],
       "elections": [],
       "attachments": [],
-      "startDate": "2019-09-10",
+      "startDate": "2019-09-05",
       "endDate": "2019-09-25",
-      "datesSource": "known-days"
+      "datesSource": "minutes"
     },
     {
       "slug": "hitachi-r1-4-teirei",
@@ -716,7 +716,7 @@
       "attachments": [],
       "startDate": "2019-12-05",
       "endDate": "2019-12-18",
-      "datesSource": "known-days"
+      "datesSource": "minutes"
     },
     {
       "slug": "hitachi-r2-1-rinji",
@@ -753,7 +753,7 @@
       "attachments": [],
       "startDate": "2020-11-30",
       "endDate": "2020-11-30",
-      "datesSource": "known-days"
+      "datesSource": "minutes"
     },
     {
       "slug": "hitachi-r2-1-teirei",
@@ -1049,7 +1049,7 @@
       ],
       "startDate": "2020-03-04",
       "endDate": "2020-03-24",
-      "datesSource": "known-days"
+      "datesSource": "minutes"
     },
     {
       "slug": "hitachi-r2-2-teirei",
@@ -1260,9 +1260,9 @@
           "url": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/742/2020_6_houkoku011.pdf"
         }
       ],
-      "startDate": "2020-06-08",
+      "startDate": "2020-06-04",
       "endDate": "2020-06-18",
-      "datesSource": "known-days"
+      "datesSource": "minutes"
     },
     {
       "slug": "hitachi-r2-3-teirei",
@@ -1533,9 +1533,9 @@
           "url": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/741/2020_9_houkoku021.pdf"
         }
       ],
-      "startDate": "2020-09-07",
+      "startDate": "2020-09-03",
       "endDate": "2020-09-28",
-      "datesSource": "known-days"
+      "datesSource": "minutes"
     },
     {
       "slug": "hitachi-r2-4-teirei",
@@ -1943,9 +1943,9 @@
           "url": "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/739/2020_12_0028.pdf"
         }
       ],
-      "startDate": "2020-12-07",
+      "startDate": "2020-12-03",
       "endDate": "2020-12-17",
-      "datesSource": "known-days"
+      "datesSource": "minutes"
     },
     {
       "slug": "hitachi-r3-1-rinji",
@@ -1989,7 +1989,7 @@
       "attachments": [],
       "startDate": "2021-02-10",
       "endDate": "2021-02-10",
-      "datesSource": "known-days"
+      "datesSource": "minutes"
     },
     {
       "slug": "hitachi-r3-1-teirei",
@@ -2294,7 +2294,7 @@
       ],
       "startDate": "2021-03-03",
       "endDate": "2021-03-19",
-      "datesSource": "known-days"
+      "datesSource": "minutes"
     },
     {
       "slug": "hitachi-r3-2-rinji",
@@ -2369,9 +2369,9 @@
         }
       ],
       "attachments": [],
-      "startDate": "2021-05-18",
+      "startDate": "2021-05-14",
       "endDate": "2021-05-19",
-      "datesSource": "known-days"
+      "datesSource": "minutes"
     },
     {
       "slug": "hitachi-r3-2-teirei",
@@ -2884,7 +2884,7 @@
       "attachments": [],
       "startDate": "2022-01-18",
       "endDate": "2022-01-18",
-      "datesSource": "known-days"
+      "datesSource": "minutes"
     },
     {
       "slug": "hitachi-r4-1-teirei",
@@ -3756,9 +3756,9 @@
         }
       ],
       "attachments": [],
-      "startDate": "2023-05-17",
+      "startDate": "2023-05-15",
       "endDate": "2023-05-18",
-      "datesSource": "known-days"
+      "datesSource": "minutes"
     },
     {
       "slug": "hitachi-r5-1-teirei",
@@ -5634,9 +5634,9 @@
       "reports": [],
       "elections": [],
       "attachments": [],
-      "startDate": "2025-02-04",
+      "startDate": "2025-01-30",
       "endDate": "2025-02-04",
-      "datesSource": "known-days"
+      "datesSource": "minutes"
     },
     {
       "slug": "hitachi-r7-1-teirei",
@@ -6038,9 +6038,9 @@
         }
       ],
       "attachments": [],
-      "startDate": "2025-05-16",
+      "startDate": "2025-05-14",
       "endDate": "2025-05-19",
-      "datesSource": "known-days"
+      "datesSource": "minutes"
     },
     {
       "slug": "hitachi-r7-2-teirei",
@@ -6808,7 +6808,7 @@
       "attachments": [],
       "startDate": "2026-01-30",
       "endDate": "2026-01-30",
-      "datesSource": "known-days"
+      "datesSource": "minutes"
     },
     {
       "slug": "hitachi-r8-1-teirei",

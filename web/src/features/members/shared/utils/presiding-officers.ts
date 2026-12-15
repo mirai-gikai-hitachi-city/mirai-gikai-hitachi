@@ -9,7 +9,7 @@ import { TERM_ROSTERS, type TermRoster } from "./term-rosters";
 /**
  * 歴代の議長・副議長を、任期ごとにまとめたもの。
  * 前の期は member-terms.ts の PAST_TERMS の各議員の roles、今期は member-profiles.ts の
- * CURRENT_TERM_PRESIDING_OFFICERS から作る（日立市版は今の任期だけ）
+ * CURRENT_TERM_PRESIDING_OFFICERS から作る（日立市版は平成23年5月からの4つの任期）
  */
 
 export type PresidingRole = "議長" | "副議長";
@@ -28,7 +28,7 @@ export interface PresidingOfficer {
   /** 就任・退任の日（ISO 形式）。読めなければ null */
   fromDate: string | null;
   toDate: string | null;
-  /** 替わった理由（「辞職を許可」「任期満了」「議会の解散」）。務めている途中なら null */
+  /** 替わった理由（「辞職を許可」「逝去」「任期満了」「議会の解散」）。務めている途中なら null */
   endReason: string | null;
   sources: string[];
 }
@@ -114,7 +114,7 @@ function currentOfficers(roster: TermRoster): PresidingOfficer[] {
   }));
 }
 
-/** 6つの任期の議長・副議長。新しい任期から */
+/** 名簿のある任期の議長・副議長。新しい任期から */
 export function listPresidingOfficers(): TermPresidingOfficers[] {
   return TERM_ROSTERS.map((roster) => {
     const officers = roster.isCurrent

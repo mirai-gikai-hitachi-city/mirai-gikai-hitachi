@@ -143,12 +143,29 @@ describe("countTermQuestions（日立市のデータ）", () => {
         HITACHI_GENERAL_QUESTIONS
       ).sessions
     ).toHaveLength(16);
+    const previous = countTermQuestions(
+      emptyRoster("2015-05", "2019-04-30"),
+      HITACHI_GENERAL_QUESTIONS
+    ).sessions.map((s) => s.sessionKey);
+    // 平成27年第2回定例会（改選後の6月）〜平成31年第1回定例会
+    expect(previous).toHaveLength(16);
+    expect(previous[0]).toBe("hitachi-h27-2-teirei");
+    expect(previous[previous.length - 1]).toBe("hitachi-h31-1-teirei");
+  });
+
+  it("平成23年5月からの任期は、載せている平成26年第1回〜平成27年第1回定例会の5つ", () => {
     expect(
       countTermQuestions(
-        emptyRoster("2015-05", "2019-04-30"),
+        emptyRoster("2011-05", "2015-04-30"),
         HITACHI_GENERAL_QUESTIONS
       ).sessions.map((s) => s.sessionKey)
-    ).toEqual(["hitachi-h31-1-teirei"]);
+    ).toEqual([
+      "hitachi-h26-1-teirei",
+      "hitachi-h26-2-teirei",
+      "hitachi-h26-3-teirei",
+      "hitachi-h26-4-teirei",
+      "hitachi-h27-1-teirei",
+    ]);
   });
 
   it("会派代表質問は数えない（会期の最初の日も一般質問の日）", () => {

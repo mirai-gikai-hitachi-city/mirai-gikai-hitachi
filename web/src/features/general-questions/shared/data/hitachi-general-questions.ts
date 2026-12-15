@@ -4,12 +4,19 @@
  * 出典: 日立市公式ウェブサイト「定例会の一般質問・会派代表質問」 https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/index.html
  *       （発言順序・質問者・質問方式・会派名・発言通告一覧）
  *       日立市議会映像配信 https://hitachi-city.stream.jfit.co.jp/ （質問項目・質問内容・録画・質問した日）
- * 一般質問 328件・会派代表質問 28件（31会期）、2026-12-16 取得
+ *       平成26年第2回〜平成30年第4回定例会は市の表が無いので、録画のサイトの並びを
+ *       日立市議会会議録 https://www.city.hitachi.ibaraki.dbsr.jp/index.php/ の発言の順と照らし、質問方式は会議録で議長が言った方式を写した
+ *       平成26年第1回定例会は録画も無いので、質問者・質問日・質問方式は会議録から、
+ *       質問事項は一般質問が会議録で議員が読み上げた題、会派代表質問が日立市議会だより第187集の「全質問項目」から写した
+ * 一般質問 501件・会派代表質問 48件（51会期）、2026-12-16 取得
+ * 平成26〜30年の分は hitachi-general-questions-h26-h30.ts にある
  */
 
 import type { GeneralQuestionRecord } from "@mirai-gikai/shared/council/types";
+import { HITACHI_GENERAL_QUESTIONS_H26_H30 } from "./hitachi-general-questions-h26-h30";
 
-export const HITACHI_GENERAL_QUESTIONS: readonly GeneralQuestionRecord[] = [
+/** 平成31年第1回定例会から（市の表がある会期） */
+const FROM_H31: readonly GeneralQuestionRecord[] = [
   {
     id: "hitachi-r8-4-teirei-1",
     sessionKey: "hitachi-r8-4-teirei",
@@ -22699,4 +22706,10 @@ export const HITACHI_GENERAL_QUESTIONS: readonly GeneralQuestionRecord[] = [
     pdfUrl:
       "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/818/20190305_0001.pdf",
   },
+];
+
+/** 平成26年第1回定例会からの全部（新しい会期が先） */
+export const HITACHI_GENERAL_QUESTIONS: readonly GeneralQuestionRecord[] = [
+  ...FROM_H31,
+  ...HITACHI_GENERAL_QUESTIONS_H26_H30,
 ];

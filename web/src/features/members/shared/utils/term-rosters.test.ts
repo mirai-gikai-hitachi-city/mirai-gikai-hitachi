@@ -9,12 +9,17 @@ import {
   TERM_ROSTERS,
 } from "./term-rosters";
 
-// 日立市版: 名簿があるのは今の任期（令和5年5月〜令和9年4月）だけ。
+// 日立市版: 名簿があるのは平成23年5月からの4つの任期（今の任期と hitachi-member-terms.ts の3つ）。
 // 笠間市の前の5期を前提にしたテストは、日立市のデータで書き直した（2026-12-16）
 
 describe("TERM_ROSTERS", () => {
-  it("今の任期だけ（日立市の前の任期の名簿はまだ無い）", () => {
-    expect(TERM_ROSTERS.map((t) => t.id)).toEqual(["2023-05"]);
+  it("今の任期と前の3つの任期（新しい順）", () => {
+    expect(TERM_ROSTERS.map((t) => t.id)).toEqual([
+      "2023-05",
+      "2019-05",
+      "2015-05",
+      "2011-05",
+    ]);
     expect(TERM_ROSTERS[0].id).toBe(CURRENT_TERM_ID);
     expect(TERM_ROSTERS[0].isCurrent).toBe(true);
     expect(TERM_ROSTERS[0].startsOn).toBe("2023-05-01");
@@ -65,27 +70,92 @@ describe("TERM_ROSTERS", () => {
     expect(teruyama?.seat).toBe(11);
     expect(teruyama?.servedTo).toBe("2026-09-30");
   });
+
+  it("前の任期の議長の期間（辞職の許可・逝去の日まで）", () => {
+    const chair = (termId: string, key: string) =>
+      getTermRoster(termId)?.members.find((m) => m.key === key)?.chairPeriods;
+    expect(chair("2019-05", "茅根茂彦")).toEqual([
+      { from: "2019-05-17", to: "2021-05-06" },
+    ]);
+    expect(chair("2019-05", "蛭田三雄")).toEqual([
+      { from: "2021-05-18", to: "2023-04-30" },
+    ]);
+    expect(chair("2011-05", "飛田謙一")).toEqual([
+      { from: "2011-05-17", to: "2013-05-15" },
+      { from: "2013-05-17", to: "2015-04-30" },
+    ]);
+  });
+
+  it("前の任期は28人から始まり、平成27年・令和元年の任期に退任が2人ずつ", () => {
+    expect(
+      TERM_ROSTERS.filter((t) => !t.isCurrent).map((t) => [
+        t.id,
+        countTermChanges(t),
+      ])
+    ).toEqual([
+      ["2019-05", { initial: 28, joined: 0, left: 2 }],
+      ["2015-05", { initial: 28, joined: 0, left: 2 }],
+      ["2011-05", { initial: 28, joined: 0, left: 0 }],
+    ]);
+  });
 });
 
 describe("listMemberTerms / ALL_MEMBER_KEYS", () => {
-  it("現職と今期の途中で退任した議員が議員ページのキーに入り、笠間市の議員は入らない", () => {
+  it("現職・今期の途中で退任した議員・前の任期の議員が議員ページのキーに入り、笠間市の議員は入らない", () => {
     expect(ALL_MEMBER_KEYS.has("吉田修一")).toBe(true);
     expect(ALL_MEMBER_KEYS.has("照山晃央")).toBe(true);
+    expect(ALL_MEMBER_KEYS.has("茅根茂彦")).toBe(true);
+    expect(ALL_MEMBER_KEYS.has("樫村英紀")).toBe(true);
     expect(ALL_MEMBER_KEYS.has("畑岡洋二")).toBe(false);
-    expect(ALL_MEMBER_KEYS.size).toBe(24);
+    // 今の任期24人 + 前の任期だけの22人
+    expect(ALL_MEMBER_KEYS.size).toBe(46);
   });
 
-  it("出ていた任期を返す", () => {
+  it("出ていた任期を返す（新しい順）", () => {
     expect(listMemberTerms("佐藤三夫").map((e) => e.roster.id)).toEqual([
       "2023-05",
+      "2019-05",
+      "2015-05",
+      "2011-05",
+    ]);
+    expect(listMemberTerms("藤森結花").map((e) => e.roster.id)).toEqual([
+      "2023-05",
+      "2019-05",
     ]);
     expect(listMemberTerms("畑岡洋二")).toEqual([]);
   });
 });
 
 describe("listPastMembersByLastJoined", () => {
-  it("今の名簿の議員は入らず、今期の途中で退任した人は入る", () => {
+  it("今の名簿の議員は入らず、最後の任期の新しい順・議席の順に並ぶ", () => {
     const keys = listPastMembersByLastJoined().map((m) => m.key);
-    expect(keys).toEqual(["照山晃央"]);
+    expect(keys).toEqual([
+      "照山晃央",
+      // 令和元年5月〜令和5年4月
+      "千葉達夫",
+      "杉本和子",
+      "瀬谷幸伸",
+      "伊藤健也",
+      "青木俊一",
+      "石井仁志",
+      "白土仙三郎",
+      "舘野清道",
+      "茅根茂彦",
+      // 平成27年5月〜平成31年4月
+      "塚田明人",
+      "髙安博明",
+      "薄井五月",
+      "大曽根勝正",
+      "岡部光雄",
+      "大庭弘美",
+      "井上清",
+      "内山英信",
+      // 平成23年5月〜平成27年4月
+      "樫村英紀",
+      "黒澤信弘",
+      "中川雅子",
+      "村田悦雄",
+      "助川吉洋",
+    ]);
   });
 });

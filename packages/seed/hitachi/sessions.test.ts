@@ -29,9 +29,11 @@ describe("HITACHI_SESSIONS", () => {
     expect(votes?.notes[0]).toMatch(/^議員ごとの賛否は、まだ載せていません（日立市議会だより第221集/);
   });
 
-  it("議会だよりの賛否: 令和4年第1回臨時会のほかは転記済みで、全議案を載せた号の会期は全議案に表がある", () => {
+  it("議会だよりの賛否: 平成29年までと令和4年第1回臨時会のほかは転記済みで、全議案を載せた号の会期は全議案に表がある", () => {
     const notYet = HITACHI_SESSIONS.filter((s) => !s.votesTranscribed).map((s) => s.slug);
-    expect(notYet).toEqual(["hitachi-r4-1-rinji"]);
+    // 第187〜203集（平成26年第1回定例会〜平成29年第4回定例会）には「議員の賛否」の表が無い
+    expect(notYet.filter((slug) => !/^hitachi-h(2[6-9])-/.test(slug))).toEqual(["hitachi-r4-1-rinji"]);
+    expect(notYet).toHaveLength(19);
     expect(MISSING_IN_FULL_VOTE_TABLES).toEqual([]);
     // 第208集（平成31年第1回定例会）〜第216集（令和2年第4回定例会）は全議案を載せている
     const r24 = HITACHI_SESSIONS.find((s) => s.slug === "hitachi-r2-4-teirei")!;

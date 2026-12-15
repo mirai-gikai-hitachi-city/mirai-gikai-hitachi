@@ -98,6 +98,9 @@ export function buildBillContent(session: HitachiSession, bill: HitachiBill): st
     `- **議決結果**: ${bill.resultLabel}`,
     `- **${pending ? "継続審査とした日" : "議決日"}**: ${bill.decidedOn}`,
     ...(bill.pdfUrl ? [`- **議案の本文**: [PDF](${bill.pdfUrl})（日立市公式ウェブサイト）`] : []),
+    ...(bill.titleSource
+      ? [`- **番号・件名の出典**: [${bill.titleSource.label}（PDF）](${bill.titleSource.url})（日立市公式ウェブサイト）`]
+      : []),
     "",
     ...buildBillSourceSection({
       sessionName: session.name,
@@ -105,6 +108,7 @@ export function buildBillContent(session: HitachiSession, bill: HitachiBill): st
       officialPageTitle: session.sourceTitle,
       isOngoing: false,
       descriptionSource: bill.source,
+      ...(session.resultSource ? { resultSource: session.resultSource } : {}),
     }),
   ].join("\n");
 }

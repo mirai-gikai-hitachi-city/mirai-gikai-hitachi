@@ -3,6 +3,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { TextLink } from "@/components/ui/text-link";
+import { isVisibleHref } from "@/config/site-sections";
 import { getCouncilTermById } from "@/features/general-questions/shared/utils/council-terms";
 import { routes } from "@/lib/routes";
 import type { CouncilTerm, TermMember } from "../../shared/data/member-terms";
@@ -108,12 +109,15 @@ export function PastTermMemberListPage({ term }: { term: CouncilTerm }) {
         ))}
       </div>
       <PastTermMidTermChanges term={term} />
-      <TextLink
-        href={routes.sessionTerm(term.id) as Route}
-        className="mt-6 text-sm"
-      >
-        この任期のまとめ（会期・議案・一般質問の回数）を見る
-      </TextLink>
+      {/* 任期ごとのまとめ（/sessions/terms）は隠しているあいだリンクしない */}
+      {isVisibleHref(routes.sessionTerm(term.id)) && (
+        <TextLink
+          href={routes.sessionTerm(term.id) as Route}
+          className="mt-6 text-sm"
+        >
+          この任期のまとめ（会期・議案・一般質問の回数）を見る
+        </TextLink>
+      )}
     </MemberListShell>
   );
 }

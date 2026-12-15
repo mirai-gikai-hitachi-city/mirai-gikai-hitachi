@@ -24,6 +24,10 @@ describe("termForSessionKey", () => {
     expect(termForSessionKey("hitachi-r5-2-teirei")?.id).toBe("2023-05");
     expect(termForSessionKey("hitachi-h31-1-teirei")?.id).toBe("2015-05");
     expect(termForSessionKey("hitachi-r1-2-teirei")?.id).toBe("2019-05");
+    // 平成27年の改選：3月の定例会までが平成23年5月からの任期
+    expect(termForSessionKey("hitachi-h26-1-teirei")?.id).toBe("2011-05");
+    expect(termForSessionKey("hitachi-h27-1-teirei")?.id).toBe("2011-05");
+    expect(termForSessionKey("hitachi-h27-2-teirei")?.id).toBe("2015-05");
   });
 
   it("表に無い年は null", () => {

@@ -54,10 +54,12 @@ export interface ScrapedSession {
   /**
    * 初日・最終日をどこで確かめたか。
    * stream: 本会議録画のサイトの「開会」と「閉会（最終日）」の日 /
+   * minutes: 録画のサイトで開会・閉会が分からない会期（令和3年第2回定例会より前の定例会と、臨時会）は、
+   * 会議録の「会議録一覧」の期間（本会議の会議録のある最初と最後の日） /
    * known-days: 初日は未確認。録画のある日（一般質問など）と議決年月日のうち、いちばん早い日と遅い日
-   * （令和4年第1回より前の定例会と、録画の無い臨時会。本当の初日はこれより前のことがある）
+   * （会議録一覧にも無い会期だけ。本当の初日はこれより前のことがある）
    */
-  datesSource?: "stream" | "known-days";
+  datesSource?: "stream" | "minutes" | "known-days";
 }
 
 export interface ResultsIndex {
@@ -202,6 +204,47 @@ export function parseStreamSessionDays(
     if (text.includes("閉会") || text.includes("最終日")) endDate = date;
   }
   return { startDate, endDate, days };
+}
+
+export interface MinutesLibraryTerm {
+  /** 西暦の年（見出し「令和元年〔平成31年〕」は 2019） */
+  year: number;
+  /** 第何回か */
+  number: number;
+  kind: "定例会" | "臨時会";
+  /** リンクの TermStart・TermEnd（本会議の会議録のある最初と最後の日） */
+  startDate: string;
+  endDate: string;
+}
+
+/**
+ * 会議録（dbsr.jp）の「会議録一覧」（Template=search-library）から、年ごとの会期と
+ * その期間（リンクの TermStart〜TermEnd）を読む
+ */
+export function parseMinutesLibrary(html: string): MinutesLibraryTerm[] {
+  const terms: MinutesLibraryTerm[] = [];
+  for (const dl of html.matchAll(/<dl[^>]*>([\s\S]*?)<\/dl>/gi)) {
+    const dt = dl[1].match(/<dt[^>]*>([\s\S]*?)<\/dt>/i);
+    if (!dt) continue;
+    const y = stripTags(dt[1]).match(/^(令和|平成)\s*(元|\d+)\s*年/);
+    if (!y) continue;
+    const year = eraYear(y[1] as keyof typeof ERA_BASE, y[2]);
+    for (const a of dl[1].matchAll(/<a\s[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+      const href = a[1].replace(/&amp;/g, "&");
+      const start = href.match(/TermStart=(\d{4}-\d{2}-\d{2})/)?.[1];
+      const end = href.match(/TermEnd=(\d{4}-\d{2}-\d{2})/)?.[1];
+      const name = stripTags(a[2]).match(/^第\s*(\d+)\s*回\s*(定例会|臨時会)$/);
+      if (!start || !end || !name) continue;
+      terms.push({
+        year,
+        number: Number(name[1]),
+        kind: name[2] as "定例会" | "臨時会",
+        startDate: start,
+        endDate: end,
+      });
+    }
+  }
+  return terms;
 }
 
 /** 会期キー（hitachi-r8-3-teirei）の西暦の年 */

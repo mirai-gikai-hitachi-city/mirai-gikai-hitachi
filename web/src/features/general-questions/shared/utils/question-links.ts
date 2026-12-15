@@ -2,7 +2,7 @@ import type {
   GeneralQuestionRecord,
   QuestionOutlineItem,
 } from "@mirai-gikai/shared/council/types";
-import { compactMemberName } from "./group-questions";
+import { compactMemberName, matchKeyOfMemberName } from "./group-questions";
 
 /** 議員ページへリンクしてよいか判定するための情報 */
 export interface MemberLinkContext {
@@ -19,7 +19,13 @@ export function resolveMemberPageKey(
   context: MemberLinkContext
 ): string | null {
   const key = compactMemberName(person.name);
-  return context.memberNames.has(key) ? key : null;
+  if (context.memberNames.has(key)) return key;
+  // 資料による字体の違い（髙安／高安など）は同じ人とみなし、議員ページのキーを返す
+  const matchKey = matchKeyOfMemberName(person.name);
+  for (const name of context.memberNames) {
+    if (matchKeyOfMemberName(name) === matchKey) return name;
+  }
+  return null;
 }
 
 /**

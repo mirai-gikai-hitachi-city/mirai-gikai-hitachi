@@ -28,7 +28,7 @@ export function Hero({ sessions }: { sessions: HeaderSessionLink[] }) {
             {/* 文節単位のinline-blockで、拡大フォント環境でも語の途中で折り返さないようにする */}
             <h1 className="font-bold text-2xl md:text-3xl leading-relaxed text-mirai-text">
               <span className="inline-block">{COUNCIL_NAME}の</span>
-              <span className="inline-block">令和元年からの議案を、</span>
+              <span className="inline-block">平成26年からの議案を、</span>
               <br />
               <span className="inline-block">できるだけ</span>
               <span className="inline-block">見やすく整理し、</span>

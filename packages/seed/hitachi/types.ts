@@ -34,6 +34,11 @@ export type HitachiResultLabel =
   | "選任同意"
   | "任命同意"
   | "推薦同意"
+  /**
+   * 市の表に無い言葉。平成28年第4回定例会 議案第76号（名誉市民選定の同意）は、会議録の
+   * 「市長提案のとおり同意することに決しました」のとおり「同意」とした（results-h26-h30.json）
+   */
+  | "同意"
   | "原案否決"
   /** その会期では決まらず、次の会期に持ち越し（決算の認定など）。次の会期の表に結果が載る */
   | "継続審査";
@@ -45,6 +50,7 @@ export const HITACHI_RESULT_LABELS: ReadonlySet<string> = new Set<HitachiResultL
   "選任同意",
   "任命同意",
   "推薦同意",
+  "同意",
   "原案否決",
   "継続審査",
 ]);
@@ -79,6 +85,11 @@ export interface HitachiBill {
   pdfUrl?: string;
   /** 前の会期で継続審査になった議案（その会期の名前） */
   continuedFrom?: string;
+  /**
+   * 番号・件名を写した議会だよりの面（市の議決結果のページが無い平成30年までの会期だけ）。
+   * 例: { label: "日立市議会だより第187集 2面", url: PDF }
+   */
+  titleSource?: { label: string; url: string };
 }
 
 export interface HitachiSession {
@@ -89,9 +100,15 @@ export interface HitachiSession {
   endDate: string;
   /** 初日が未確認のときの断り書き（会期のページには出さず、seed のコメント代わりに残す） */
   datesNote?: string;
-  /** 議決結果を確かめられる公式サイトのページ */
+  /** 議決結果を確かめられる公式サイトのページ（平成30年までの会期は議会だよりの号のページ） */
   sourceUrl: string;
   sourceTitle: string;
+  /**
+   * 議決結果の出典。省略時は sourceUrl のページ（令和元年からの市の議決結果の表、
+   * 平成30年の会期は議会だよりの「提出議案の議決結果一覧」）。
+   * minutes: 議会だよりに議案ごとの結果が無い平成26〜29年の会期。結果と議決日は本会議録の採決による
+   */
+  resultSource?: "minutes";
   /** 議案の本文（分冊の PDF） */
   attachments: readonly { label: string; url: string }[];
   /**

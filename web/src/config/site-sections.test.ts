@@ -14,10 +14,6 @@ describe("isHiddenSectionPath", () => {
     "/petitions",
     "/council",
     "/council/petitions",
-    // 前の任期の議員一覧（日立市の前の任期の名簿はまだ無い）
-    "/members/terms",
-    "/members/terms/2019-05",
-    "/members/terms/2019-05/by-faction",
     "/sessions",
     "/sessions/",
     "/sessions/terms/2023-05",
@@ -44,6 +40,11 @@ describe("isHiddenSectionPath", () => {
     "/members/by-committee",
     "/members/chairs",
     "/members/%E5%90%89%E7%94%B0%E4%BF%AE%E4%B8%80",
+    // 前の任期の議員一覧も日立市の名簿（平成23年5月〜令和5年4月）で公開（2026-12-16）
+    "/members/terms",
+    "/members/terms/2019-05",
+    "/members/terms/2019-05/by-faction",
+    "/members/terms/2011-05/by-committee",
     // 一般質問は日立市のデータで公開（2026-12-16）
     "/questions",
     "/questions/hitachi-r8-3-teirei",

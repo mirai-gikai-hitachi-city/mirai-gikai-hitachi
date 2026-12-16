@@ -5,6 +5,7 @@ import { GeneralQuestionSessionPage } from "@/features/general-questions/server/
 import {
   getQuestionLinkContext,
   getQuestionSessionGroups,
+  selectRepresentativeQuestionsForSession,
 } from "@/features/general-questions/server/loaders/get-general-questions";
 import { routes } from "@/lib/routes";
 import { describeQuestionSession } from "@/lib/seo/page-copy";
@@ -43,8 +44,7 @@ export async function generateMetadata({
   const title = `${COUNCIL_NAME} ${found.group.sessionName}の一般質問`;
   const description = describeQuestionSession({
     sessionName: found.group.sessionName,
-    // 会派代表質問と一般質問の両方に出る議員がいるので、重ねない
-    memberNames: [...new Set(found.group.records.map((r) => r.memberName))],
+    memberNames: found.group.records.map((r) => r.memberName),
   });
   return {
     title,
@@ -71,6 +71,9 @@ export default async function QuestionSessionPage({
       older={found.older}
       newer={found.newer}
       context={context}
+      otherKindCount={
+        selectRepresentativeQuestionsForSession(sessionKey).length
+      }
     />
   );
 }

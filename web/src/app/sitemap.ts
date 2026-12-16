@@ -9,6 +9,7 @@ import { getCommitteeSlug } from "@/features/committees/shared/utils/committee-s
 import { getAllDietSessions } from "@/features/diet-sessions/server/loaders/get-all-diet-sessions";
 import {
   getQuestionSessionGroups,
+  getRepresentativeSessionGroups,
   QUESTION_DAY_RECORD_NAME,
 } from "@/features/general-questions/server/loaders/get-general-questions";
 import {
@@ -237,6 +238,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const latestQuestionUpdatedAt = latestOf(
     questionSessionEntries.map((entry) => entry.lastModified)
   );
+  // 会派代表質問は一般質問とは別のページ（/representative-questions）
+  const representativeSessionEntries = getRepresentativeSessionGroups().map(
+    (group) => ({
+      url: `${baseUrl}${routes.representativeQuestionSession(group.sessionKey)}`,
+      lastModified: latestQuestionSessionDate({
+        firstDate: group.firstDate,
+        lastDate: group.lastDate,
+        answerRecords,
+        today,
+      }),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })
+  );
+  const latestRepresentativeUpdatedAt = latestOf(
+    representativeSessionEntries.map((entry) => entry.lastModified)
+  );
 
   // 公開中のトピック分析・AIインタビューのページ（データが無ければ空）
   const publishedBillIds = new Set(bills.map((bill) => bill.id));
@@ -338,6 +356,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.7,
     },
+    {
+      url: `${baseUrl}${routes.representativeQuestions()}`,
+      lastModified: latestRepresentativeUpdatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    },
     // 請願・陳情は議案（bills）から拾うので、議案の更新に連動させる
     {
       url: `${baseUrl}${routes.petitions()}`,
@@ -385,6 +409,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...committeeGroupUrls,
     ...committeeMeetingUrls,
     ...questionSessionEntries,
+    ...representativeSessionEntries,
     ...topicUrls,
     ...interviewUrls,
   ];

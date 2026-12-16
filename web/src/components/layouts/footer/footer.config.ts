@@ -30,6 +30,10 @@ export const primaryLinks: FooterLink[] = (
       href: routes.questions(),
     },
     {
+      label: "会派代表質問",
+      href: routes.representativeQuestions(),
+    },
+    {
       label: "請願・陳情",
       href: routes.petitions(),
     },

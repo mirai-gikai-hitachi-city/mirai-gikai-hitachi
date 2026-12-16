@@ -32,8 +32,6 @@ export function QuestionDaySections({
         >
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <DayHeading className="text-sm font-bold text-mirai-text-secondary">
-              {day.records.every((record) => record.isRepresentative) &&
-                "会派代表質問・"}
               {formatQuestionDayLabel(day)}
               <span className="ml-2 font-medium text-mirai-text-muted">
                 {day.records.length}人

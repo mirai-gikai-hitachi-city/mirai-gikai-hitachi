@@ -10,6 +10,7 @@ import {
   type LucideIcon,
   Menu,
   MessageSquareText,
+  MessagesSquare,
   Network,
   UsersRound,
 } from "lucide-react";
@@ -60,6 +61,11 @@ const ALL_NAV_GROUPS: NavGroup[] = [
         label: "一般質問を検索",
         href: routes.questions(),
         icon: MessageSquareText,
+      },
+      {
+        label: "会派代表質問",
+        href: routes.representativeQuestions(),
+        icon: MessagesSquare,
       },
       { label: "請願・陳情", href: routes.petitions(), icon: Inbox },
       { label: "議員一覧", href: routes.memberArchive(), icon: UsersRound },

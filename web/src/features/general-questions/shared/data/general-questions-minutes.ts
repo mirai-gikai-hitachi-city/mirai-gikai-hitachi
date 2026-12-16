@@ -51,19 +51,22 @@ const H23_2_DAY1 = {
   ...H23_2,
   questionDate: "2011-06-13",
   dayIndex: 1,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1319073938_doc_56_2.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1319073938_doc_56_2.pdf",
 } as const;
 const H23_2_DAY2 = {
   ...H23_2,
   questionDate: "2011-06-14",
   dayIndex: 2,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1319073938_doc_56_3.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1319073938_doc_56_3.pdf",
 } as const;
 const H23_2_DAY3 = {
   ...H23_2,
   questionDate: "2011-06-15",
   dayIndex: 3,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1319073938_doc_56_4.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1319073938_doc_56_4.pdf",
 } as const;
 
 const H23_2_RECORDS: readonly GeneralQuestionRecord[] = [
@@ -71,7 +74,11 @@ const H23_2_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H23_2_DAY1,
     order: 1,
     memberName: "横倉 きん",
-    items: ["震災復旧と防災対策について", "福島第一原発関連の問題について", "就学援助制度について"],
+    items: [
+      "震災復旧と防災対策について",
+      "福島第一原発関連の問題について",
+      "就学援助制度について",
+    ],
   }),
   fromMinutes({
     ...H23_2_DAY1,
@@ -104,7 +111,12 @@ const H23_2_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H23_2_DAY1,
     order: 5,
     memberName: "石田 安夫",
-    items: ["公共施設の耐震化について", "学校の放射線量について", "英語指導助手について", "通学路の安全対策について"],
+    items: [
+      "公共施設の耐震化について",
+      "学校の放射線量について",
+      "英語指導助手について",
+      "通学路の安全対策について",
+    ],
   }),
   fromMinutes({
     ...H23_2_DAY2,
@@ -134,7 +146,12 @@ const H23_2_RECORDS: readonly GeneralQuestionRecord[] = [
     order: 9,
     memberName: "野口 圓",
     // 会議録では題を名乗っていないので、議会だより第22号の見出しを使う
-    items: ["大震災関連について", "放射能関連について", "ＴＰＰ関連について", "捨て犬、捨て猫の問題について"],
+    items: [
+      "大震災関連について",
+      "放射能関連について",
+      "ＴＰＰ関連について",
+      "捨て犬、捨て猫の問題について",
+    ],
   }),
   fromMinutes({
     ...H23_2_DAY2,
@@ -142,7 +159,11 @@ const H23_2_RECORDS: readonly GeneralQuestionRecord[] = [
     memberName: "石松 俊雄",
     // 1つ目は題を名乗っていないので議会だより第22号の見出しを使う。
     // 3つ目は会議録で「土地改良区の施設使用料に関する質問」と言っているので、「に関して」の形で切り出す（運営者の判断。2026-11-24）
-    items: ["大震災と防災計画について", "河川の被災と洪水対策について", "土地改良区の施設使用料に関して"],
+    items: [
+      "大震災と防災計画について",
+      "河川の被災と洪水対策について",
+      "土地改良区の施設使用料に関して",
+    ],
   }),
   fromMinutes({
     ...H23_2_DAY3,
@@ -181,19 +202,22 @@ const H23_3_DAY1 = {
   ...H23_3,
   questionDate: "2011-09-13",
   dayIndex: 1,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1322549192_doc_56_2.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1322549192_doc_56_2.pdf",
 } as const;
 const H23_3_DAY2 = {
   ...H23_3,
   questionDate: "2011-09-14",
   dayIndex: 2,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1322549192_doc_56_3.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1322549192_doc_56_3.pdf",
 } as const;
 const H23_3_DAY3 = {
   ...H23_3,
   questionDate: "2011-09-15",
   dayIndex: 3,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1322549192_doc_56_4.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1322549192_doc_56_4.pdf",
 } as const;
 
 const H23_3_RECORDS: readonly GeneralQuestionRecord[] = [
@@ -276,7 +300,10 @@ const H23_3_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H23_3_DAY2,
     order: 10,
     memberName: "石田 安夫",
-    items: ["防災授業を含めた救命士育成について", "東日本大震災復興基本法について"],
+    items: [
+      "防災授業を含めた救命士育成について",
+      "東日本大震災復興基本法について",
+    ],
   }),
   fromMinutes({
     ...H23_3_DAY3,
@@ -288,21 +315,33 @@ const H23_3_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H23_3_DAY3,
     order: 12,
     memberName: "横倉 きん",
-    items: ["国民健康保険について", "市民の健康づくりについて", "放射能汚染対策について"],
+    items: [
+      "国民健康保険について",
+      "市民の健康づくりについて",
+      "放射能汚染対策について",
+    ],
   }),
   fromMinutes({
     ...H23_3_DAY3,
     order: 13,
     memberName: "石松 俊雄",
     // 1つ目は題を名乗っておらず、議会だよりにも載っていないので、会議録の質問の中の言葉を使う
-    items: ["基準モデルと改定モデルの違いについて", "ファシリティーマネジメントについて", "廃棄物処理について"],
+    items: [
+      "基準モデルと改定モデルの違いについて",
+      "ファシリティーマネジメントについて",
+      "廃棄物処理について",
+    ],
   }),
   fromMinutes({
     ...H23_3_DAY3,
     order: 14,
     memberName: "藤枝 浩",
     // 会議録では題を名乗っていないので、議会だより第23号の見出しを使う
-    items: ["震災の復旧状況について", "放射能測定器の管理運用について", "笠間給食センターの建て替えについて"],
+    items: [
+      "震災の復旧状況について",
+      "放射能測定器の管理運用について",
+      "笠間給食センターの建て替えについて",
+    ],
   }),
 ];
 
@@ -315,19 +354,22 @@ const H23_4_DAY1 = {
   ...H23_4,
   questionDate: "2011-12-09",
   dayIndex: 1,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1370327262_doc_56_1.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1370327262_doc_56_1.pdf",
 } as const;
 const H23_4_DAY2 = {
   ...H23_4,
   questionDate: "2011-12-12",
   dayIndex: 2,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1329443117_doc_56_3.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1329443117_doc_56_3.pdf",
 } as const;
 const H23_4_DAY3 = {
   ...H23_4,
   questionDate: "2011-12-13",
   dayIndex: 3,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1329443117_doc_56_4.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1329443117_doc_56_4.pdf",
 } as const;
 
 const H23_4_RECORDS: readonly GeneralQuestionRecord[] = [
@@ -368,7 +410,10 @@ const H23_4_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H23_4_DAY1,
     order: 4,
     memberName: "小磯 節子",
-    items: ["地場農産物振興拡大事業について", "県道上吉影岩間線の堅倉街道踏切の改良工事について"],
+    items: [
+      "地場農産物振興拡大事業について",
+      "県道上吉影岩間線の堅倉街道踏切の改良工事について",
+    ],
   }),
   fromMinutes({
     ...H23_4_DAY1,
@@ -396,7 +441,10 @@ const H23_4_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H23_4_DAY2,
     order: 8,
     memberName: "畑岡 洋二",
-    items: ["市政情報の市民への提供方法について", "笠間市一般廃棄物処理手数料収納事務委託手数料について"],
+    items: [
+      "市政情報の市民への提供方法について",
+      "笠間市一般廃棄物処理手数料収納事務委託手数料について",
+    ],
   }),
   fromMinutes({
     ...H23_4_DAY2,
@@ -446,19 +494,22 @@ const H24_1_DAY1 = {
   ...H24_1,
   questionDate: "2012-03-13",
   dayIndex: 1,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1338428457_doc_56_2.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1338428457_doc_56_2.pdf",
 } as const;
 const H24_1_DAY2 = {
   ...H24_1,
   questionDate: "2012-03-14",
   dayIndex: 2,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1338428457_doc_56_3.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1338428457_doc_56_3.pdf",
 } as const;
 const H24_1_DAY3 = {
   ...H24_1,
   questionDate: "2012-03-15",
   dayIndex: 3,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1338428457_doc_56_4.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1338428457_doc_56_4.pdf",
 } as const;
 
 const H24_1_RECORDS: readonly GeneralQuestionRecord[] = [
@@ -476,7 +527,11 @@ const H24_1_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H24_1_DAY1,
     order: 2,
     memberName: "石田 安夫",
-    items: ["都市鉱山活用について", "歩道グレードアップ事業について", "デマンド交通について"],
+    items: [
+      "都市鉱山活用について",
+      "歩道グレードアップ事業について",
+      "デマンド交通について",
+    ],
   }),
   fromMinutes({
     ...H24_1_DAY1,
@@ -495,7 +550,10 @@ const H24_1_RECORDS: readonly GeneralQuestionRecord[] = [
     order: 4,
     memberName: "石松 俊雄",
     // 2つ目は題を読み上げておらず、議会だよりにも載っていないので、会議録の質問の中の言葉を使う
-    items: ["合併10年後からの地方交付税の動向と市の財政計画について", "地域主権関連３法について"],
+    items: [
+      "合併10年後からの地方交付税の動向と市の財政計画について",
+      "地域主権関連３法について",
+    ],
   }),
   fromMinutes({
     ...H24_1_DAY1,
@@ -512,7 +570,12 @@ const H24_1_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H24_1_DAY2,
     order: 6,
     memberName: "西山 猛",
-    items: ["都市計画について", "通年型観光について", "男女共同参画について", "応急仮設住宅"],
+    items: [
+      "都市計画について",
+      "通年型観光について",
+      "男女共同参画について",
+      "応急仮設住宅",
+    ],
   }),
   fromMinutes({
     ...H24_1_DAY2,
@@ -539,7 +602,10 @@ const H24_1_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H24_1_DAY2,
     order: 9,
     memberName: "大関 久義",
-    items: ["笠間市公用車の利用について", "笠間稲荷門前通り拠点整備事業及び周辺関連事業と観光について"],
+    items: [
+      "笠間市公用車の利用について",
+      "笠間稲荷門前通り拠点整備事業及び周辺関連事業と観光について",
+    ],
   }),
   fromMinutes({
     ...H24_1_DAY3,
@@ -551,7 +617,11 @@ const H24_1_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H24_1_DAY3,
     order: 11,
     memberName: "鈴木 裕士",
-    items: ["人口対策について", "防災無線について", "先の震災に伴う廃棄物の処理に関して"],
+    items: [
+      "人口対策について",
+      "防災無線について",
+      "先の震災に伴う廃棄物の処理に関して",
+    ],
   }),
 ];
 
@@ -564,19 +634,22 @@ const H24_2_DAY1 = {
   ...H24_2,
   questionDate: "2012-06-12",
   dayIndex: 1,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1346026201_doc_56_2.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1346026201_doc_56_2.pdf",
 } as const;
 const H24_2_DAY2 = {
   ...H24_2,
   questionDate: "2012-06-13",
   dayIndex: 2,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1346026201_doc_56_3.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1346026201_doc_56_3.pdf",
 } as const;
 const H24_2_DAY3 = {
   ...H24_2,
   questionDate: "2012-06-14",
   dayIndex: 3,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1346026201_doc_56_4.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1346026201_doc_56_4.pdf",
 } as const;
 
 const H24_2_RECORDS: readonly GeneralQuestionRecord[] = [
@@ -609,7 +682,10 @@ const H24_2_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H24_2_DAY1,
     order: 5,
     memberName: "大関 久義",
-    items: ["畜産試験場跡地の雨水排水処理施設整備について", "自警団への補助金制度について"],
+    items: [
+      "畜産試験場跡地の雨水排水処理施設整備について",
+      "自警団への補助金制度について",
+    ],
   }),
   fromMinutes({
     ...H24_2_DAY2,
@@ -679,7 +755,11 @@ const H24_2_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H24_2_DAY3,
     order: 12,
     memberName: "畑岡 洋二",
-    items: ["市税等の納付方法について", "公衆無線ＬＡＮについて", "笠間の菊まつりについて"],
+    items: [
+      "市税等の納付方法について",
+      "公衆無線ＬＡＮについて",
+      "笠間の菊まつりについて",
+    ],
   }),
 ];
 
@@ -692,19 +772,22 @@ const H24_3_DAY1 = {
   ...H24_3,
   questionDate: "2012-09-18",
   dayIndex: 1,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1354152863_doc_56_2.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1354152863_doc_56_2.pdf",
 } as const;
 const H24_3_DAY2 = {
   ...H24_3,
   questionDate: "2012-09-19",
   dayIndex: 2,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1354152863_doc_56_3.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1354152863_doc_56_3.pdf",
 } as const;
 const H24_3_DAY3 = {
   ...H24_3,
   questionDate: "2012-09-20",
   dayIndex: 3,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1354152863_doc_56_4.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1354152863_doc_56_4.pdf",
 } as const;
 
 const H24_3_RECORDS: readonly GeneralQuestionRecord[] = [
@@ -788,7 +871,10 @@ const H24_3_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H24_3_DAY2,
     order: 9,
     memberName: "石田 安夫",
-    items: ["自然エネルギー活用助成事業について", "地域維持型契約方式の活用について"],
+    items: [
+      "自然エネルギー活用助成事業について",
+      "地域維持型契約方式の活用について",
+    ],
   }),
   fromMinutes({
     ...H24_3_DAY3,
@@ -813,19 +899,22 @@ const H24_4_DAY1 = {
   ...H24_4,
   questionDate: "2012-12-13",
   dayIndex: 1,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1360799867_doc_56_2.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1360799867_doc_56_2.pdf",
 } as const;
 const H24_4_DAY2 = {
   ...H24_4,
   questionDate: "2012-12-14",
   dayIndex: 2,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1360799867_doc_56_3.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1360799867_doc_56_3.pdf",
 } as const;
 const H24_4_DAY3 = {
   ...H24_4,
   questionDate: "2012-12-17",
   dayIndex: 3,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1360799867_doc_56_4.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1360799867_doc_56_4.pdf",
 } as const;
 
 /** 平成25年第1回定例会（3月）。一般質問は13日・14日・15日の3日間で11人 */
@@ -837,19 +926,22 @@ const H25_1_DAY1 = {
   ...H25_1,
   questionDate: "2013-03-13",
   dayIndex: 1,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1369887087_doc_56_2.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1369887087_doc_56_2.pdf",
 } as const;
 const H25_1_DAY2 = {
   ...H25_1,
   questionDate: "2013-03-14",
   dayIndex: 2,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1369887087_doc_56_3.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1369887087_doc_56_3.pdf",
 } as const;
 const H25_1_DAY3 = {
   ...H25_1,
   questionDate: "2013-03-15",
   dayIndex: 3,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1369887087_doc_56_4.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1369887087_doc_56_4.pdf",
 } as const;
 
 const H25_1_RECORDS: readonly GeneralQuestionRecord[] = [
@@ -869,7 +961,11 @@ const H25_1_RECORDS: readonly GeneralQuestionRecord[] = [
     memberName: "鈴木 貞夫",
     // 1つ目は題を名乗っていないので議会だより第29号の見出しを使う。
     // 3つ目は「三つ目に、森林湖沼環境税ですね」と名乗っているが形が外れるので、議会だよりの見出しを使う（運営者の判断。2026-11-24）
-    items: ["笠間市防災計画について（原子力災害対策）", "エコフロンティアの問題について", "森林湖沼環境税の継続について"],
+    items: [
+      "笠間市防災計画について（原子力災害対策）",
+      "エコフロンティアの問題について",
+      "森林湖沼環境税の継続について",
+    ],
   }),
   fromMinutes({
     ...H25_1_DAY1,
@@ -882,14 +978,21 @@ const H25_1_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H25_1_DAY1,
     order: 4,
     memberName: "西山 猛",
-    items: ["笠間市駅周辺整備活性化プランとまちづくりについて", "県との連携について"],
+    items: [
+      "笠間市駅周辺整備活性化プランとまちづくりについて",
+      "県との連携について",
+    ],
   }),
   fromMinutes({
     ...H25_1_DAY1,
     order: 5,
     memberName: "石松 俊雄",
     // 2つ目は「地域包括ケア体制に関する質問」と名乗っているので「に関して」の形にする
-    items: ["公共交通政策について", "地域包括ケア体制に関して", "地域医療と市立病院整備方針について"],
+    items: [
+      "公共交通政策について",
+      "地域包括ケア体制に関して",
+      "地域医療と市立病院整備方針について",
+    ],
   }),
   fromMinutes({
     ...H25_1_DAY2,
@@ -952,19 +1055,22 @@ const H25_2_DAY1 = {
   ...H25_2,
   questionDate: "2013-06-12",
   dayIndex: 1,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1376352164_doc_56_2.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1376352164_doc_56_2.pdf",
 } as const;
 const H25_2_DAY2 = {
   ...H25_2,
   questionDate: "2013-06-13",
   dayIndex: 2,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1376352164_doc_56_3.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1376352164_doc_56_3.pdf",
 } as const;
 const H25_2_DAY3 = {
   ...H25_2,
   questionDate: "2013-06-14",
   dayIndex: 3,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1376352164_doc_56_4.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1376352164_doc_56_4.pdf",
 } as const;
 
 const H25_2_RECORDS: readonly GeneralQuestionRecord[] = [
@@ -984,19 +1090,30 @@ const H25_2_RECORDS: readonly GeneralQuestionRecord[] = [
     order: 2,
     memberName: "石松 俊雄",
     // 3つ目は「消費税増税による市政への影響と対応の質問」と名乗っていて形が外れる。議会だよりにも載っていない（運営者が了承。2026-11-24）
-    items: ["情報化政策について", "教育の情報化について", "消費税増税による市政への影響と対応"],
+    items: [
+      "情報化政策について",
+      "教育の情報化について",
+      "消費税増税による市政への影響と対応",
+    ],
   }),
   fromMinutes({
     ...H25_2_DAY1,
     order: 3,
     memberName: "石田 安夫",
-    items: ["選挙制度改正について", "電線の地中化について", "通学路の改善について"],
+    items: [
+      "選挙制度改正について",
+      "電線の地中化について",
+      "通学路の改善について",
+    ],
   }),
   fromMinutes({
     ...H25_2_DAY1,
     order: 4,
     memberName: "鈴木 貞夫",
-    items: ["笠間市の原子力災害対策計画について", "エコフロンティア問題の管理について"],
+    items: [
+      "笠間市の原子力災害対策計画について",
+      "エコフロンティア問題の管理について",
+    ],
   }),
   fromMinutes({
     ...H25_2_DAY1,
@@ -1017,7 +1134,10 @@ const H25_2_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H25_2_DAY2,
     order: 7,
     memberName: "野口 圓",
-    items: ["学校におけるいじめについて", "笠間市防災計画の中の原子力対策計画について"],
+    items: [
+      "学校におけるいじめについて",
+      "笠間市防災計画の中の原子力対策計画について",
+    ],
   }),
   fromMinutes({
     ...H25_2_DAY2,
@@ -1064,19 +1184,22 @@ const H25_3_DAY1 = {
   ...H25_3,
   questionDate: "2013-09-17",
   dayIndex: 1,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1386037928_doc_78_3.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1386037928_doc_78_3.pdf",
 } as const;
 const H25_3_DAY2 = {
   ...H25_3,
   questionDate: "2013-09-18",
   dayIndex: 2,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1386037928_doc_78_4.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1386037928_doc_78_4.pdf",
 } as const;
 const H25_3_DAY3 = {
   ...H25_3,
   questionDate: "2013-09-19",
   dayIndex: 3,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1386037928_doc_78_5.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1386037928_doc_78_5.pdf",
 } as const;
 
 const H25_3_RECORDS: readonly GeneralQuestionRecord[] = [
@@ -1084,7 +1207,10 @@ const H25_3_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H25_3_DAY1,
     order: 1,
     memberName: "野口 圓",
-    items: ["ＮＰＯ法人と市のかかわりについて", "社会福祉協議会と市のかかわりについて"],
+    items: [
+      "ＮＰＯ法人と市のかかわりについて",
+      "社会福祉協議会と市のかかわりについて",
+    ],
   }),
   fromMinutes({
     ...H25_3_DAY1,
@@ -1101,7 +1227,10 @@ const H25_3_RECORDS: readonly GeneralQuestionRecord[] = [
     order: 3,
     memberName: "畑岡 洋二",
     // 2つ目は会議録で読み上げたとおり
-    items: ["観光事業の国際化戦略について", "農産物「梅」というもののブランド戦略について"],
+    items: [
+      "観光事業の国際化戦略について",
+      "農産物「梅」というもののブランド戦略について",
+    ],
   }),
   fromMinutes({
     ...H25_3_DAY1,
@@ -1204,19 +1333,22 @@ const H25_4_DAY1 = {
   ...H25_4,
   questionDate: "2013-12-16",
   dayIndex: 1,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1392362820_doc_56_2.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1392362820_doc_56_2.pdf",
 } as const;
 const H25_4_DAY2 = {
   ...H25_4,
   questionDate: "2013-12-17",
   dayIndex: 2,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1392362820_doc_56_3.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1392362820_doc_56_3.pdf",
 } as const;
 const H25_4_DAY3 = {
   ...H25_4,
   questionDate: "2013-12-18",
   dayIndex: 3,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1392362820_doc_56_4.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1392362820_doc_56_4.pdf",
 } as const;
 
 const H25_4_RECORDS: readonly GeneralQuestionRecord[] = [
@@ -1262,7 +1394,10 @@ const H25_4_RECORDS: readonly GeneralQuestionRecord[] = [
     order: 5,
     memberName: "鈴木 貞夫",
     // 1つ目（再稼働と原子力災害対策）は会議録で題を読み上げていないので、議会だより第32号の見出しを使っている
-    items: ["福島原発と東海第二原発の再稼働問題について", "エコフロンティアの問題について"],
+    items: [
+      "福島原発と東海第二原発の再稼働問題について",
+      "エコフロンティアの問題について",
+    ],
   }),
   fromMinutes({
     ...H25_4_DAY2,
@@ -1274,7 +1409,10 @@ const H25_4_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H25_4_DAY2,
     order: 7,
     memberName: "飯田 正憲",
-    items: ["旧石岡採石場跡地埋め立てについて", "廃食油の再生利用のメリットについて"],
+    items: [
+      "旧石岡採石場跡地埋め立てについて",
+      "廃食油の再生利用のメリットについて",
+    ],
   }),
   fromMinutes({
     ...H25_4_DAY2,
@@ -1288,7 +1426,10 @@ const H25_4_RECORDS: readonly GeneralQuestionRecord[] = [
     order: 9,
     memberName: "鈴木 裕士",
     // 1つ目は「友部駅プラットホームのブラインドに関連すること」と名乗っていて形が外れるので、議会だより第32号の見出しを使っている（運営者が了承。2026-11-24）
-    items: ["ＪＲ友部駅について", "道路わきに設置されています道路案内標識について"],
+    items: [
+      "ＪＲ友部駅について",
+      "道路わきに設置されています道路案内標識について",
+    ],
   }),
   fromMinutes({
     ...H25_4_DAY2,
@@ -1331,19 +1472,22 @@ const H26_1_DAY1 = {
   ...H26_1,
   questionDate: "2014-03-10",
   dayIndex: 1,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1409720684_doc_153_2.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1409720684_doc_153_2.pdf",
 } as const;
 const H26_1_DAY2 = {
   ...H26_1,
   questionDate: "2014-03-11",
   dayIndex: 2,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1409720684_doc_153_3.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1409720684_doc_153_3.pdf",
 } as const;
 const H26_1_DAY3 = {
   ...H26_1,
   questionDate: "2014-03-13",
   dayIndex: 3,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1409720684_doc_153_4.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1409720684_doc_153_4.pdf",
 } as const;
 
 const H26_1_RECORDS: readonly GeneralQuestionRecord[] = [
@@ -1386,7 +1530,12 @@ const H26_1_RECORDS: readonly GeneralQuestionRecord[] = [
     order: 4,
     memberName: "野口 圓",
     // 1つ目は運営者が会議録の言い方「児童虐待の件」を選んだ。3つ目は運営者が議会だより第33号の見出し「企業誘致について」を選んだ（2026-11-24）
-    items: ["児童虐待の件", "雇用対策について", "企業誘致について", "大雪災害について"],
+    items: [
+      "児童虐待の件",
+      "雇用対策について",
+      "企業誘致について",
+      "大雪災害について",
+    ],
   }),
   fromMinutes({
     ...H26_1_DAY2,
@@ -1398,7 +1547,10 @@ const H26_1_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H26_1_DAY2,
     order: 6,
     memberName: "石松 俊雄",
-    items: ["受動喫煙防止対策について", "子ども・子育て新制度と市の対応について"],
+    items: [
+      "受動喫煙防止対策について",
+      "子ども・子育て新制度と市の対応について",
+    ],
   }),
   fromMinutes({
     ...H26_1_DAY2,
@@ -1436,19 +1588,22 @@ const H26_2_DAY1 = {
   ...H26_2,
   questionDate: "2014-06-11",
   dayIndex: 1,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1407463864_doc_56_3.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1407463864_doc_56_3.pdf",
 } as const;
 const H26_2_DAY2 = {
   ...H26_2,
   questionDate: "2014-06-12",
   dayIndex: 2,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1407463864_doc_56_4.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1407463864_doc_56_4.pdf",
 } as const;
 const H26_2_DAY3 = {
   ...H26_2,
   questionDate: "2014-06-13",
   dayIndex: 3,
-  minutesPdfUrl: "https://www.city.kasama.lg.jp/data/doc/1407463864_doc_56_5.pdf",
+  minutesPdfUrl:
+    "https://www.city.kasama.lg.jp/data/doc/1407463864_doc_56_5.pdf",
 } as const;
 
 const H26_2_RECORDS: readonly GeneralQuestionRecord[] = [
@@ -1467,7 +1622,10 @@ const H26_2_RECORDS: readonly GeneralQuestionRecord[] = [
     ...H26_2_DAY1,
     order: 2,
     memberName: "鹿志村 清一",
-    items: ["笠間の科学理科教育について", "洪水への防災・減災への取り組みについて"],
+    items: [
+      "笠間の科学理科教育について",
+      "洪水への防災・減災への取り組みについて",
+    ],
   }),
   fromMinutes({
     ...H26_2_DAY1,
@@ -1545,7 +1703,11 @@ const H26_2_RECORDS: readonly GeneralQuestionRecord[] = [
     memberName: "鈴木 裕士",
     // 1つ目は会議録で題を読み上げていないので、議会だより第34号の見出しを使っている。
     // 3つ目は運営者が議会だよりの見出しを選んだ（会議録は「道路の里親制度について」。2026-11-25）
-    items: ["認知症対策について", "農地・水環境保全活動について", "道路里親制度について"],
+    items: [
+      "認知症対策について",
+      "農地・水環境保全活動について",
+      "道路里親制度について",
+    ],
   }),
   fromMinutes({
     ...H26_2_DAY2,

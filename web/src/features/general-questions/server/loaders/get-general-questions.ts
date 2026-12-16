@@ -52,31 +52,68 @@ const ALL_GENERAL_QUESTIONS: readonly GeneralQuestionRecord[] =
     return dayoriSummary ? { ...record, dayoriSummary } : record;
   });
 
-/** 一般質問の全記録（公式サイトから作った静的データ） */
+/**
+ * 一般質問と会派代表質問の全記録（公式サイトから作った静的データ）。
+ * 議員ページ・任期のまとめのように、議員ごとに両方を数えたり並べたりするところで使う
+ */
 export function getAllGeneralQuestions(): readonly GeneralQuestionRecord[] {
   return ALL_GENERAL_QUESTIONS;
 }
 
+/**
+ * 一般質問だけ（会派代表質問を除く）。
+ * 会派代表質問は会派を代表して3月の施政方針に対して行うもので、議員が個人で通告する一般質問とは
+ * 性質が違うため、一覧・検索・会期ページは別にしている（/representative-questions）
+ */
+const ONLY_GENERAL_QUESTIONS: readonly GeneralQuestionRecord[] =
+  ALL_GENERAL_QUESTIONS.filter((record) => !record.isRepresentative);
+
+/** 会派代表質問だけ */
+const ONLY_REPRESENTATIVE_QUESTIONS: readonly GeneralQuestionRecord[] =
+  ALL_GENERAL_QUESTIONS.filter((record) => record.isRepresentative);
+
 /** 静的データは変わらないので、会期ごとのまとまりはモジュール読み込み時に一度だけ作る */
 const QUESTION_SESSION_GROUPS: readonly QuestionSessionGroup[] =
-  groupQuestionsBySession(ALL_GENERAL_QUESTIONS);
+  groupQuestionsBySession(ONLY_GENERAL_QUESTIONS);
+
+const REPRESENTATIVE_SESSION_GROUPS: readonly QuestionSessionGroup[] =
+  groupQuestionsBySession(ONLY_REPRESENTATIVE_QUESTIONS);
 
 /** 一般質問の検索用データ（静的データなので一度だけ作る。新しい順） */
 const QUESTION_SEARCH_ITEMS: readonly QuestionSearchItem[] =
-  buildQuestionSearchItems(ALL_GENERAL_QUESTIONS);
+  buildQuestionSearchItems(ONLY_GENERAL_QUESTIONS);
+
+/** 会期ごとの会派代表質問（新しい会期が先頭） */
+export function getRepresentativeSessionGroups(): readonly QuestionSessionGroup[] {
+  return REPRESENTATIVE_SESSION_GROUPS;
+}
+
+/** 特定の会期（slug）の会派代表質問（順番順）。無ければ空配列 */
+export function selectRepresentativeQuestionsForSession(
+  sessionKey: string | null
+): GeneralQuestionRecord[] {
+  return selectQuestionsForSession(ONLY_REPRESENTATIVE_QUESTIONS, sessionKey);
+}
+
+/** 特定の会期（slug）の一般質問（会派代表質問を除く、順番順）。無ければ空配列 */
+export function selectGeneralQuestionsForSession(
+  sessionKey: string | null
+): GeneralQuestionRecord[] {
+  return selectQuestionsForSession(ONLY_GENERAL_QUESTIONS, sessionKey);
+}
 
 export function getQuestionSearchItems(): readonly QuestionSearchItem[] {
   return QUESTION_SEARCH_ITEMS;
 }
 
-/** 会期ごとの一般質問（新しい会期が先頭） */
+/** 会期ごとの一般質問（会派代表質問を除く。新しい会期が先頭） */
 export function getQuestionSessionGroups(): readonly QuestionSessionGroup[] {
   return QUESTION_SESSION_GROUPS;
 }
 
-/** 特定の会期（slug）の一般質問の人数。会期が無ければ0 */
+/** 特定の会期（slug）の一般質問の人数（会派代表質問を除く）。会期が無ければ0 */
 export function countQuestionsForSession(sessionKey: string | null): number {
-  return selectQuestionsForSession(ALL_GENERAL_QUESTIONS, sessionKey).length;
+  return selectGeneralQuestionsForSession(sessionKey).length;
 }
 
 /**

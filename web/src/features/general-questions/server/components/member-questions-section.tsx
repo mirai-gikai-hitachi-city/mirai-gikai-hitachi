@@ -37,11 +37,23 @@ export async function MemberQuestionsSection({
   if (records.length === 0) return null;
   const context = await getQuestionLinkContext();
   const termGroups = groupQuestionsByTerm(records);
+  // 議員ごとのページなので、一般質問と会派代表質問の両方を並べる（カードに「会派代表質問」の印が付く）。
+  // 回数は性質が違うので分けて数える
+  const hasRepresentative = records.some((record) => record.isRepresentative);
+  const formatCount = (list: typeof records) => {
+    const representative = list.filter((r) => r.isRepresentative).length;
+    const general = list.length - representative;
+    return representative > 0
+      ? `一般質問${general}回・会派代表質問${representative}回`
+      : `${general}回`;
+  };
 
   return (
     <section className="mb-8 flex flex-col gap-3">
       <h2 className="text-lg font-bold text-mirai-text">
-        一般質問で取り上げたこと
+        {hasRepresentative
+          ? "一般質問・会派代表質問で取り上げたこと"
+          : "一般質問で取り上げたこと"}
       </h2>
       {termGroups.map(({ term, records: termRecords }, termIndex) => (
         <Disclosure
@@ -52,7 +64,7 @@ export async function MemberQuestionsSection({
             <h3 className="text-sm font-bold text-mirai-text">
               {term.label}
               <span className="ml-2 font-medium text-mirai-text-muted">
-                {termRecords.length}回
+                {formatCount(termRecords)}
               </span>
             </h3>
           }

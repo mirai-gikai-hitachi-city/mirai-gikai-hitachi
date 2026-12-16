@@ -83,6 +83,11 @@ export const routes = {
   questions: () => "/questions" as const,
   /** 定例会1回分の一般質問（sessionKey は diet_sessions.slug と同じ形式） */
   questionSession: (sessionKey: string) => `/questions/${sessionKey}` as const,
+  /** 会派代表質問の一覧（一般質問とは性質が違うので別のページにしている） */
+  representativeQuestions: () => "/representative-questions" as const,
+  /** 定例会1回分の会派代表質問 */
+  representativeQuestionSession: (sessionKey: string) =>
+    `/representative-questions/${sessionKey}` as const,
   petitions: () => "/petitions" as const,
 
   // ── 委員会 ────────────────────────────────────────

@@ -64,7 +64,11 @@ export const PAGE_COPY = {
   },
   questions: {
     title: `${COUNCIL_NAME}の一般質問を検索`,
-    description: `${COUNCIL_NAME}の定例会で議員が市長や市に質問する「一般質問」と「会派代表質問」の通告内容を、公式の一覧からそのまま載せています。質問者と質問事項に、公式の録画へのリンクを添えています。`,
+    description: `${COUNCIL_NAME}の定例会で議員が市長や市に質問する「一般質問」の通告内容を、公式の一覧からそのまま載せています。質問者と質問事項に、公式の録画へのリンクを添えています。`,
+  },
+  representativeQuestions: {
+    title: `${COUNCIL_NAME}の会派代表質問`,
+    description: `${COUNCIL_NAME}で会派を代表する議員が、3月の定例会で市長の施政方針を受けて行う「会派代表質問」を、平成26年から定例会ごとに載せています。質問者・会派・質問事項は公式の一覧からそのまま写し、公式の録画へのリンクを添えています。`,
   },
   petitions: {
     title: `${COUNCIL_NAME}の請願・陳情`,
@@ -222,12 +226,15 @@ export function describeMember({
 export function describeQuestionSession({
   sessionName,
   memberNames,
+  kindLabel = "一般質問",
 }: {
   sessionName: string;
   memberNames: readonly string[];
+  /** 「一般質問」か「会派代表質問」 */
+  kindLabel?: string;
 }): string {
   return joinWithinLimit({
-    prefix: `${COUNCIL_NAME} ${sessionName}で${memberNames.length}人の議員が通告した一般質問の質問事項を掲載しています。質問者: `,
+    prefix: `${COUNCIL_NAME} ${sessionName}で${memberNames.length}人の議員が通告した${kindLabel}の質問事項を掲載しています。質問者: `,
     items: memberNames,
     overflow: (omitted) => `ほか${omitted}人`,
   });

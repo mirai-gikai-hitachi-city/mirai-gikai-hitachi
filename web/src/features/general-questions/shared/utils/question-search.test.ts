@@ -31,7 +31,11 @@ function record(
 }
 
 const items = buildQuestionSearchItems([
-  record({ id: "old", questionDate: "2020-06-10", items: ["学校給食について"] }),
+  record({
+    id: "old",
+    questionDate: "2020-06-10",
+    items: ["学校給食について"],
+  }),
   record({
     id: "new",
     memberName: "石井 栄",

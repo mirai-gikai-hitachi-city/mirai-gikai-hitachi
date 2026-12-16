@@ -130,7 +130,7 @@ export function QuestionSearch({
         {!isFiltering && (
           <p className="text-xs text-mirai-text-secondary">
             延べ{items.length}
-            件分の一般質問（会派代表質問を含む）から、質問事項・議員名・会期名に含まれる言葉で検索できます。
+            件分の一般質問から、質問事項・議員名・会期名に含まれる言葉で検索できます（会派代表質問は別のページです）。
           </p>
         )}
       </section>
@@ -211,7 +211,7 @@ export function QuestionSearch({
                 議員で探す
               </h2>
               <p className="text-xs text-mirai-text-secondary">
-                現職の議員を議席番号の順に、現職以外で歴代在籍があった議員を着任日の新しい順（何期も務めた議員は、最後の任期の着任日）に並べています。数字は平成26年第1回定例会からの一般質問と会派代表質問の回数です。
+                現職の議員を議席番号の順に、現職以外で歴代在籍があった議員を着任日の新しい順（何期も務めた議員は、最後の任期の着任日）に並べています。数字は平成26年第1回定例会からの一般質問の回数です（会派代表質問は含みません）。
               </p>
             </div>
             <MemberButtons members={members} onSelect={chooseMember} />

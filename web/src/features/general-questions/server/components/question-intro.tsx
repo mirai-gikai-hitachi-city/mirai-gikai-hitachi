@@ -2,6 +2,7 @@ import {
   COUNCIL_NAME,
   NEWSLETTER_NAME,
 } from "@mirai-gikai/shared/municipality";
+import type { Route } from "next";
 import { SourceNote } from "@/components/ui/source-note";
 import { TextLink } from "@/components/ui/text-link";
 import { SourceBadge } from "@/features/sources/shared/components/source-badge";
@@ -20,9 +21,38 @@ export function QuestionIntro({
     <div className="flex flex-col gap-3">
       <p className="text-sm leading-relaxed text-mirai-text-secondary">
         一般質問は、定例会ごとに設けられている場で、議員が市長や市の担当部署に対して市政全般について質問できます。
-        会派代表質問は、会派を代表する議員が行う質問です。会議録で確かめられるいちばん古い平成4年にも行われていて、ここに載せている平成26年からは、毎年3月の定例会（改選の年は6月の定例会）で行われています。
         {withSearchGuide &&
-          "ここでは一般質問と会派代表質問の検索ができます。キーワード、テーマ、議員、任期・会期で探すことができます。"}
+          "ここでは一般質問の検索ができます。キーワード、テーマ、議員、任期・会期で探すことができます。"}
+        会派を代表して行う会派代表質問は、
+        <TextLink
+          href={routes.representativeQuestions() as Route}
+          className="mx-1"
+        >
+          会派代表質問のページ
+        </TextLink>
+        にまとめています。
+      </p>
+      <SourceBadge
+        kind="official"
+        detail="発言通告一覧・本会議の録画・会議録"
+        className="bg-white"
+      />
+    </div>
+  );
+}
+
+/** 会派代表質問とは何か（一覧・会期ページの冒頭で共通に使う説明） */
+export function RepresentativeQuestionIntro() {
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-sm leading-relaxed text-mirai-text-secondary">
+        会派代表質問は、会派を代表する議員が行う質問です。市議会の説明では、原則として当初予算を審議する3月の定例会で、市長の施政方針を受けて行うものとされています（改選の年は6月の定例会）。
+        議員が個人で通告する
+        <TextLink href={routes.questions() as Route} className="mx-1">
+          一般質問
+        </TextLink>
+        とは別のページにしています。
+        会議録で確かめられるいちばん古い平成4年にも行われていて、ここには平成26年からの分を載せています。
       </p>
       <SourceBadge
         kind="official"

@@ -55,8 +55,12 @@ export function QuestionCard({
   hideHeading = false,
 }: QuestionCardProps) {
   const Heading = headingLevel;
-  const sessionAnchorHref =
-    `${routes.questionSession(record.sessionKey)}#${questionAnchorId(record)}` as Route;
+  // 会派代表質問は一般質問とは別のページに載せている
+  const sessionAnchorHref = `${
+    record.isRepresentative
+      ? routes.representativeQuestionSession(record.sessionKey)
+      : routes.questionSession(record.sessionKey)
+  }#${questionAnchorId(record)}` as Route;
   const memberKey = resolveMemberPageKey({ name: record.memberName }, context);
   const answerRecordId = record.questionDate
     ? context.answerRecordIdByDate.get(record.questionDate)

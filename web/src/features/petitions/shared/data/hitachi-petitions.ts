@@ -4995,4 +4995,22 @@ export const HITACHI_PETITIONS: readonly HitachiPetition[] = [
     committee: "教育福祉委員会",
     vote: null,
   },
+  {
+    id: "hitachi-r8-3-teirei-1",
+    sessionLabel: "令和8年第3回定例会",
+    session: "hitachi-r8-3-teirei",
+    receivedOn: "令和8年8月31日",
+    number: 3,
+    kind: "請願",
+    title:
+      "教職員定数改善と義務教育費国庫負担制度堅持のための政府予算に係る意見書採択を求める請願",
+    result: "採択",
+    documentUrl: null,
+    sourceUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9322474?Template=doc-all-frame&VoiceType=all&DocumentID=1714",
+    sourceUpdated: null,
+    sourceKind: "minutes",
+    committee: "教育福祉委員会",
+    vote: null,
+  },
 ];

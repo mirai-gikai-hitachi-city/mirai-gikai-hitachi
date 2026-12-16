@@ -41,7 +41,7 @@ describe("groupHitachiPetitions", () => {
   });
 
   it("年の件数を種類ごとに出す", () => {
-    expect(years[0].countLabel).toBe("請願 1件・陳情 1件");
+    expect(years[0].countLabel).toBe("請願 2件・陳情 1件");
   });
 });
 

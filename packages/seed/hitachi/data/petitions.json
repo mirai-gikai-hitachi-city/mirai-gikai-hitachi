@@ -8,7 +8,8 @@
     "令和3年のページは市のサイトに無い。令和2年の新産業廃棄物の請願は、第3回と第4回の両方の表に継続審査で載っている。",
     "vote は議会だよりの「議員の賛否」の請願・陳情の表（data/votes.json の号と行の番号）。市のページの受理年月日の順・審議結果と、紙面の番号の順・○●の数が食い違わないことを確かめて付けた。令和5年第2回・令和7年第2回は、市のページの PDF のファイル名の番号（_0002〜_0004）とも合う",
     "sourceKind が minutes のもの（平成26〜30年・令和3年、54件）は、市のページに無いので、日立市議会会議録（https://www.city.hitachi.ibaraki.dbsr.jp/）の最終日の本文から写した。件名・付託先の委員会は委員長の「請願（陳情）審査報告書」「継続審査申出書」の表から（字はそのまま、空白だけ詰めた）、result は本会議の「よって、…と決しました」から（まとめて採決したものは各委員長の報告の結果）、receivedOn は資料・〔上程議案等〕の請願文書表のカードから。平成26年は会議録に請願文書表が無いので receivedOn は null。number は受理番号（受理の年ごとの番号）。sourceUrl は最終日の本文。2026-12-16 に写した",
-    "会議録から読んだものは、市のデータがある会期（平成31年〜令和2年・令和4年〜）とも照らし合わせ、32件で件名と結果が合うことを確かめた（令和7年以降は会議録の表の書き方が変わっていて読めていない）"
+    "会議録から読んだものは、市のデータがある会期（平成31年〜令和2年・令和4年〜）とも照らし合わせ、32件で件名と結果が合うことを確かめた（令和7年以降は会議録の表の書き方が変わっていて読めていない）",
+    "令和8年第3回定例会の請願（受理番号3）は、市のページにまだ載っていないので会議録から写した（件名・付託先・受理日は資料の請願文書表と審査報告書、結果は9月30日の本会議「賛成全員…採択と決しました」）。2026-12-16 に写した"
   ],
   "petitions": [
     {
@@ -1506,6 +1507,20 @@
       "result": "採択",
       "documentUrl": null,
       "sourceUrl": "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9322474?Template=doc-all-frame&VoiceType=all&DocumentID=1510",
+      "sourceUpdated": null,
+      "sourceKind": "minutes",
+      "committee": "教育福祉委員会",
+      "vote": null
+    },
+    {
+      "session": "hitachi-r8-3-teirei",
+      "receivedOn": "令和8年8月31日",
+      "number": 3,
+      "kind": "請願",
+      "title": "教職員定数改善と義務教育費国庫負担制度堅持のための政府予算に係る意見書採択を求める請願",
+      "result": "採択",
+      "documentUrl": null,
+      "sourceUrl": "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9322474?Template=doc-all-frame&VoiceType=all&DocumentID=1714",
       "sourceUpdated": null,
       "sourceKind": "minutes",
       "committee": "教育福祉委員会",

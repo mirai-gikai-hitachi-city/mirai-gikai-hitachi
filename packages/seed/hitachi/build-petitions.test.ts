@@ -30,17 +30,17 @@ describe("buildPetitions（実データ）", () => {
     expect(problems).toEqual([]);
   });
 
-  it("市のページの45件と会議録の54件で99件、うち29件に議員ごとの賛否がある", () => {
-    expect(petitions).toHaveLength(99);
+  it("市のページの45件と会議録の55件で100件、うち29件に議員ごとの賛否がある", () => {
+    expect(petitions).toHaveLength(100);
     expect(petitions.filter((p) => p.sourceKind === "city")).toHaveLength(45);
-    expect(petitions.filter((p) => p.sourceKind === "minutes")).toHaveLength(54);
+    expect(petitions.filter((p) => p.sourceKind === "minutes")).toHaveLength(55);
     expect(petitions.filter((p) => p.vote)).toHaveLength(29);
-    expect(new Set(petitions.map((p) => p.id)).size).toBe(99);
+    expect(new Set(petitions.map((p) => p.id)).size).toBe(100);
   });
 
-  it("会議録から写したのは、市のページに無い平成26〜30年と令和3年の会期だけ", () => {
+  it("会議録から写したのは、市のページに無い平成26〜30年・令和3年・令和8年第3回の会期だけ", () => {
     const sessions = new Set(petitions.filter((p) => p.sourceKind === "minutes").map((p) => p.session));
-    for (const s of sessions) expect(s).toMatch(/^hitachi-(h2[6-9]|h30|r3)-\d-teirei$/);
+    for (const s of sessions) expect(s).toMatch(/^hitachi-(h2[6-9]-\d|h30-\d|r3-\d|r8-3)-teirei$/);
     const citySessions = new Set(petitions.filter((p) => p.sourceKind === "city").map((p) => p.session));
     for (const s of sessions) expect(citySessions.has(s)).toBe(false);
   });
@@ -61,6 +61,14 @@ describe("buildPetitions（実データ）", () => {
       ["hitachi-h28-4-teirei", "継続審査", "平成28年11月28日"],
       ["hitachi-h29-1-teirei", "採択", "平成28年11月28日"],
     ]);
+  });
+
+  it("令和8年第3回の請願（受理番号3）は採択で、議案第58号の意見書につながる", () => {
+    const p = petitions.find((x) => x.session === "hitachi-r8-3-teirei");
+    expect(p?.number).toBe(3);
+    expect(p?.result).toBe("採択");
+    expect(p?.receivedOn).toBe("令和8年8月31日");
+    expect(p?.title).toContain("教職員定数改善");
   });
 
   it("令和3年第2回の新産業廃棄物の請願・陳情5件は不採択で、議会だより第218集で○2・●24", () => {

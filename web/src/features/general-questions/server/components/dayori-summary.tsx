@@ -39,11 +39,35 @@ function QaEntries({ entries }: { entries: QuestionDayoriEntry[] }) {
 const countAnswers = (entries: QuestionDayoriEntry[]) =>
   entries.filter((e) => e.kind === "答").length;
 
+/** 写したページの種類（一般質問か会派代表質問か） */
+const pageKind = (representative: boolean) =>
+  representative ? "会派代表質問" : "一般質問";
+
 /**
- * 議会だよりの一般質問のページ（「問」と「答」）。議会側がまとめた要約を、紙面の並びのまま出す。
+ * 会派代表質問のページは、会派ごとに選んだ項目だけが載っている。紙面の頭の説明があれば、そのまま示す
+ */
+function RepresentativeLead({ summary }: { summary: QuestionDayoriSummary }) {
+  if (!summary.representativeLead) return null;
+  return (
+    <>
+      紙面に「{summary.representativeLead}
+      」とあるとおり、質問のうち会派が選んだ項目だけが載っています。
+    </>
+  );
+}
+
+/**
+ * 議会だよりの一般質問・会派代表質問のページ（「問」と「答」）。議会側がまとめた要約を、紙面の並びのまま出す。
  * 長いので畳んでおき、開くと読めるようにする
  */
-export function DayoriSummary({ summary }: { summary: QuestionDayoriSummary }) {
+export function DayoriSummary({
+  summary,
+  representative = false,
+}: {
+  summary: QuestionDayoriSummary;
+  /** 会派代表質問の記録か */
+  representative?: boolean;
+}) {
   return (
     <details className="rounded-md bg-mirai-surface px-3 py-2 text-[13px] text-mirai-text-secondary">
       <summary className="cursor-pointer font-medium text-mirai-text">
@@ -52,7 +76,9 @@ export function DayoriSummary({ summary }: { summary: QuestionDayoriSummary }) {
       <p className="mt-2 text-xs leading-[1.7] text-mirai-text-muted">
         {NEWSLETTER_NAME}第{summary.issue}
         {NEWSLETTER_ISSUE_UNIT}（{summary.page}
-        ページ）の一般質問のページを、そのまま写しています。議会がまとめた要約で、AIによる要約ではありません。
+        ページ）の{pageKind(representative)}
+        のページを、そのまま写しています。議会がまとめた要約で、AIによる要約ではありません。
+        {representative && <RepresentativeLead summary={summary} />}
         <TextLink external href={summary.url} className="ml-1">
           議会だより第{summary.issue}
           {NEWSLETTER_ISSUE_UNIT}
@@ -88,15 +114,20 @@ export function DayoriTopicEntries({
 export function DayoriTopicsNote({
   summary,
   multipleItems,
+  representative = false,
 }: {
   summary: QuestionDayoriSummary;
   multipleItems: boolean;
+  /** 会派代表質問の記録か */
+  representative?: boolean;
 }) {
   return (
     <p className="text-xs leading-[1.7] text-mirai-text-muted">
       題の下の「議会だよりの問と答」は、{NEWSLETTER_NAME}第{summary.issue}
       {NEWSLETTER_ISSUE_UNIT}（{summary.page}
-      ページ）の一般質問のページを写したものです。議会がまとめた要約で、AIによる要約ではありません。
+      ページ）の{pageKind(representative)}
+      のページを写したものです。議会がまとめた要約で、AIによる要約ではありません。
+      {representative && <RepresentativeLead summary={summary} />}
       {multipleItems &&
         "どの題の問と答かはAIで振り分け、題ごとに紙面の順で並べています。"}
       <TextLink external href={summary.url} className="ml-1">

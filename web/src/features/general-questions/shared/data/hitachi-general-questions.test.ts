@@ -159,13 +159,24 @@ describe("日立市の一般質問・会派代表質問のデータ", () => {
     }
   });
 
-  it("議会だよりの問と答は、一般質問だけに付き、問から始まり、空の文が無い", () => {
+  it("議会だよりの問と答は、問から始まり、空の文が無い。会派代表質問の分は紙面の頭の説明を持つ", () => {
     const representativeIds = new Set(representative.map((r) => r.id));
     const summaries = Object.entries(HITACHI_DAYORI_QUESTION_SUMMARIES);
-    // 第217集〜第240集のうち、PDF から文字を写せた分（2026-12-16 時点で212人分）
-    expect(summaries.length).toBe(212);
+    // 第217集〜第240集のうち、PDF から文字を写せた分（2026-12-16 時点で一般質問212人分・会派代表質問20会派分）
+    expect(summaries.filter(([id]) => !representativeIds.has(id)).length).toBe(
+      212
+    );
+    expect(summaries.filter(([id]) => representativeIds.has(id)).length).toBe(
+      20
+    );
     for (const [id, summary] of summaries) {
-      expect(representativeIds.has(id), id).toBe(false);
+      if (representativeIds.has(id)) {
+        expect(summary.representativeLead, id).toMatch(
+          /^各会派[３3]項目(まで)?を選定し、質問と答弁を要約して掲載しています。$/
+        );
+      } else {
+        expect(summary.representativeLead, id).toBeUndefined();
+      }
       expect(summary.issue).toBeGreaterThanOrEqual(217);
       expect(summary.issue).toBeLessThanOrEqual(240);
       expect(summary.entries[0]?.kind, id).toBe("問");

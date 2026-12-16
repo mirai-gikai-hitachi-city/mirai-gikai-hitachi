@@ -110,6 +110,11 @@ export interface QuestionDayoriSummary {
   url: string;
   /** 紙面の見出し（日立市議会だよりは議員ごとに1つの題を取り上げ、見出しを付けている） */
   heading?: string;
+  /**
+   * 会派代表質問の面の頭にある説明（紙面の文字のまま。例「各会派３項目を選定し、質問と答弁を要約して掲載しています。」）。
+   * 会派代表質問は全部の質問ではなく、会派ごとに選んだ項目だけが載っていることを示すのに使う
+   */
+  representativeLead?: string;
   entries: QuestionDayoriEntry[];
 }
 

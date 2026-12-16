@@ -168,6 +168,7 @@ export function QuestionCard({
         <DayoriTopicsNote
           summary={record.dayoriSummary}
           multipleItems={record.items.length > 1}
+          representative={record.isRepresentative}
         />
       )}
 
@@ -191,7 +192,10 @@ export function QuestionCard({
       )}
 
       {!compact && record.dayoriSummary && !dayoriGroups && (
-        <DayoriSummary summary={record.dayoriSummary} />
+        <DayoriSummary
+          summary={record.dayoriSummary}
+          representative={record.isRepresentative}
+        />
       )}
       {!compact && record.minutesSummary && (
         <AiMinutesSummary summary={record.minutesSummary} />

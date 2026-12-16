@@ -134,18 +134,20 @@ describe("日立市の一般質問・会派代表質問のデータ", () => {
     }
   });
 
-  it("画像から写した議会だよりの問と答（第187〜216集・第220集）は、ある記録に付き、文字から写した分と重ならない", () => {
+  it("画像から写した議会だよりの問と答は、ある記録に付き、文字から写した分と重ならない", () => {
     const ids = new Set(HITACHI_GENERAL_QUESTIONS.map((r) => r.id));
     const summaries = Object.entries(HITACHI_DAYORI_IMAGE_QUESTION_SUMMARIES);
-    // 2026-12-16 時点で290人分（会派代表質問を含む）
-    expect(summaries.length).toBe(290);
+    // 2026-12-16 時点で304人分（会派代表質問を含む）。第187〜216集・第220集の全員（文字の無い PDF）と、
+    // 第217集から後で PDF の文字の並びが崩れて読めなかった14人
+    expect(summaries.length).toBe(304);
+    const fromTextIssues = summaries.filter(
+      ([, s]) => s.issue >= 217 && s.issue !== 220
+    );
+    expect(fromTextIssues.length).toBe(14);
     for (const [id, summary] of summaries) {
       expect(ids.has(id), id).toBe(true);
       expect(HITACHI_DAYORI_QUESTION_SUMMARIES[id], id).toBeUndefined();
-      expect(
-        summary.issue === 220 || (summary.issue >= 187 && summary.issue <= 216),
-        id
-      ).toBe(true);
+      expect(summary.issue >= 187 && summary.issue <= 240, id).toBe(true);
       expect(summary.url, id).toMatch(
         /^https:\/\/www\.city\.hitachi\.lg\.jp\//
       );

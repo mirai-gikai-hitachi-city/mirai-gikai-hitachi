@@ -3,6 +3,8 @@
  * （hitachi/data/dayori-qa/<号>.json）を確かめて、web の静的データに書き出す。
  *
  * これらの号の PDF には文字が無い（画像だけ）ため、scrape-question-dayori.ts（PDF の文字から読む）では写せない。
+ * 第217集から後の号でも、段組みの並びが崩れて scrape-question-dayori.ts が「問と答の形になっていない」とした人は、
+ * 紙面の画像で並びを確かめ、字は PDF の文字と突き合わせて写し、ここに入れている（第218・219・223・225・233・234・235・237・239集）。
  *
  * 実行方法:
  *   pnpm --filter @mirai-gikai/seed hitachi:build-question-dayori-images
@@ -109,6 +111,7 @@ async function main() {
  * 生成コマンド: pnpm --filter @mirai-gikai/seed hitachi:build-question-dayori-images
  * 日立市議会だよりの一般質問のページ（議員ごとの「問」「答」）を、紙面の画像から目で読んで紙面どおりに写したもの
  * （元データ: packages/seed/hitachi/data/dayori-qa/<号>.json）。第187〜216集・第220集の PDF は文字が無く画像だけのため。
+ * 第217集から後で PDF の文字の並びが崩れて読めなかった人も、紙面の画像で並びを確かめ、字は PDF の文字と突き合わせて写している。
  * キーは一般質問の記録の id（hitachi-general-questions.ts）。
  * - 議会（議会だより編集）がまとめた要約で、AI による要約ではない
  * - 読めない字は推測で埋めず「〓」にしている

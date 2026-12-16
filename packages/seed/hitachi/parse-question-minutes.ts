@@ -95,7 +95,8 @@ export function parseMinutesQuestionDay(text: string): MinutesQuestionDay {
   const speakers: MinutesQuestionSpeaker[] = [];
   for (const line of lines) {
     const chair = /^◯(議長|副議長|臨時議長)（/.test(line);
-    const schedule = line.match(/日程第[０-９\d]+\s*市政に関する(一般質問|会派代表質問)を行います/);
+    // 令和2年からは「日程第２、市政に関する一般質問を行います」と読点が入る
+    const schedule = line.match(/日程第[０-９\d]+[、，\s]*市政に関する(一般質問|会派代表質問)を行います/);
     if (chair && schedule) {
       inQuestions = true;
       kind = schedule[1] === "会派代表質問" ? "representative" : "general";

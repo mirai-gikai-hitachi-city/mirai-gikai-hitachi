@@ -330,6 +330,21 @@ async function main() {
     const orders = section.days.flatMap((day) => day.rows.map((row) => row.order));
     const orderPerDay = new Set(orders).size !== orders.length;
     if (orderPerDay) problems.push({ where, what: "発言順序が日ごとに1から数え直されている（公式のまま。id に何日目かを入れた）" });
+    // 会議録へのリンク：市の表と録画のサイトの日の範囲で、一般質問・会派代表質問の日の会議録を探す。
+    // 質問した日と種類が同じで、その日の会議録の質問者に名前があるときだけ付ける（会議録がまだ公開されていない会期は付かない）
+    const sectionDates = [
+      ...section.days.map((d) => d.date),
+      ...candidates.map((d) => d.date),
+    ].sort();
+    const minutesDays =
+      sectionDates.length > 0
+        ? (await minutesQuestionDays(sectionDates[0], sectionDates[sectionDates.length - 1])).filter(
+            (m) => m.kind === section.kind
+          )
+        : [];
+    if (sectionDates.length > 0 && minutesDays.length === 0) {
+      problems.push({ where, what: "会議録にこの会期の質問の日が見当たりません（会議録へのリンクなし）" });
+    }
     section.days.forEach((day, dayIdx) => {
       for (const row of day.rows) {
         const key = compactName(row.name);
@@ -366,6 +381,10 @@ async function main() {
         if (format && !["一問一答", "一括質問", "分割質問"].includes(format)) {
           problems.push({ where, what: `${row.order}番 ${row.name}：質問方式「${format}」` });
         }
+        const minutesDay = minutesDays.find((m) => m.date === hit.d.date && m.speakers.some((s) => s.name === key));
+        if (minutesDays.length > 0 && !minutesDay) {
+          problems.push({ where, what: `${row.order}番 ${row.name}：${hit.d.date} の会議録に質問者として見当たりません（会議録へのリンクなし）` });
+        }
         records.push({
           id: `${section.sessionKey}-${section.kind === "representative" ? "daihyo-" : ""}${orderPerDay ? `${dayIdx + 1}-` : ""}${row.order}`,
           sessionKey: section.sessionKey,
@@ -382,6 +401,7 @@ async function main() {
           items: outline.map((item) => item.title),
           outline: outline.some((item) => item.points.length > 0) ? outline : null,
           videoUrl: hit.r.videoUrl,
+          ...(minutesDay ? { minutesUrl: minutesDocUrl(minutesDay.documentId) } : {}),
           sourceUrl: section.pageUrl,
           pdfUrl: section.pdfUrl,
         });

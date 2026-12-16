@@ -127,6 +127,18 @@ describe("日立市の一般質問・会派代表質問のデータ", () => {
     }
   });
 
+  it("会議録へのリンクは、会議録がまだ公開されていない令和8年第4回定例会を除いて全員にある", () => {
+    for (const r of HITACHI_GENERAL_QUESTIONS) {
+      if (r.sessionKey === "hitachi-r8-4-teirei") {
+        expect(r.minutesUrl, r.id).toBeUndefined();
+        continue;
+      }
+      expect(r.minutesUrl, r.id).toMatch(
+        /^https:\/\/www\.city\.hitachi\.ibaraki\.dbsr\.jp\/index\.php\/\d+\?Template=doc-all-frame&VoiceType=all&DocumentID=\d+$/
+      );
+    }
+  });
+
   it("議会だよりの要約は、ある記録の id に付いている", () => {
     const ids = new Set(HITACHI_GENERAL_QUESTIONS.map((r) => r.id));
     for (const id of Object.keys(HITACHI_DAYORI_QUESTION_SUMMARIES)) {

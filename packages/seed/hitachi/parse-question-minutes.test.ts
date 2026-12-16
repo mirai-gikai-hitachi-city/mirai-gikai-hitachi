@@ -75,6 +75,18 @@ describe("parseMinutesQuestionDay", () => {
     expect(day.speakers.map((s) => s.format)).toEqual(["分割質問", "分割質問"]);
   });
 
+  it("令和2年からの「日程第２、市政に関する一般質問を行います」（読点あり）も読む", () => {
+    const day = parseMinutesQuestionDay(`
+ 2020-06-08 : 令和２年第２回定例会（第２日目）　本文
+ ◯副議長（伊藤健也君）　日程第１、議案第５５号についてを議題といたします。
+ ◯副議長（伊藤健也君）　日程第２、市政に関する一般質問を行います。
+　初めに、藤森議員に発言を許します。なお、質問は一括質問により行います。
+ ◯１番（藤森結花君）　◇登壇◇　市政に関する一般質問、発言通告に従いまして質問いたします。
+`);
+    expect(day.kind).toBe("general");
+    expect(day.speakers.map((s) => s.name)).toEqual(["藤森結花"]);
+  });
+
   it("一般質問の無い日は kind が null", () => {
     const day = parseMinutesQuestionDay(" 2014-03-13 : 平成26年第１回定例会（第５日目）　本文\n ◯議長（飛田謙一君）　日程第１　議案第１号…");
     expect(day).toEqual({ date: "2014-03-13", kind: null, speakers: [] });

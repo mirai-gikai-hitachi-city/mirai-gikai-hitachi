@@ -758,6 +758,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=649",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1710",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -819,6 +821,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=650",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1710",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -901,6 +905,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=651",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1710",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -968,6 +974,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=652",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1710",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -1065,6 +1073,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=653",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1710",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -1141,6 +1151,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=654",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1710",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -1197,6 +1209,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=655",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1712",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -1255,6 +1269,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=656",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1712",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -1303,6 +1319,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=657",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1712",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -1367,6 +1385,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=658",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1712",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -1423,6 +1443,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=659",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1712",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -1488,6 +1510,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=634",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1700",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -1575,6 +1599,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=635",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1700",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -1630,6 +1656,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=636",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1700",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -1688,6 +1716,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=637",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1700",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -1762,6 +1792,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=638",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1700",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -1793,6 +1825,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=639",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1700",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -1870,6 +1904,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=640",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1702",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -1931,6 +1967,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=641",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1702",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -1982,6 +2020,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=642",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1702",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -2051,6 +2091,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=643",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1702",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -2111,6 +2153,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=644",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1702",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -2137,6 +2181,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     outline: null,
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=618",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1688",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -2216,6 +2262,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=619",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1688",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -2276,6 +2324,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=620",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1688",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -2336,6 +2386,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=621",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1690",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -2395,6 +2447,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=622",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1690",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -2455,6 +2509,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=623",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1690",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -2497,6 +2553,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=624",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1690",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -2544,6 +2602,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=625",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1690",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -2590,6 +2650,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=626",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1690",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -2642,6 +2704,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=627",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1690",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -2711,6 +2775,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=628",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1692",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -2790,6 +2856,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=629",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1692",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -2854,6 +2922,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=630",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1692",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1019078.html",
     pdfUrl:
@@ -2929,6 +2999,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=604",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1678",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -2984,6 +3056,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=605",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1678",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -3049,6 +3123,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=606",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1678",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -3114,6 +3190,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=607",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1678",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -3182,6 +3260,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=608",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1678",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -3256,6 +3336,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=609",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1680",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -3319,6 +3401,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=610",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1680",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -3392,6 +3476,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=611",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1680",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -3465,6 +3551,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=612",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1680",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -3552,6 +3640,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=613",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1680",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -3624,6 +3714,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=589",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1668",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -3675,6 +3767,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=590",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1668",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -3746,6 +3840,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=591",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1668",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -3797,6 +3893,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=592",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1668",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -3890,6 +3988,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=593",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1668",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -3954,6 +4054,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=594",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1668",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -4006,6 +4108,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=595",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1670",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -4059,6 +4163,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=596",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1670",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -4110,6 +4216,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=597",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1670",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -4169,6 +4277,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=598",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1670",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -4248,6 +4358,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=599",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1670",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -4274,6 +4386,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     outline: null,
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=573",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1658",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -4328,6 +4442,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=574",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1658",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -4371,6 +4487,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=575",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1658",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -4432,6 +4550,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=576",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1658",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -4483,6 +4603,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=577",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1658",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -4548,6 +4670,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=578",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1658",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -4609,6 +4733,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=579",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1660",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -4661,6 +4787,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=580",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1660",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -4738,6 +4866,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=581",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1660",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -4792,6 +4922,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=582",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1660",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -4846,6 +4978,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=583",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1660",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -4911,6 +5045,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=584",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1660",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -4935,6 +5071,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     outline: null,
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=557",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1646",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -5014,6 +5152,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=558",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1646",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -5094,6 +5234,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=559",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1646",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -5146,6 +5288,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=560",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1648",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -5171,6 +5315,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     outline: null,
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=561",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1648",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -5227,6 +5373,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=562",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1648",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -5285,6 +5433,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=563",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1648",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -5354,6 +5504,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=564",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1648",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -5439,6 +5591,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=565",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1648",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -5490,6 +5644,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=566",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1650",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -5537,6 +5693,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=567",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1650",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -5591,6 +5749,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=568",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1650",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1015828.html",
     pdfUrl:
@@ -5649,6 +5809,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=541",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1636",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -5696,6 +5858,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=542",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1636",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -5758,6 +5922,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=543",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1636",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -5823,6 +5989,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=544",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1636",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -5879,6 +6047,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=545",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1636",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -5950,6 +6120,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=546",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1636",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -6001,6 +6173,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=547",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1638",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -6066,6 +6240,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=548",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1638",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -6124,6 +6300,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=549",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1638",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -6191,6 +6369,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=550",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1638",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -6260,6 +6440,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=551",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1638",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -6347,6 +6529,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=552",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1638",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -6412,6 +6596,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=525",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1626",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -6471,6 +6657,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=526",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1626",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -6532,6 +6720,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=527",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1626",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -6593,6 +6783,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=528",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1626",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -6653,6 +6845,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=529",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1626",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -6739,6 +6933,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=530",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1626",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -6795,6 +6991,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=531",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1628",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -6854,6 +7052,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=532",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1628",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -6923,6 +7123,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=533",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1628",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -6976,6 +7178,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=534",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1628",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -7032,6 +7236,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=535",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1628",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -7119,6 +7325,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=536",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1628",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -7184,6 +7392,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=510",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1614",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -7251,6 +7461,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=511",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1614",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -7306,6 +7518,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=512",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1614",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -7331,6 +7545,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     outline: null,
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=513",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1614",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -7393,6 +7609,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=514",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1614",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -7467,6 +7685,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=515",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1614",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -7528,6 +7748,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=516",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1616",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -7597,6 +7819,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=517",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1616",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -7644,6 +7868,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=518",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1616",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -7709,6 +7935,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=519",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1616",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -7804,6 +8032,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=520",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1616",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -7869,6 +8099,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=521",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1616",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -7925,6 +8157,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=499",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1602",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -8008,6 +8242,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=500",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1602",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -8073,6 +8309,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=501",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1602",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -8163,6 +8401,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=502",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1602",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -8225,6 +8465,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=503",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1602",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -8304,6 +8546,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=504",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1602",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -8360,6 +8604,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=505",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1604",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -8434,6 +8680,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=506",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1604",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -8495,6 +8743,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=507",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1604",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -8522,6 +8772,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     outline: null,
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=496",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1600",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -8597,6 +8849,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=497",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1600",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -8665,6 +8919,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=498",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1600",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1011670.html",
     pdfUrl:
@@ -8736,6 +8992,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=480",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1588",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -8796,6 +9054,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=481",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1588",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -8879,6 +9139,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=482",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1588",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -8949,6 +9211,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=483",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1588",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -9004,6 +9268,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=484",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1588",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -9077,6 +9343,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=485",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1588",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -9190,6 +9458,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=486",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1588",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -9238,6 +9508,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=487",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1590",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -9303,6 +9575,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=488",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1590",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -9381,6 +9655,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=489",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1590",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -9449,6 +9725,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=490",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1590",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -9526,6 +9804,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=491",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1590",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -9594,6 +9874,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=492",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1590",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -9619,6 +9901,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     outline: null,
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=466",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1570",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -9680,6 +9964,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=467",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1570",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -9755,6 +10041,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=468",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1570",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -9801,6 +10089,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=469",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1570",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -9845,6 +10135,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=470",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1570",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -9904,6 +10196,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=471",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1572",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -9991,6 +10285,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=472",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1572",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -10048,6 +10344,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=473",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1572",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -10095,6 +10393,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=474",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1572",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -10151,6 +10451,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=475",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1572",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -10177,6 +10479,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     outline: null,
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=463",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1568",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -10253,6 +10557,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=464",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1568",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -10319,6 +10625,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=465",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1568",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -10404,6 +10712,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=448",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1558",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -10461,6 +10771,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=449",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1558",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -10496,6 +10808,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=450",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1558",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -10551,6 +10865,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=451",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1558",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -10601,6 +10917,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=452",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1558",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -10677,6 +10995,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=453",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1558",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -10729,6 +11049,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=454",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1560",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -10810,6 +11132,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=455",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1560",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -10868,6 +11192,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=456",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1560",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -10931,6 +11257,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=457",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1560",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -10987,6 +11315,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=458",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1560",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003798.html",
     pdfUrl:
@@ -11022,6 +11352,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=433",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1548",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -11092,6 +11424,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=434",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1548",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -11157,6 +11491,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=435",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1548",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -11232,6 +11568,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=436",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1548",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -11297,6 +11635,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=437",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1548",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -11386,6 +11726,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=438",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1548",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -11438,6 +11780,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=439",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1550",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -11502,6 +11846,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=440",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1550",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -11568,6 +11914,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=441",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1550",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -11647,6 +11995,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=442",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1550",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -11738,6 +12088,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=443",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1550",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -11795,6 +12147,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=415",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1538",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -11868,6 +12222,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=416",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1538",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -11925,6 +12281,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=417",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1538",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -11980,6 +12338,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=418",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1538",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -12034,6 +12394,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=419",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1538",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -12129,6 +12491,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=420",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1538",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -12164,6 +12528,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=421",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1538",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -12220,6 +12586,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=423",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1540",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -12279,6 +12647,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=424",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1540",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -12331,6 +12701,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=425",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1540",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -12389,6 +12761,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=426",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1540",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -12424,6 +12798,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=427",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1540",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -12502,6 +12878,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=428",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1540",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -12585,6 +12963,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=401",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1528",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -12668,6 +13048,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=402",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1528",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -12703,6 +13085,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=403",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1528",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -12770,6 +13154,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=404",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1528",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -12833,6 +13219,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=405",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1528",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -12894,6 +13282,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=406",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1528",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -12943,6 +13333,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=407",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1530",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -13020,6 +13412,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=408",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1530",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -13082,6 +13476,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=409",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1530",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -13153,6 +13549,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=410",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1530",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -13214,6 +13612,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=389",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1518",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -13279,6 +13679,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=390",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1518",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -13337,6 +13739,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=391",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1518",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -13392,6 +13796,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=392",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1518",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -13474,6 +13880,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=393",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1518",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -13526,6 +13934,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=394",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1518",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -13580,6 +13990,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=395",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1520",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -13637,6 +14049,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=396",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1520",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -13725,6 +14139,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=385",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1516",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -13772,6 +14188,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=386",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1516",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -13866,6 +14284,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=387",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1516",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -13993,6 +14413,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=388",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1516",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003803.html",
     pdfUrl:
@@ -14045,6 +14467,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=371",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1506",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -14119,6 +14543,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=372",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1506",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -14172,6 +14598,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=373",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1506",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -14220,6 +14648,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=374",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1506",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -14289,6 +14719,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=375",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1506",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -14342,6 +14774,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=376",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1508",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -14416,6 +14850,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=377",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1508",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -14483,6 +14919,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=378",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1508",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -14553,6 +14991,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=379",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1508",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -14641,6 +15081,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=380",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1508",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -14709,6 +15151,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=354",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1496",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -14797,6 +15241,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=355",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1496",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -14844,6 +15290,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=356",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1496",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -14910,6 +15358,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=357",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1496",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -14966,6 +15416,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=358",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1496",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -15035,6 +15487,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=359",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1496",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -15095,6 +15549,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=361",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1498",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -15164,6 +15620,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=362",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1498",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -15212,6 +15670,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=363",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1498",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -15252,6 +15712,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=364",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1498",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -15308,6 +15770,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=365",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1498",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -15378,6 +15842,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=366",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1498",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -15429,6 +15895,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=340",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1488",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -15464,6 +15932,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=341",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1488",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -15515,6 +15985,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=342",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1488",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -15577,6 +16049,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=343",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1488",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -15631,6 +16105,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=344",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1488",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -15685,6 +16161,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=345",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1488",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -15720,6 +16198,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=346",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1488",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -15803,6 +16283,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=347",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1488",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -15857,6 +16339,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=348",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1488",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -15910,6 +16394,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=349",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1488",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -15945,6 +16431,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=330",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1480",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -16010,6 +16498,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=331",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1480",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -16056,6 +16546,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=332",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1480",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -16111,6 +16603,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=333",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1480",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -16170,6 +16664,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=334",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1480",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -16209,6 +16705,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=335",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1480",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -16266,6 +16764,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=336",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1480",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -16326,6 +16826,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=337",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1480",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -16368,6 +16870,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=338",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1480",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -16462,6 +16966,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=326",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1478",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -16563,6 +17069,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=327",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1478",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -16671,6 +17179,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=328",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1478",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -16772,6 +17282,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=329",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1478",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1003808.html",
     pdfUrl:
@@ -16834,6 +17346,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=314",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1468",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -16889,6 +17403,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=315",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1468",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -16978,6 +17494,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=316",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1468",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17059,6 +17577,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=317",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1468",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17114,6 +17634,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=318",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1468",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17186,6 +17708,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=319",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1468",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17251,6 +17775,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=320",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1470",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17316,6 +17842,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=321",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1470",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17377,6 +17905,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=322",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1470",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17412,6 +17942,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=323",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1470",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17478,6 +18010,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=324",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1470",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17526,6 +18060,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=281",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1460",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17579,6 +18115,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=282",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1460",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17618,6 +18156,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=283",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1460",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17675,6 +18215,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=284",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1460",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17723,6 +18265,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=285",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1460",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17770,6 +18314,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=286",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1460",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17805,6 +18351,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=287",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1460",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17848,6 +18396,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=288",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1460",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17894,6 +18444,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=289",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1460",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17937,6 +18489,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=290",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1460",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -17979,6 +18533,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=248",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1452",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -18021,6 +18577,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=249",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1452",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -18063,6 +18621,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=250",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1452",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -18106,6 +18666,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=251",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1452",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -18164,6 +18726,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=252",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1452",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -18211,6 +18775,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=253",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1452",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -18304,6 +18870,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=254",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1452",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -18345,6 +18913,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=255",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1452",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -18390,6 +18960,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=256",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1452",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -18469,6 +19041,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=239",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1440",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -18528,6 +19102,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=240",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1440",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -18587,6 +19163,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=241",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1440",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -18655,6 +19233,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=242",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1440",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -18738,6 +19318,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=243",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1440",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -18810,6 +19392,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=244",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1440",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -18890,6 +19474,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=245",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1442",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -18966,6 +19552,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=246",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1442",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -19031,6 +19619,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=247",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1442",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -19137,6 +19727,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=235",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1438",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -19215,6 +19807,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=236",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1438",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -19291,6 +19885,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=237",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1438",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -19424,6 +20020,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=238",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1438",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003813.html",
     pdfUrl:
@@ -19513,6 +20111,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=221",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1425",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -19586,6 +20186,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=222",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1425",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -19659,6 +20261,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=223",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1425",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -19723,6 +20327,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=224",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1425",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -19808,6 +20414,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=225",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1425",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -19832,6 +20440,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     outline: null,
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=226",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1425",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -19892,6 +20502,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=227",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1425",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -19946,6 +20558,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=228",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1427",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -20020,6 +20634,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=229",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1427",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -20071,6 +20687,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=230",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1427",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -20153,6 +20771,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=231",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1427",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -20203,6 +20823,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=232",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1427",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -20276,6 +20898,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=233",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1427",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -20340,6 +20964,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=211",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1412",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -20400,6 +21026,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=212",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1412",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -20463,6 +21091,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=213",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1412",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -20515,6 +21145,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=214",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1412",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -20594,6 +21226,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=215",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1412",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -20642,6 +21276,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=216",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1412",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -20698,6 +21334,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=217",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1414",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -20809,6 +21447,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=218",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1414",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -20877,6 +21517,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=219",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1414",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -20950,6 +21592,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=220",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1414",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -21046,6 +21690,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=201",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1399",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -21115,6 +21761,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=202",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1399",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -21192,6 +21840,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=203",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1399",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -21261,6 +21911,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=204",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1399",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -21334,6 +21986,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=205",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1399",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -21392,6 +22046,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=206",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1399",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -21461,6 +22117,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=207",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1399",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -21522,6 +22180,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=208",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1401",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -21587,6 +22247,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=209",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1401",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -21686,6 +22348,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=210",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1401",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -21771,6 +22435,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=197",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1397",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -21858,6 +22524,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=198",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1397",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -21951,6 +22619,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=199",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1397",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -22031,6 +22701,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=200",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1397",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -22125,6 +22797,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=187",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1384",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -22194,6 +22868,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=188",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1384",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -22293,6 +22969,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=189",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1384",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -22364,6 +23042,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=190",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1384",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -22455,6 +23135,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=191",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1384",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -22524,6 +23206,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=192",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1384",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -22583,6 +23267,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=193",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1386",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -22637,6 +23323,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=194",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1386",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:
@@ -22701,6 +23389,8 @@ const FROM_H31: readonly GeneralQuestionRecord[] = [
     ],
     videoUrl:
       "https://hitachi-city.stream.jfit.co.jp/?tpl=play_vod&inquiry_id=195",
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9295162?Template=doc-all-frame&VoiceType=all&DocumentID=1386",
     sourceUrl:
       "https://www.city.hitachi.lg.jp/gikai/kaigi_annai/1003797/1020956/1003818.html",
     pdfUrl:

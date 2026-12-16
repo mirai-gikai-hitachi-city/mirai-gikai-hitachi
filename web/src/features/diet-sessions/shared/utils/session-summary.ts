@@ -6,6 +6,7 @@ import {
   MIN_NOTABLE_SCORE,
   sortByInterestKey,
 } from "@/features/bills/shared/utils/interest-score";
+import { isSplitMemberVotes } from "@/features/bills/shared/utils/member-votes";
 import type { DietSessionNavItem } from "../types";
 
 // ============================================================
@@ -26,7 +27,21 @@ const REJECTED_STATUS_NOTE_PATTERN = /否決|不認定|不採択/;
  */
 const PASSED_STATUS_NOTE_PATTERN = /可決|同意|承認|認定|採択/;
 
-type BillForSummary = Pick<Bill, "status" | "status_note" | "member_votes">;
+/**
+ * 数えるのに要る項目。賛否が分かれたかは member_votes から求める。
+ * 一覧用に先に求めてある場合（bill-repository の BillResultRow）は isSplitVote を渡す
+ */
+type BillForSummary = Pick<Bill, "status" | "status_note"> &
+  (
+    | Pick<Bill, "member_votes">
+    | { member_votes?: undefined; isSplitVote: boolean }
+  );
+
+function isSplitBill(bill: BillForSummary): boolean {
+  return "isSplitVote" in bill
+    ? bill.isSplitVote
+    : isSplitMemberVotes(bill.member_votes);
+}
 
 type ResultClassification = "passed" | "rejected" | "other";
 
@@ -70,7 +85,7 @@ export type SessionResultsSummary = {
   rejected: number;
   /** 継続審議・懲罰など、可決/否決のどちらとも言えない議案の数 */
   other: number;
-  /** 議員別の賛否データ（member_votes）が登録されている議案の数 */
+  /** 議員別の賛否（member_votes）に賛成と反対の両方がある議案の数 */
   splitCount: number;
 };
 
@@ -99,7 +114,7 @@ export function summarizeSessionResults(
         break;
     }
 
-    if (bill.member_votes !== null) {
+    if (isSplitBill(bill)) {
       splitCount += 1;
     }
   }

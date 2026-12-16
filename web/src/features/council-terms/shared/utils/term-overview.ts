@@ -2,10 +2,22 @@ import type { SessionArchiveItem } from "@/features/diet-sessions/server/loaders
 import type { SessionResultsSummary } from "@/features/diet-sessions/shared/utils/session-summary";
 
 /**
- * 議員ごとの賛否の記録が始まった日。議会だより第44号（平成28年12月の定例会の分）から
- * 賛否が分かれた議案の議員ごとの賛否が載る。それより前は議会だより・会議録に議員ごとの記録が無い
+ * 議員ごとの賛否の記録が始まった日。日立市議会だよりは第204集（平成30年第1回定例会の分）から
+ * 「議員の賛否」の表を載せている。第187〜203集（平成26年〜平成29年の会期の分）には表が無い
+ * （packages/seed/hitachi/votes.ts の調べ）。任期の区切り（5月1日）との前後を比べるためだけに使うので、年の初めにしている
  */
-export const SPLIT_VOTE_RECORDS_FROM = "2016-12-01";
+export const SPLIT_VOTE_RECORDS_FROM = "2018-01-01";
+
+/**
+ * このサイトに載せている会期・議案・一般質問の始まり。日立市のデータは平成26年第1回定例会（平成26年3月）から
+ * （packages/seed/hitachi の会期と、一般質問の hitachi-general-questions-h26-h30.ts）
+ */
+export const RECORDS_FROM = "2014-01-01";
+
+/** 任期の初めが、載せているデータの始まりより前か（任期の途中からしかデータが無いか） */
+export function startsBeforeRecords(term: { startsOn: string }): boolean {
+  return term.startsOn < RECORDS_FROM;
+}
 
 /** 任期の中で、賛否の記録がどこまであるか */
 export type SplitVoteCoverage = "none" | "partial" | "full";

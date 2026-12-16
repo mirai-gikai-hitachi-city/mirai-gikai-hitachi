@@ -6,6 +6,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Card } from "@/components/ui/card";
 import { routes, SESSION_ARCHIVE_LABEL } from "@/lib/routes";
 import { formatTermPeriod } from "../../shared/utils/term-labels";
+import { startsBeforeRecords } from "../../shared/utils/term-overview";
 import type { TermOverview } from "../loaders/get-term-overviews";
 
 interface TermListPageProps {
@@ -13,7 +14,7 @@ interface TermListPageProps {
 }
 
 /**
- * 任期の一覧（/sessions）。合併直後の在任特例から今の任期まで、6つの任期を新しい順に並べる。
+ * 任期の一覧（/sessions）。日立市議会の平成23年5月からの任期から今の任期まで、4つの任期を新しい順に並べる。
  * 任期を選ぶと、その任期の会期・議案の数・一般質問の回数をまとめたページを開く
  */
 export function TermListPage({ overviews }: TermListPageProps) {
@@ -65,6 +66,12 @@ export function TermListPage({ overviews }: TermListPageProps) {
                               : `${roster.seats}人`}
                           </span>
                         </p>
+                        {startsBeforeRecords(roster) && (
+                          <p className="text-xs text-mirai-text-muted">
+                            ※
+                            会期と議案の数は、このサイトに載せている平成26年からの分だけです
+                          </p>
+                        )}
                       </div>
                       <ChevronRight className="h-5 w-5 shrink-0 text-gray-600 transition-transform group-hover:translate-x-0.5" />
                     </div>

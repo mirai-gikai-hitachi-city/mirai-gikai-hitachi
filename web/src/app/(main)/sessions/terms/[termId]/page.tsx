@@ -14,7 +14,7 @@ type Props = {
 
 export const revalidate = 3600;
 
-// 任期は6つだけなので、ビルド時に全部作る
+// 任期は4つだけなので、ビルド時に全部作る
 export function generateStaticParams() {
   return TERM_ROSTERS.map((term) => ({ termId: term.id }));
 }

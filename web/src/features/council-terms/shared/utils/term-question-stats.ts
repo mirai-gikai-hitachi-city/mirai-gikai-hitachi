@@ -1,8 +1,8 @@
 import type { GeneralQuestionRecord } from "@mirai-gikai/shared/council/types";
 import { termForSessionKey } from "@/features/general-questions/shared/utils/council-terms";
 import {
-  compactMemberName,
   groupQuestionsBySession,
+  matchKeyOfMemberName,
 } from "@/features/general-questions/shared/utils/group-questions";
 import type {
   TermRoster,
@@ -29,6 +29,8 @@ export interface MemberQuestionCount {
   possible: number;
   /** 議長だったので分母から外した定例会の数 */
   chairSkipped: number;
+  /** 会派代表質問をした定例会の数（asked には入れていない） */
+  representative: number;
 }
 
 export interface TermQuestionStats {
@@ -57,12 +59,11 @@ export function countTermQuestions(
   roster: TermRoster,
   records: readonly GeneralQuestionRecord[]
 ): TermQuestionStats {
-  // 会派代表質問（日立市）は一般質問の回数に入れない
-  const inTerm = records.filter(
-    (record) =>
-      !record.isRepresentative &&
-      termForSessionKey(record.sessionKey)?.id === roster.id
+  const termRecords = records.filter(
+    (record) => termForSessionKey(record.sessionKey)?.id === roster.id
   );
+  // 会派代表質問（日立市）は一般質問の回数に入れない（別に数える）
+  const inTerm = termRecords.filter((record) => !record.isRepresentative);
   const sessions: TermQuestionSession[] = groupQuestionsBySession(inTerm)
     .map((group) => ({
       sessionKey: group.sessionKey,
@@ -71,13 +72,21 @@ export function countTermQuestions(
     }))
     .reverse();
 
-  const askedKeys = new Map<string, Set<string>>();
-  for (const record of inTerm) {
-    const key = compactMemberName(record.memberName);
-    const set = askedKeys.get(key) ?? new Set<string>();
-    set.add(record.sessionKey);
-    askedKeys.set(key, set);
-  }
+  // 資料によって字体が違う（「髙安」と「高安」など）ので、そろえた氏名で照合する
+  const sessionKeysByMember = (list: readonly GeneralQuestionRecord[]) => {
+    const byMember = new Map<string, Set<string>>();
+    for (const record of list) {
+      const key = matchKeyOfMemberName(record.memberName);
+      const set = byMember.get(key) ?? new Set<string>();
+      set.add(record.sessionKey);
+      byMember.set(key, set);
+    }
+    return byMember;
+  };
+  const askedKeys = sessionKeysByMember(inTerm);
+  const representativeKeys = sessionKeysByMember(
+    termRecords.filter((record) => record.isRepresentative)
+  );
 
   const members = roster.members.map((member) => {
     let possible = 0;
@@ -91,11 +100,13 @@ export function countTermQuestions(
         possible += 1;
       }
     }
+    const key = matchKeyOfMemberName(member.fullName);
     return {
       member,
-      asked: askedKeys.get(member.key)?.size ?? 0,
+      asked: askedKeys.get(key)?.size ?? 0,
       possible,
       chairSkipped,
+      representative: representativeKeys.get(key)?.size ?? 0,
     };
   });
 

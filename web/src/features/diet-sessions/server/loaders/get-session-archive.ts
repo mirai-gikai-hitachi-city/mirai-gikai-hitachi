@@ -49,14 +49,14 @@ function summarizeRows(rows: BillResultRow[]): SessionResultsSummary {
     rows.map((row) => ({
       status: row.status,
       status_note: row.status_note,
-      // 内訳の計算は賛否データの有無だけを見る
-      member_votes: row.hasMemberVotes ? {} : null,
+      isSplitVote: row.isSplitVote,
     }))
   );
 }
 
 // unstable_cache はキャッシュ結果をJSONシリアライズするため、Map ではなく
-// プレーンオブジェクト（Record）で返す
+// プレーンオブジェクト（Record）で返す。
+// 賛否が分かれた議案の数え方を変えた（2026-12-16）ので、前の数え方のキャッシュを使わないようキーに v2 を付けた
 const _getCachedSummariesByDietSession = unstable_cache(
   async (
     difficultyLevel: DifficultyLevelEnum
@@ -66,7 +66,7 @@ const _getCachedSummariesByDietSession = unstable_cache(
       [...rows].map(([sessionId, list]) => [sessionId, summarizeRows(list)])
     );
   },
-  ["session-archive-bill-summaries"],
+  ["session-archive-bill-summaries-v2"],
   {
     revalidate: 86400, // 1日（データの更新は /api/revalidate のタグで即時に反映する）
     tags: [CACHE_TAGS.BILLS],

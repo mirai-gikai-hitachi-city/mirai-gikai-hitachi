@@ -2,7 +2,7 @@ import type { TermRosterMember } from "@/features/members/shared/utils/term-rost
 import { formatJapaneseEraDate } from "@/lib/utils/japanese-era";
 import type { MemberQuestionCount } from "./term-question-stats";
 
-/** 「令和4年12月24日〜令和8年12月23日」 */
+/** 「令和5年5月1日〜令和9年4月30日」 */
 export function formatTermPeriod(term: {
   startsOn: string;
   endsOn: string;

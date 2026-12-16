@@ -23,15 +23,15 @@ function item(
 }
 
 describe("splitVoteCoverage", () => {
-  it("平成28年12月より前に終わった任期は記録なし、またぐ任期は一部", () => {
+  it("平成30年より前に終わった任期は記録なし、またぐ任期は一部（日立市の任期）", () => {
     expect(
-      splitVoteCoverage({ startsOn: "2010-12-24", endsOn: "2014-12-23" })
+      splitVoteCoverage({ startsOn: "2011-05-01", endsOn: "2015-04-30" })
     ).toBe("none");
     expect(
-      splitVoteCoverage({ startsOn: "2014-12-24", endsOn: "2018-12-23" })
+      splitVoteCoverage({ startsOn: "2015-05-01", endsOn: "2019-04-30" })
     ).toBe("partial");
     expect(
-      splitVoteCoverage({ startsOn: "2018-12-24", endsOn: "2022-12-23" })
+      splitVoteCoverage({ startsOn: "2019-05-01", endsOn: "2023-04-30" })
     ).toBe("full");
   });
 });
@@ -39,7 +39,7 @@ describe("splitVoteCoverage", () => {
 describe("sumTermResults", () => {
   it("会期ごとの数を足し、定例会の数を数える", () => {
     const result = sumTermResults(
-      { startsOn: "2018-12-24", endsOn: "2022-12-23" },
+      { startsOn: "2019-05-01", endsOn: "2023-04-30" },
       [
         item("令和元年第4回定例会", { total: 20, passed: 19, rejected: 1 }),
         item("令和元年第1回臨時会", { total: 3, passed: 3, splitCount: 1 }),

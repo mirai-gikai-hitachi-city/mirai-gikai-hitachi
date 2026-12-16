@@ -27,12 +27,17 @@ function toSplitVoteBill(bill: BillWithContent): SplitVoteBill | null {
     return null;
   }
   const { yes, no } = countVotes(memberVotes.entries);
+  // 全議案の賛否を載せた号（全員賛成の議案も賛否の表を持つ）があるので、賛成と反対の両方がある議案だけにする
+  // （「数字で見るこの会期」の数え方 isSplitVote と同じ）
+  if (yes === 0 || no === 0) {
+    return null;
+  }
   return { bill, yes, no };
 }
 
 /**
- * 「賛否が分かれた案件」セクション。田川市議会が議員別の賛否を公開している
- * 議案（member_votesが有効な議案）を、賛成/反対の比率バー付きで一覧表示する。
+ * 「賛否が分かれた案件」セクション。議会だよりの「議員の賛否」に載った議案のうち、
+ * 賛成と反対の両方があった議案を、賛成/反対の比率バー付きで一覧表示する。
  * ハイライトセクションと対象議案が重複してもよい（役割が異なるため）
  */
 export function SplitVoteSection({ bills }: SplitVoteSectionProps) {

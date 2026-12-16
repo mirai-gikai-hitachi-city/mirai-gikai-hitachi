@@ -113,11 +113,31 @@ describe("summarizeSessionResults", () => {
     expect(result.other).toBe(2);
   });
 
-  it("member_votesが非nullの件数をsplitCountとして数える", () => {
+  it("賛成と反対の両方がある議案だけをsplitCountとして数える", () => {
+    const votes = (...marks: ("yes" | "no" | "absent")[]) => ({
+      imageUrl: "https://example.com/a.pdf",
+      sourceUrl: "https://example.com/a.pdf",
+      entries: marks.map((vote, i) => ({
+        name: `議員${i}`,
+        faction: "会派",
+        vote,
+      })),
+    });
     const bills = [
-      makeBill({ member_votes: { entries: [] } }),
+      makeBill({ member_votes: votes("yes", "no", "yes") }),
       makeBill({ member_votes: null }),
-      makeBill({ member_votes: { entries: [] } }),
+      // 全議案の賛否を載せた号の、全員賛成の議案（日立市の第204〜216集）
+      makeBill({ member_votes: votes("yes", "yes", "absent") }),
+      // まだ転記していない会期の議案（entries が空で、理由だけ）
+      makeBill({
+        member_votes: {
+          imageUrl: "https://example.com/a.pdf",
+          sourceUrl: "https://example.com/a.pdf",
+          notes: ["議員ごとの賛否は、まだ載せていません"],
+          entries: [],
+        },
+      }),
+      makeBill({ member_votes: votes("no", "yes") }),
     ];
 
     const result = summarizeSessionResults(bills);

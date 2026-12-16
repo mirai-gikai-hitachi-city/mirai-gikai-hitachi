@@ -11,9 +11,6 @@ describe("isHiddenSectionPath", () => {
     "/committees/meetings/abc",
     "/committees/group/abc",
     "/proposers/mayor",
-    "/sessions",
-    "/sessions/",
-    "/sessions/terms/2023-05",
   ])("%s は公開しない", (pathname) => {
     expect(isHiddenSectionPath(pathname)).toBe(true);
   });
@@ -56,6 +53,11 @@ describe("isHiddenSectionPath", () => {
     "/committees/",
     // 請願・陳情の一覧は市の「請願等審議結果」で公開（2026-12-16）
     "/petitions",
+    // 任期の一覧と任期ごとのまとめは日立市の任期の区切りと名簿で公開（2026-12-16）
+    "/sessions",
+    "/sessions/",
+    "/sessions/terms/2023-05",
+    "/sessions/terms/2011-05",
   ])("%s は公開する", (pathname) => {
     expect(isHiddenSectionPath(pathname)).toBe(false);
   });

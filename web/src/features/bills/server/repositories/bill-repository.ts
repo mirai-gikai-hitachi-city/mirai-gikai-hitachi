@@ -10,6 +10,7 @@ import {
   sortByInterestKey,
 } from "../../shared/utils/interest-score";
 import { sortBillsTagRowsByDateDesc } from "../../shared/utils/map-bills-tag-rows";
+import { isSplitMemberVotes } from "../../shared/utils/member-votes";
 
 // ============================================================
 // Bills
@@ -438,14 +439,15 @@ export async function countPublishedBillsGroupedByDietSession(
 
 /** 議決の結果を数えるのに要る、議案1件分の最小の項目 */
 export type BillResultRow = Pick<Bill, "status" | "status_note"> & {
-  /** 議員別の賛否データ（member_votes）が登録されているか */
-  hasMemberVotes: boolean;
+  /** 議員別の賛否に賛成と反対の両方があるか（isSplitMemberVotes） */
+  isSplitVote: boolean;
 };
 
 /**
  * 全ての会期について、公開済み議案の議決の結果（status・status_note）と
- * 賛否データの有無を会期ごとにまとめて取得する（会期・任期の一覧ページ用、N+1回避）。
- * 賛否データの中身は要らないので、有無だけにして返す
+ * 賛否が分かれたかどうかを会期ごとにまとめて取得する（会期・任期の一覧ページ用、N+1回避）。
+ * 賛否データの中身は要らないので、分かれたかどうかだけにして返す
+ * （全員賛成の議案や、まだ転記していない会期の議案も member_votes を持つため、有無では判定しない）
  */
 export async function findBillResultRowsGroupedByDietSession(
   difficultyLevel: DifficultyLevelEnum
@@ -476,7 +478,7 @@ export async function findBillResultRowsGroupedByDietSession(
     list.push({
       status: row.status,
       status_note: row.status_note,
-      hasMemberVotes: row.member_votes !== null,
+      isSplitVote: isSplitMemberVotes(row.member_votes),
     });
     rows.set(row.diet_session_id, list);
   }

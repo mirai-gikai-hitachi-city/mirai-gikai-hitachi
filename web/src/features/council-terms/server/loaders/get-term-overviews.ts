@@ -21,8 +21,8 @@ export interface TermOverview extends TermOverviewBase {
 }
 
 /**
- * 6つの任期（新しい順）それぞれに、その任期の会期と議案の数をまとめる。
- * 会期は開始日で任期に分ける（12月24日からは次の任期）
+ * 名簿のある任期（日立市議会の4つ。新しい順）それぞれに、その任期の会期と議案の数をまとめる。
+ * 会期は開始日で任期に分ける（5月1日からは次の任期）
  */
 export async function getTermOverviews(): Promise<TermOverview[]> {
   const items = await getSessionArchive();

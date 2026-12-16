@@ -15,15 +15,11 @@ const HIDDEN_SECTION_PREFIXES = [
   // 請願・陳情の一覧（/petitions）は市の「請願等審議結果」で公開（2026-12-16）
   // そもそもを知るページ（/council）は日立市議会の公式サイトの説明で書き直して公開（2026-12-16）
   // 議員一覧（/members と前の任期の /members/terms）・議員ごとのページは日立市の名簿で公開（2026-12-16）
-  // 任期ごとのまとめ（笠間市の任期の区切り）。会期ごとのまとめ（/sessions/[id]）は公開する
-  "/sessions/terms",
+  // 任期の一覧（/sessions）と任期ごとのまとめ（/sessions/terms/〜）は日立市の任期の区切りと名簿で公開（2026-12-16）
 ] as const;
 
 /** 下のページは公開しないが、その下のページは公開する */
-const HIDDEN_EXACT_PATHS = [
-  // 任期の一覧（笠間市の任期の区切り）
-  "/sessions",
-] as const;
+const HIDDEN_EXACT_PATHS = [] as const;
 
 /** 下のページは公開するが、その下のページは公開しない */
 const HIDDEN_CHILD_PREFIXES = [

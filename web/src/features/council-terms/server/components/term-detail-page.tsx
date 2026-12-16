@@ -19,6 +19,7 @@ import {
   formatQuestionCount,
   formatTermPeriod,
 } from "../../shared/utils/term-labels";
+import { startsBeforeRecords } from "../../shared/utils/term-overview";
 import {
   countTermQuestions,
   questionGaugePercent,
@@ -51,6 +52,7 @@ export function TermDetailPage({ overview }: TermDetailPageProps) {
   const changes = countTermChanges(roster);
   const questions = countTermQuestions(roster, getAllGeneralQuestions());
   const coverage = overview.splitVoteCoverage;
+  const beforeRecords = startsBeforeRecords(roster);
 
   return (
     <div className="bg-mirai-surface-muted" data-wide-column>
@@ -76,6 +78,13 @@ export function TermDetailPage({ overview }: TermDetailPageProps) {
                 {pastTerm.periodNote}
               </p>
             )}
+            {/* 当てはまるのは平成23年5月からの任期だけ（RECORDS_FROM より前に始まる任期）なので、期間をそのまま書いている */}
+            {beforeRecords && (
+              <p className="rounded-md border border-mirai-border bg-white px-3 py-2 text-xs leading-[1.8] text-mirai-text">
+                このサイトに載せている日立市議会の会期・議案・一般質問は、平成26年第1回定例会（平成26年3月）からです。
+                この任期のうち平成23年5月〜平成25年12月の会期は入っていないため、下の数字と一覧は、平成26年1月から任期の終わりまでの分だけです。
+              </p>
+            )}
             <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
               <SourceBadge
                 kind="official"
@@ -94,9 +103,11 @@ export function TermDetailPage({ overview }: TermDetailPageProps) {
               ※ 会期は{sessions.length}回（うち定例会{regularSessionCount}
               回）。
               {coverage === "none" &&
-                "賛否が分かれた案件は数えていますが、議員ごとの賛否は議会だより第44号（平成28年12月の定例会の分）からしか記録が無いため、この任期は誰が賛成・反対したかの記録がありません（起立による採決）。"}
+                "「賛否が分かれた案件」は、議員ごとの賛否を載せた議案のうち、賛成と反対の両方があったものの数です。議員ごとの賛否は日立市議会だより第204集（平成30年第1回定例会の分）から載せていて、それより前の号には「議員の賛否」の表がありません。このため、この任期の会期は賛否が分かれたかどうかを数えられていません（0件と出ます）。"}
               {coverage === "partial" &&
-                "議員ごとの賛否の記録は、議会だより第44号（平成28年12月の定例会の分）からです。それより前の賛否が分かれた案件は、誰が賛成・反対したかの記録がありません。"}
+                "「賛否が分かれた案件」は、議員ごとの賛否を載せた議案のうち、賛成と反対の両方があったものの数です。議員ごとの賛否は日立市議会だより第204集（平成30年第1回定例会の分）から載せていて、それより前の号には「議員の賛否」の表がありません。このため、平成29年までの会期の分は数に入っていません。"}
+              {coverage === "full" &&
+                "「賛否が分かれた案件」は、議員ごとの賛否（日立市議会だよりの「議員の賛否」）を載せた議案のうち、賛成と反対の両方があったものの数です。議員ごとの賛否をまだ載せていない議案は数に入っていません。"}
             </p>
           </div>
 
@@ -127,10 +138,11 @@ export function TermDetailPage({ overview }: TermDetailPageProps) {
           <section className="flex flex-col gap-3">
             <SectionHeading>議員ごとの一般質問の回数</SectionHeading>
             <p className="text-xs leading-[1.8] text-mirai-text-secondary">
-              この任期に一般質問があった定例会は{questions.sessions.length}
-              回です。一般質問をした回数の多い順に並べています。「〇回中〇回」は、議員が在任していた定例会のうち、一般質問をした定例会の数です（任期の途中で就任・退任した議員は在任中の分だけ、議長だった定例会は除いて数えています）。
-              {roster.id === "2010-12" &&
-                "平成23年第1回定例会は東日本大震災のため一般質問が中止になったので、数に入れていません。"}
+              {beforeRecords
+                ? `この任期のうち、このサイトに載せている平成26年以降に一般質問があった定例会は${questions.sessions.length}回です。`
+                : `この任期に一般質問があった定例会は${questions.sessions.length}回です。`}
+              一般質問をした回数の多い順に並べています。「〇回中〇回」は、議員が在任していた定例会のうち、一般質問をした定例会の数です（任期の途中で就任・退任した議員は在任中の分だけ、議長だった定例会は除いて数えています）。
+              会派を代表して行う「会派代表質問」は、一般質問の回数に入れず、した回数を別に添えています。
             </p>
             <ul className="overflow-hidden rounded-md border border-mirai-border bg-white">
               {sortByQuestionCount(questions.members).map((count) => {
@@ -157,6 +169,11 @@ export function TermDetailPage({ overview }: TermDetailPageProps) {
                         {note && (
                           <span className="text-xs text-mirai-text-muted">
                             {note}
+                          </span>
+                        )}
+                        {count.representative > 0 && (
+                          <span className="text-xs text-mirai-text-muted">
+                            会派代表質問 {count.representative}回
                           </span>
                         )}
                       </span>

@@ -161,6 +161,19 @@ export function countVotes(entries: MemberVoteEntry[]): {
 }
 
 /**
+ * 議員別の賛否（bills.member_votes の値）に、賛成と反対の両方があるか（賛否が分かれたか）。
+ * 日立市の議会だよりは時期によって全議案の賛否を載せている（全員賛成の議案も賛否の表を持つ）ほか、
+ * まだ転記していない会期の議案は entries が空の member_votes を持つ。
+ * そのため「member_votes があること」ではなく、中身に賛成と反対の両方があることで判定する
+ */
+export function isSplitMemberVotes(value: unknown): boolean {
+  const parsed = parseMemberVotes(value);
+  if (parsed === null) return false;
+  const { yes, no } = countVotes(parsed.entries);
+  return yes > 0 && no > 0;
+}
+
+/**
  * 賛否の集計を表示用テキストとaria-labelに整形する。
  * 「賛否 X対Y」だとどちらが賛成/反対か初見で分からないため、
  * 「賛成X・反対Y」の形式に統一する

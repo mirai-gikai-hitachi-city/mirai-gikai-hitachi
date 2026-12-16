@@ -4,6 +4,7 @@ import { GENERAL_QUESTIONS } from "@/features/general-questions/shared/data/gene
 import { MINUTES_GENERAL_QUESTIONS } from "@/features/general-questions/shared/data/general-questions-minutes";
 import { PENDING_GENERAL_QUESTIONS } from "@/features/general-questions/shared/data/general-questions-pending";
 import { HITACHI_GENERAL_QUESTIONS } from "@/features/general-questions/shared/data/hitachi-general-questions";
+import { matchKeyOfMemberName } from "@/features/general-questions/shared/utils/group-questions";
 import {
   getTermRoster,
   TERM_ROSTERS,
@@ -166,6 +167,47 @@ describe("countTermQuestions（日立市のデータ）", () => {
       "hitachi-h26-4-teirei",
       "hitachi-h27-1-teirei",
     ]);
+  });
+
+  it("任期の一般質問・会派代表質問の記録は、すべてその任期の名簿の議員に結びつく（字体の違いはそろえる）", () => {
+    for (const term of TERM_ROSTERS) {
+      const stats = countTermQuestions(term, HITACHI_GENERAL_QUESTIONS);
+      const inTerm = HITACHI_GENERAL_QUESTIONS.filter((r) =>
+        stats.sessions.some((s) => s.sessionKey === r.sessionKey)
+      );
+      const pairs = (representative: boolean) =>
+        new Set(
+          inTerm
+            .filter((r) => r.isRepresentative === representative)
+            .map((r) => `${r.sessionKey}/${matchKeyOfMemberName(r.memberName)}`)
+        ).size;
+      const asked = stats.members.reduce((sum, m) => sum + m.asked, 0);
+      const representative = stats.members.reduce(
+        (sum, m) => sum + m.representative,
+        0
+      );
+      expect(asked, `${term.id} 一般質問`).toBe(pairs(false));
+      expect(representative, `${term.id} 会派代表質問`).toBe(pairs(true));
+    }
+  });
+
+  it("名簿の議員の一般質問の回数は、分母を超えない", () => {
+    for (const term of TERM_ROSTERS) {
+      for (const m of countTermQuestions(term, HITACHI_GENERAL_QUESTIONS)
+        .members) {
+        expect(m.asked, `${term.id} ${m.member.key}`).toBeLessThanOrEqual(
+          m.possible
+        );
+      }
+    }
+  });
+
+  it("議会だよりの「髙安」と会議録の「高安」を同じ人として数える", () => {
+    const takayasu = countTermQuestions(
+      roster("2015-05"),
+      HITACHI_GENERAL_QUESTIONS
+    ).members.find((m) => m.member.fullName.includes("安 博明"));
+    expect(takayasu?.asked).toBeGreaterThan(0);
   });
 
   it("会派代表質問は数えない（会期の最初の日も一般質問の日）", () => {

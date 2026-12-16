@@ -9,14 +9,14 @@ import {
 import type { MemberQuestionCount } from "./term-question-stats";
 
 const member = (patch: Partial<TermRosterMember> = {}): TermRosterMember => ({
-  key: "笠間太郎",
-  fullName: "笠間 太郎",
+  key: "日立太郎",
+  fullName: "日立 太郎",
   reading: null,
   seat: 1,
   joinedOn: null,
   leftOn: null,
-  servedFrom: "2018-12-24",
-  servedTo: "2022-12-23",
+  servedFrom: "2019-05-01",
+  servedTo: "2023-04-30",
   chairPeriods: [],
   isChairNow: false,
   ...patch,
@@ -29,14 +29,15 @@ const count = (
   asked: 3,
   possible: 16,
   chairSkipped: 0,
+  representative: 0,
   ...patch,
 });
 
 describe("formatTermPeriod", () => {
   it("和暦の始まりと終わり", () => {
     expect(
-      formatTermPeriod({ startsOn: "2018-12-24", endsOn: "2022-12-23" })
-    ).toBe("平成30年12月24日〜令和4年12月23日");
+      formatTermPeriod({ startsOn: "2015-05-01", endsOn: "2019-04-30" })
+    ).toBe("平成27年5月1日〜平成31年4月30日");
   });
 });
 

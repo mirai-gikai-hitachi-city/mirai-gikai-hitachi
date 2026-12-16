@@ -30,7 +30,7 @@ export const PAGE_COPY = {
   },
   sessions: {
     title: `${COUNCIL_NAME} 任期ごとのまとめ`,
-    description: `${COUNCIL_NAME}の議員の任期（合併直後の在任特例〜今の任期）ごとのまとめ。任期ごとの会期・提出議案数・議決の結果、議員ごとの一般質問の回数が分かり、会期を選ぶと議決結果の内訳と主な議案の解説を読めます。`,
+    description: `${COUNCIL_NAME}の議員の任期（平成23年5月〜今の任期）ごとのまとめ。任期ごとの会期・提出議案数・議決の結果、議員ごとの一般質問の回数が分かり、会期を選ぶと議決結果の内訳と主な議案の解説を読めます。`,
   },
   archive: {
     title: `${COUNCIL_NAME} 会期一覧`,

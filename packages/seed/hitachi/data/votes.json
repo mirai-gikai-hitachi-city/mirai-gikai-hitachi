@@ -4096,10 +4096,11 @@
           "hitachi-r4-1-teirei"
         ]
       },
-      "notCovered": [
+      "unanimousByMinutes": [
         {
           "session": "hitachi-r4-1-rinji",
-          "reason": "日立市議会だより第221集の「議員の賛否」の表は「賛否の分かれた議案（第1回定例会）」で、「記載のない議案等については、全員が賛成となりました。」の文がこの臨時会の議案にもかかるかは、紙面からは分かりません"
+          "minutesUrl": "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9322474?Template=doc-all-frame&VoiceType=all&DocumentID=1951",
+          "quote": "賛成全員であります。よって、議案第１号は原案可決と決しました。"
         }
       ],
       "tables": [

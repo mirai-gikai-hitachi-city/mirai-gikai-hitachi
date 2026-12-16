@@ -21,19 +21,27 @@ describe("HITACHI_SESSIONS", () => {
   });
 
   it("賛否を転記していない会期の議案は、全会一致と言わない目印を持つ", () => {
-    // 令和4年第1回臨時会: 第221集の表は第1回定例会だけが対象で、「全員が賛成」の文がかかるか分からない
-    const session = HITACHI_SESSIONS.find((s) => s.slug === "hitachi-r4-1-rinji")!;
+    // 平成26年第1回定例会: 議会だより第187集に「議員の賛否」の表が無い
+    const session = HITACHI_SESSIONS.find((s) => s.slug === "hitachi-h26-1-teirei")!;
     expect(session.votesTranscribed).toBe(false);
     const votes = buildMemberVotes(session, session.bills[0]);
     expect(votes?.entries).toEqual([]);
-    expect(votes?.notes[0]).toMatch(/^議員ごとの賛否は、まだ載せていません（日立市議会だより第221集/);
+    expect(votes?.notes[0]).toMatch(/^議員ごとの賛否は、まだ載せていません/);
   });
 
-  it("議会だよりの賛否: 平成29年までと令和4年第1回臨時会のほかは転記済みで、全議案を載せた号の会期は全議案に表がある", () => {
+  it("令和4年第1回臨時会は、会議録の「賛成全員」で全員賛成とし、出典は会議録", () => {
+    // 第221集の表は第1回定例会だけが対象なので、会議録（電子採決）で確かめた
+    const session = HITACHI_SESSIONS.find((s) => s.slug === "hitachi-r4-1-rinji")!;
+    expect(session.votesTranscribed).toBe(true);
+    expect(session.voteSourceUrl).toMatch(/dbsr\.jp.*DocumentID=1951$/);
+    expect(buildMemberVotes(session, session.bills[0])).toBeNull();
+  });
+
+  it("議会だよりの賛否: 平成29年までのほかは転記済みで、全議案を載せた号の会期は全議案に表がある", () => {
     const notYet = HITACHI_SESSIONS.filter((s) => !s.votesTranscribed).map((s) => s.slug);
     // 第187〜203集（平成26年第1回定例会〜平成29年第4回定例会）には「議員の賛否」の表が無い
-    expect(notYet.filter((slug) => !/^hitachi-h(2[6-9])-/.test(slug))).toEqual(["hitachi-r4-1-rinji"]);
-    expect(notYet).toHaveLength(19);
+    expect(notYet.filter((slug) => !/^hitachi-h(2[6-9])-/.test(slug))).toEqual([]);
+    expect(notYet).toHaveLength(18);
     expect(MISSING_IN_FULL_VOTE_TABLES).toEqual([]);
     // 第208集（平成31年第1回定例会）〜第216集（令和2年第4回定例会）は全議案を載せている
     const r24 = HITACHI_SESSIONS.find((s) => s.slug === "hitachi-r2-4-teirei")!;

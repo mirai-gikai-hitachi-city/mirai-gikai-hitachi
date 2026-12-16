@@ -81,6 +81,16 @@ export function roleLines(member: TermMember): string[] {
   return member.roles.map(formatRole);
 }
 
+/**
+ * 議長を務めた議員の、委員会の欄に添える断り書き。
+ * 日立市議会の議長は先例により常任委員を辞退するので、議長の間は常任委員会の名簿に載らない
+ */
+export function chairCommitteeNote(member: TermMember): string | null {
+  return member.roles.some((r) => r.role === "議長")
+    ? "議長の間は、先例により常任委員を辞退しているため、常任委員会には入っていません。"
+    : null;
+}
+
 /** 期の初めの議席（途中で就任した人は指定された議席） */
 export function firstSeat(member: TermMember): number | null {
   return member.initialSeat ?? member.joined?.seat ?? null;

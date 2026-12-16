@@ -20,6 +20,7 @@ import { memberListHref } from "../../shared/utils/member-list-href";
 import {
   affiliationNote,
   affiliationText,
+  chairCommitteeNote,
   NO_RECORD,
   roleLines,
   seatText,
@@ -136,6 +137,11 @@ export function MemberTermHistory({ memberKey }: { memberKey: string }) {
                             `${a.asOf}：${a.committee}${a.position === "委員" ? "" : `（${a.position}）`}`
                         )}
                       />
+                      {chairCommitteeNote(member) && (
+                        <p className="mt-0.5 text-xs text-mirai-text-muted">
+                          ※{chairCommitteeNote(member)}
+                        </p>
+                      )}
                     </Row>
                     {member.joined && (
                       <Row label="就任">

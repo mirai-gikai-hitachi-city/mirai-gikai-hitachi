@@ -14,6 +14,7 @@ const getPastTerm = (id: string) => PAST_TERMS.find((t) => t.id === id) ?? null;
 import {
   affiliationNote,
   affiliationText,
+  chairCommitteeNote,
   chairRoles,
   countMissingAffiliations,
   groupPastMembersByFaction,
@@ -176,6 +177,13 @@ describe("議席と役職", () => {
     );
     expect(roleLines(member("2006-03", "鈴木努"))).toEqual([]);
     expect(roleLines(member("2006-03", "鈴木努"))).not.toContain(NO_RECORD);
+  });
+
+  it("議長を務めた議員だけ、委員会の欄に常任委員を辞退している断り書きを出す", () => {
+    expect(chairCommitteeNote(member("2006-12", "石﨑勝三"))).toMatch(
+      /常任委員を辞退/
+    );
+    expect(chairCommitteeNote(member("2006-12", "常井好美"))).toBeNull();
   });
 });
 

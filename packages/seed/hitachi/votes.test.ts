@@ -179,6 +179,22 @@ describe("applyNewsletterVotes", () => {
     expect(notYetNote(session("hitachi-r9-2-rinji", [1]), data)).toBe(VOTES_NOT_YET_NOTE);
   });
 
+  it("会議録で全員賛成を確かめた会期は転記済みにし、出典を会議録にする", () => {
+    const data: VotesData = {
+      issues: [
+        issue({
+          unanimousByMinutes: [
+            { session: "hitachi-r9-1-rinji", minutesUrl: "https://example.jp/minutes", quote: "賛成全員であります。" },
+          ],
+        }),
+      ],
+    };
+    const result = applyNewsletterVotes([session("hitachi-r9-1-rinji", [1])], data);
+    expect(result.sessions[0].votesTranscribed).toBe(true);
+    expect(result.sessions[0].voteSourceUrl).toBe("https://example.jp/minutes");
+    expect(result.sessions[0].votesNote).toBeUndefined();
+  });
+
   it("会期に無い番号・2回出てくる番号はエラー", () => {
     const table = (rows: { label: string; marks: string }[]) => ({
       issues: [

@@ -48,6 +48,11 @@ export interface VotesIssue {
   unanimous: { note: string; sessions: string[] } | null;
   /** 号に載っている会期のうち、「全員が賛成」の文がかからない会期と、その理由 */
   notCovered?: { session: string; reason: string }[];
+  /**
+   * 号の「全員が賛成」の文はかからないが、会議録で全員賛成を確かめた会期。
+   * 例: 令和4年第1回臨時会（第221集の表は第1回定例会だけが対象）は、会議録に「賛成全員であります」とある
+   */
+  unanimousByMinutes?: { session: string; minutesUrl: string; quote: string }[];
   tables: VotesTable[];
 }
 
@@ -133,6 +138,7 @@ export function applyNewsletterVotes(sessions: readonly HitachiSession[], data: 
     const votes = new Map<number, NewsletterVote>();
     let fullIssue: VotesIssue | null = null;
     let splitIssue: VotesIssue | null = null;
+    let minutesUrl: string | null = null;
 
     for (const issue of data.issues) {
       for (const table of issue.tables.filter((t) => t.session === session.slug)) {
@@ -158,6 +164,8 @@ export function applyNewsletterVotes(sessions: readonly HitachiSession[], data: 
         }
       }
       if (issue.unanimous?.sessions.includes(session.slug)) splitIssue = issue;
+      const byMinutes = issue.unanimousByMinutes?.find((u) => u.session === session.slug);
+      if (byMinutes) minutesUrl = byMinutes.minutesUrl;
     }
 
     const bills = session.bills.map((bill) => {
@@ -171,12 +179,13 @@ export function applyNewsletterVotes(sessions: readonly HitachiSession[], data: 
     // 全議案を載せた号は、表に行が無い議案があれば転記済みにしない（全員賛成とは言えない）
     const transcribed = fullIssue
       ? bills.every((b) => b.vote !== undefined)
-      : splitIssue !== null;
+      : splitIssue !== null || (minutesUrl !== null && votes.size === 0);
+    const voteSourceUrl = source?.pdfUrl ?? minutesUrl;
     return {
       ...session,
       bills,
       votesTranscribed: transcribed,
-      ...(source ? { voteSourceUrl: source.pdfUrl } : {}),
+      ...(voteSourceUrl ? { voteSourceUrl } : {}),
       ...(transcribed ? {} : { votesNote: session.votesNote ?? notYetNote(session, data) }),
     };
   });

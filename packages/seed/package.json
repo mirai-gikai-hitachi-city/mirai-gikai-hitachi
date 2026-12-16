@@ -13,6 +13,7 @@
     "hitachi:scrape-newsletters": "tsx hitachi/scrape-newsletters.ts",
     "hitachi:scrape-questions": "tsx hitachi/scrape-questions.ts",
     "hitachi:scrape-question-dayori": "tsx hitachi/scrape-question-dayori.ts",
+    "hitachi:build-question-dayori-images": "tsx hitachi/build-question-dayori-images.ts",
     "tagawa:scrape": "tsx tagawa/scrape.ts",
     "tagawa:scrape-explanation-materials": "tsx tagawa/scrape-explanation-materials.ts",
     "tagawa:build-csv": "tsx tagawa/build-csv.ts",

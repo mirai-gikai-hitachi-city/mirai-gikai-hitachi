@@ -7,6 +7,7 @@ import { getAllDietSessions } from "@/features/diet-sessions/server/loaders/get-
 import { getMemberNameSet } from "@/features/members/server/loaders/get-member-vote-data";
 import { HITACHI_GENERAL_QUESTIONS } from "../../shared/data/hitachi-general-questions";
 import { HITACHI_DAYORI_QUESTION_SUMMARIES } from "../../shared/data/hitachi-general-questions-dayori";
+import { HITACHI_DAYORI_IMAGE_QUESTION_SUMMARIES } from "../../shared/data/hitachi-general-questions-dayori-images";
 import {
   groupQuestionsBySession,
   type QuestionSessionGroup,
@@ -44,7 +45,10 @@ export interface QuestionLinkContext extends MemberLinkContext {
  */
 const ALL_GENERAL_QUESTIONS: readonly GeneralQuestionRecord[] =
   HITACHI_GENERAL_QUESTIONS.map((record) => {
-    const dayoriSummary = HITACHI_DAYORI_QUESTION_SUMMARIES[record.id];
+    // 文字のある号（第217集から）は PDF の文字から、画像だけの号（第187〜216集・第220集）は紙面を目で読んで写したもの
+    const dayoriSummary =
+      HITACHI_DAYORI_QUESTION_SUMMARIES[record.id] ??
+      HITACHI_DAYORI_IMAGE_QUESTION_SUMMARIES[record.id];
     return dayoriSummary ? { ...record, dayoriSummary } : record;
   });
 

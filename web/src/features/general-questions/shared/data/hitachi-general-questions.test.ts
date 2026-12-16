@@ -6,6 +6,7 @@ import {
 } from "../utils/group-questions";
 import { HITACHI_GENERAL_QUESTIONS } from "./hitachi-general-questions";
 import { HITACHI_DAYORI_QUESTION_SUMMARIES } from "./hitachi-general-questions-dayori";
+import { HITACHI_DAYORI_IMAGE_QUESTION_SUMMARIES } from "./hitachi-general-questions-dayori-images";
 import { HITACHI_GENERAL_QUESTIONS_H26_H30 } from "./hitachi-general-questions-h26-h30";
 
 const general = HITACHI_GENERAL_QUESTIONS.filter((r) => !r.isRepresentative);
@@ -130,6 +131,31 @@ describe("日立市の一般質問・会派代表質問のデータ", () => {
     const ids = new Set(HITACHI_GENERAL_QUESTIONS.map((r) => r.id));
     for (const id of Object.keys(HITACHI_DAYORI_QUESTION_SUMMARIES)) {
       expect(ids.has(id), id).toBe(true);
+    }
+  });
+
+  it("画像から写した議会だよりの問と答（第187〜216集・第220集）は、ある記録に付き、文字から写した分と重ならない", () => {
+    const ids = new Set(HITACHI_GENERAL_QUESTIONS.map((r) => r.id));
+    const summaries = Object.entries(HITACHI_DAYORI_IMAGE_QUESTION_SUMMARIES);
+    // 2026-12-16 時点で290人分（会派代表質問を含む）
+    expect(summaries.length).toBe(290);
+    for (const [id, summary] of summaries) {
+      expect(ids.has(id), id).toBe(true);
+      expect(HITACHI_DAYORI_QUESTION_SUMMARIES[id], id).toBeUndefined();
+      expect(
+        summary.issue === 220 || (summary.issue >= 187 && summary.issue <= 216),
+        id
+      ).toBe(true);
+      expect(summary.url, id).toMatch(
+        /^https:\/\/www\.city\.hitachi\.lg\.jp\//
+      );
+      expect(summary.entries[0]?.kind, id).toBe("問");
+      expect(
+        summary.entries.some((e) => e.kind === "答"),
+        id
+      ).toBe(true);
+      for (const entry of summary.entries)
+        expect(entry.text.trim(), id).not.toBe("");
     }
   });
 

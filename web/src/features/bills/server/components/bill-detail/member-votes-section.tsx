@@ -22,10 +22,25 @@ interface MemberVotesSectionProps {
 }
 
 /**
+ * 議会だよりの「全員が賛成」の文がかからず、会議録で全員賛成を確かめた会期
+ * （seed の hitachi/data/votes.json の unanimousByMinutes と同じもの）
+ */
+const UNANIMOUS_BY_MINUTES: Readonly<
+  Record<string, { minutesUrl: string; quote: string }>
+> = {
+  "hitachi-r4-1-rinji": {
+    minutesUrl:
+      "https://www.city.hitachi.ibaraki.dbsr.jp/index.php/9322474?Template=doc-all-frame&VoiceType=all&DocumentID=1951",
+    quote: "賛成全員であります。よって、議案第１号は原案可決と決しました。",
+  },
+};
+
+/**
  * 異議なく議決された（賛否が分かれなかった）議案の表示。
  * 欠席者や採決に加わらない議長がいるので「全員賛成」とは書かない
  */
-function UnanimousVotesBody() {
+function UnanimousVotesBody({ sessionSlug }: { sessionSlug: string | null }) {
+  const byMinutes = sessionSlug ? UNANIMOUS_BY_MINUTES[sessionSlug] : undefined;
   return (
     <>
       <p className="mt-2 text-sm text-mirai-text">
@@ -45,13 +60,34 @@ function UnanimousVotesBody() {
         <summary className="cursor-pointer select-none text-mirai-text-secondary">
           注記・出典を見る
         </summary>
-        <div className="mt-2 space-y-2">
-          <p>
-            ※{NEWSLETTER_NAME}
-            の「議員の賛否」に載っていない議案です。紙面には「記載のない議案等については、全員が賛成となりました」などと書かれています（欠席した議員がいる場合があります）。
-          </p>
-          <p>出典: {NEWSLETTER_NAME}「議員の賛否」</p>
-        </div>
+        {byMinutes ? (
+          <div className="mt-2 space-y-2">
+            <p>
+              ※{NEWSLETTER_NAME}
+              の「議員の賛否」はこの会期を対象にしていないため、本会議の会議録で確かめました。電子採決で、会議録には「
+              {byMinutes.quote}」とあります（採決に加わらない議長を除きます）。
+            </p>
+            <p>
+              出典:{" "}
+              <a
+                href={byMinutes.minutesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline"
+              >
+                本会議の会議録
+              </a>
+            </p>
+          </div>
+        ) : (
+          <div className="mt-2 space-y-2">
+            <p>
+              ※{NEWSLETTER_NAME}
+              の「議員の賛否」に載っていない議案です。紙面には「記載のない議案等については、全員が賛成となりました」などと書かれています（欠席した議員がいる場合があります）。
+            </p>
+            <p>出典: {NEWSLETTER_NAME}「議員の賛否」</p>
+          </div>
+        )}
       </details>
     </>
   );
@@ -122,7 +158,7 @@ export function MemberVotesSection({
         <section className="my-8 rounded-md bg-white px-4 py-6">
           <h3 className="text-sm font-bold text-black">議員別の賛否</h3>
           {disclosure === "unanimous" ? (
-            <UnanimousVotesBody />
+            <UnanimousVotesBody sessionSlug={sessionSlug} />
           ) : (
             <SecretBallotVotesBody />
           )}

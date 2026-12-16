@@ -9,6 +9,7 @@ import {
   Inbox,
   Landmark,
   MessageSquareText,
+  MessagesSquare,
   Network,
   UsersRound,
 } from "lucide-react";
@@ -52,6 +53,12 @@ const MAIN_NAV_LINKS: NavLinkItem[] = [
     label: "一般質問を検索",
     href: routes.questions(),
     icon: MessageSquareText,
+  },
+  // 会派代表質問は一般質問とは性質が違うので別のページ。一般質問のすぐ下に置く
+  {
+    label: "会派代表質問",
+    href: routes.representativeQuestions(),
+    icon: MessagesSquare,
   },
   // 議案・一般質問と同じく、議会で扱った事がらを探す入口なので、その並びに置く
   { label: "請願・陳情", href: routes.petitions(), icon: Inbox },

@@ -185,7 +185,13 @@ export function CouncilOperationPage() {
         <SessionStepsDiagram />
         <div className="flex flex-wrap gap-x-4 gap-y-1">
           <TextLink href={routes.questions() as Route} className="text-sm">
-            一般質問・会派代表質問を見る
+            一般質問を見る
+          </TextLink>
+          <TextLink
+            href={routes.representativeQuestions() as Route}
+            className="text-sm"
+          >
+            会派代表質問を見る
           </TextLink>
           <TextLink href={routes.search() as Route} className="text-sm">
             議案を検索する

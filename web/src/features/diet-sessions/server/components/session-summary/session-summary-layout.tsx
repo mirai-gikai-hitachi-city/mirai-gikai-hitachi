@@ -13,6 +13,10 @@ import {
   pickSessionHighlights,
   summarizeSessionResults,
 } from "../../../shared/utils/session-summary";
+import {
+  isBeforeSplitVoteRecords,
+  SPLIT_VOTES_UNAVAILABLE_NOTE,
+} from "../../../shared/utils/split-vote-availability";
 import { getAdjacentSessions } from "../../loaders/get-adjacent-sessions";
 import { SessionHighlightsSection } from "./session-highlights-section";
 import { SessionNav } from "./session-nav";
@@ -77,7 +81,14 @@ export async function SessionSummaryLayout({
             </div>
           </header>
 
-          <SessionSummaryStats summary={summary} />
+          <SessionSummaryStats
+            summary={summary}
+            splitVotesUnavailableNote={
+              isBeforeSplitVoteRecords(session.start_date)
+                ? SPLIT_VOTES_UNAVAILABLE_NOTE
+                : undefined
+            }
+          />
 
           <SessionHighlightsSection bills={highlights} />
 

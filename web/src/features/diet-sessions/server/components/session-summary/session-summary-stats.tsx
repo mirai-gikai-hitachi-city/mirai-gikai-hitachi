@@ -3,7 +3,7 @@ import type { SessionResultsSummary } from "../../../shared/utils/session-summar
 
 interface StatCardProps {
   label: string;
-  value: number;
+  value: number | string;
 }
 
 function StatCard({ label, value }: StatCardProps) {
@@ -19,6 +19,11 @@ interface SessionSummaryStatsProps {
   summary: SessionResultsSummary;
   /** 見出し（任期ごとのまとめでは「数字でみるこの任期」） */
   heading?: string;
+  /**
+   * 議員ごとの賛否が公表されていない時期の会期なら、その断り書き。
+   * 渡すと「賛否が分かれた案件」は数の代わりに「—」を出し、下に断り書きを添える（0件と読まれないように）
+   */
+  splitVotesUnavailableNote?: string;
 }
 
 /**
@@ -28,6 +33,7 @@ interface SessionSummaryStatsProps {
 export function SessionSummaryStats({
   summary,
   heading = "数字で見るこの会期",
+  splitVotesUnavailableNote,
 }: SessionSummaryStatsProps) {
   return (
     <section className="flex flex-col gap-3">
@@ -36,8 +42,16 @@ export function SessionSummaryStats({
         <StatCard label="提出議案" value={summary.total} />
         <StatCard label="可決・同意・承認・認定など" value={summary.passed} />
         <StatCard label="否決・不認定・不採択" value={summary.rejected} />
-        <StatCard label="賛否が分かれた案件" value={summary.splitCount} />
+        <StatCard
+          label="賛否が分かれた案件"
+          value={splitVotesUnavailableNote ? "—" : summary.splitCount}
+        />
       </div>
+      {splitVotesUnavailableNote && (
+        <p className="text-xs leading-relaxed text-mirai-text-muted">
+          ※ {splitVotesUnavailableNote}
+        </p>
+      )}
       {summary.other > 0 && (
         <p className="text-xs text-mirai-text-muted">
           ※ 審議中・継続審議など、上記以外の議案が{summary.other}件あります

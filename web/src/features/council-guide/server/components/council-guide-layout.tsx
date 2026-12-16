@@ -123,6 +123,8 @@ export function CouncilGuideLayout({
   if (!page) throw new Error(`unknown council guide page: ${pageKey}`);
   // 市のページの最終更新日（書いてあるページだけ「（令和6年4月1日更新）」の形で添える）
   const sourceUpdated = "updated" in page.source ? page.source.updated : null;
+  // 市の公式サイト以外（法令など）をもとにしたページは、そのサイトの名前を出す
+  const sourceSite = "site" in page.source ? page.source.site : null;
 
   return (
     <div>
@@ -147,14 +149,23 @@ export function CouncilGuideLayout({
 
           <section className="flex flex-col gap-3">
             <SectionHeading>このページのもと</SectionHeading>
-            <p className={SUB_TEXT}>
-              {OFFICIAL_SITE_NAME}の「{page.source.label}」
-              {sourceUpdated && `（${sourceUpdated}）`}
-              をもとにまとめました。
-              正確な内容は、市のページで確かめてください。
-            </p>
+            {sourceSite ? (
+              <p className={SUB_TEXT}>
+                {CITY_NAME}
+                の公式サイトには議会の権限を説明したページが無いため、
+                {page.source.label}の条文をもとにまとめました。
+                正確な内容は、条文で確かめてください。
+              </p>
+            ) : (
+              <p className={SUB_TEXT}>
+                {OFFICIAL_SITE_NAME}の「{page.source.label}」
+                {sourceUpdated && `（${sourceUpdated}）`}
+                をもとにまとめました。
+                正確な内容は、市のページで確かめてください。
+              </p>
+            )}
             <TextLink external href={page.source.url} className="text-sm">
-              {page.source.label}（{CITY_NAME}）
+              {page.source.label}（{sourceSite ?? CITY_NAME}）
             </TextLink>
           </section>
 

@@ -1,8 +1,13 @@
 import type { Route } from "next";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { TextLink } from "@/components/ui/text-link";
+import { isVisibleHref } from "@/config/site-sections";
 import { routes } from "@/lib/routes";
-import { STANDING_COMMITTEES } from "../../shared/data/council-guide";
+import {
+  SPECIAL_COMMITTEES,
+  STANDING_COMMITTEES,
+  STEERING_COMMITTEE,
+} from "../../shared/data/council-guide";
 import {
   CouncilGuideLayout,
   GUIDE_TEXT,
@@ -10,6 +15,45 @@ import {
 } from "./council-guide-layout";
 
 const REGULAR_SESSION_MONTHS = ["3月", "6月", "9月", "12月"] as const;
+
+/**
+ * 会期の中の議事の順（日立市の「市議会の運営」の「会期と議事」の順と説明のまま）。
+ * 会派代表質問は、原則として3月の定例会で、市長の施政方針を受けて行う
+ */
+const SESSION_STEPS = [
+  {
+    name: "会派代表質問",
+    body: "会派を代表して行う質問です。原則として、当初予算を審議する3月の定例会で、市長の施政方針を受けて行います。",
+  },
+  {
+    name: "一般質問",
+    body: "議案に関係なく、市政全般について、市長など執行機関の考えや方針を問いただします。",
+  },
+  {
+    name: "議案質疑",
+    body: "議案について、はっきりしない点や詳しく知りたい点を、市長などに問いただします。",
+  },
+  {
+    name: "委員会付託",
+    body: "議案などを、より慎重に、専門的・能率的に審査するため、担当の常任委員会・特別委員会に任せます。",
+  },
+  {
+    name: "委員会審査",
+    body: "担当の議員（委員）が細かく審議し、委員会としての賛否を決めます。",
+  },
+  {
+    name: "委員長報告",
+    body: "委員会での採決の結果や、意見・要望をまとめて、本会議で報告します。",
+  },
+  {
+    name: "討論",
+    body: "議案などについて、賛成・反対の意見を述べ、賛同を求めます。",
+  },
+  {
+    name: "表決",
+    body: "議員が賛否を明らかにします。この結果を「議決」といい、議会の意思決定になります。",
+  },
+] as const;
 
 /** 図の中の下向きの矢印（箱と箱のあいだ） */
 function FlowArrow() {
@@ -25,77 +69,29 @@ function FlowArrow() {
   );
 }
 
-/**
- * 定例会・臨時会のどちらの中にも、本会議と委員会がある、という図。
- * 塗りの色は上の月の枠とそろえる（定例会は薄い緑、臨時会は薄いベージュ）
- */
-function SessionMeetingsDiagram() {
-  // 臨時会は委員会の付託を省略して本会議だけで決めることがある（会議録で確かめた: 令和4年第1回・令和5年第1回など）。
-  // そのため臨時会の委員会だけ点線にして「開かないこともある」と添える（運営者の判断 2026-12-05）
-  // 本会議で行うことは、笠間市の会期日程の順（令和6年第4回なら 初日・付託の日 → 委員会 → 一般質問の3日間 → 最終日に委員長報告と採決）。
-  // 臨時会は一般質問ができないので入れない（運営者と確かめた 2026-12-05）
-  const sessions = [
-    {
-      name: "定例会",
-      fill: "bg-mirai-surface-key",
-      committeeOptional: false,
-      first: ["議案の説明・質疑"],
-      second: ["一般質問", "委員会からの報告", "議案の採決"],
-    },
-    {
-      name: "臨時会",
-      fill: "bg-mirai-surface",
-      committeeOptional: true,
-      first: ["議案の説明・質疑"],
-      second: ["委員会からの報告（開いたとき）", "議案の採決"],
-    },
-  ] as const;
-  const box =
-    "rounded-lg border-2 bg-white px-2 py-1.5 text-center text-sm font-bold text-mirai-text";
-  const plenary = (items: readonly string[]) => (
-    <span className={`${box} flex flex-col gap-0.5 border-mirai-border`}>
-      本会議
-      {items.map((item) => (
-        <span
-          key={item}
-          className="text-[11px] font-normal leading-snug text-mirai-text-secondary"
-        >
-          {item}
-        </span>
-      ))}
-    </span>
-  );
+/** 会期の中の議事の順の図（本会議と委員会で色を分ける） */
+function SessionStepsDiagram() {
+  const inCommittee = new Set<string>(["委員会審査"]);
   return (
-    <figure className="grid grid-cols-2 gap-3">
-      <figcaption className="sr-only">
-        定例会にも臨時会にも本会議と委員会があります。臨時会では委員会を開かないこともあります
+    <figure className="mx-auto flex w-full max-w-md flex-col rounded-xl bg-mirai-surface-key px-3 py-4">
+      <figcaption className="pb-3 text-center text-sm font-bold text-mirai-text-secondary">
+        会期の中の流れ（おおよその順）
       </figcaption>
-      {sessions.map((session) => (
-        <div
-          key={session.name}
-          className={`flex flex-col gap-2 rounded-xl px-3 py-3 ${session.fill}`}
-        >
-          <span className="text-center text-base font-bold text-mirai-text">
-            {session.name}
-          </span>
-          {/* 本会議 → 委員会 → 本会議の順（議案を出す → 委員会で審査 → 本会議で採決） */}
-          <div className="flex flex-col items-stretch">
-            {plenary(session.first)}
-            <FlowArrow />
-            {session.committeeOptional ? (
-              <span
-                className={`${box} flex flex-col border-dashed border-mirai-text-muted`}
-              >
-                委員会
-                <span className="text-[11px] font-normal text-mirai-text-secondary">
-                  開かないこともある
-                </span>
+      {SESSION_STEPS.map((step, index) => (
+        <div key={step.name} className="flex flex-col">
+          {index > 0 && <FlowArrow />}
+          <div
+            className={`flex flex-col gap-0.5 rounded-lg border-2 bg-white px-3 py-2 ${inCommittee.has(step.name) ? "border-dashed border-primary-accent" : "border-mirai-border"}`}
+          >
+            <span className="text-sm font-bold text-mirai-text">
+              {step.name}
+              <span className="ml-2 text-[11px] font-normal text-mirai-text-secondary">
+                {inCommittee.has(step.name) ? "委員会" : "本会議"}
               </span>
-            ) : (
-              <span className={`${box} border-mirai-border`}>委員会</span>
-            )}
-            <FlowArrow />
-            {plenary(session.second)}
+            </span>
+            <span className="text-xs leading-snug text-mirai-text-secondary">
+              {step.body}
+            </span>
           </div>
         </div>
       ))}
@@ -103,23 +99,58 @@ function SessionMeetingsDiagram() {
   );
 }
 
+/** 委員会の表（名前・定数・所管） */
+function CommitteeTable({
+  rows,
+}: {
+  rows: readonly {
+    name: string;
+    seats: number;
+    scope: string | readonly string[];
+  }[];
+}) {
+  return (
+    <ul className="flex flex-col divide-y divide-mirai-border-muted border-y border-mirai-border-muted">
+      {rows.map((row) => (
+        <li key={row.name} className="flex flex-col gap-1 py-3">
+          <span className="text-sm font-bold text-mirai-text">
+            {row.name}
+            <span className="ml-2 text-xs font-normal text-mirai-text-secondary">
+              定数{row.seats}人
+            </span>
+          </span>
+          {typeof row.scope === "string" ? (
+            <span className={SUB_TEXT}>{row.scope}</span>
+          ) : (
+            <ul className={`list-disc pl-5 ${SUB_TEXT}`}>
+              {row.scope.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /**
- * 「市議会の運営」ページ（/council/operation）。
- * 見出しの順は運営者の判断（2026-12-05）: 定例会と臨時会 → 本会議 → 委員会（常任・特別・議会運営）。
- * 最後にあった「会議の流れ（議案の審議の一般的な例）」は運営者の判断で外した（2026-12-05 夜）
+ * 「市議会の運営」ページ（/council/operation）。日立市の「市議会の運営」の順
+ * （議会（定例会と臨時会）→ 会期と議事 → 会議（本会議・委員会））
  */
 export function CouncilOperationPage() {
+  const committeesHref = routes.committees();
   return (
     <CouncilGuideLayout
       pageKey="operation"
-      lead="市議会はいつ開かれ、どんな種類の会議があるのか。定例会と臨時会、本会議と委員会についてまとめました。"
+      lead="市議会はいつ開かれ、会期の中で何が行われるのか。定例会と臨時会、会期の流れ、本会議と委員会についてまとめました。"
     >
       <section className="flex flex-col gap-4">
         <SectionHeading>定例会と臨時会</SectionHeading>
         <p className={GUIDE_TEXT}>
-          議会には、決まった時期に開く<strong>定例会</strong>
-          と、必要なときに開く
-          <strong>臨時会</strong>があります。どちらも市長が招集します。
+          議会はいつも開かれているのではなく、決まった期間だけ開かれます。
+          定期的に開く会議を<strong>定例会</strong>、必要に応じて開く会議を
+          <strong>臨時会</strong>といいます。
         </p>
         <div className="grid grid-cols-4 gap-2 text-center">
           {REGULAR_SESSION_MONTHS.map((month) => (
@@ -133,7 +164,6 @@ export function CouncilOperationPage() {
               <span className="text-xs text-mirai-text-secondary">定例会</span>
             </div>
           ))}
-          {/* 臨時会は定例会の4つの下に横いっぱいで置き、塗りの色を変えて区別する */}
           <div className="col-span-4 rounded-lg bg-mirai-surface px-2 py-3">
             <span className="block text-lg font-bold text-mirai-text">
               必要なとき
@@ -142,61 +172,61 @@ export function CouncilOperationPage() {
           </div>
         </div>
         <p className={SUB_TEXT}>
-          定例会は条例で年4回と決まっていて、特別な場合を除き、3月・6月・9月・12月に開かれます。
-          定例会や臨時会の期間を「会期」といいます。
+          日立市の定例会は年4回で、3月・6月・9月・12月に開かれます。
+          開会から閉会までの期間を「会期」といいます。
         </p>
       </section>
 
       <section className="flex flex-col gap-4">
-        <SectionHeading>会期の中身「本会議」と「委員会」</SectionHeading>
-        <SessionMeetingsDiagram />
+        <SectionHeading>会期の中の流れ</SectionHeading>
+        <p className={GUIDE_TEXT}>
+          会期の中の議事は、おおよそ次の順で進みます。
+        </p>
+        <SessionStepsDiagram />
+        <div className="flex flex-wrap gap-x-4 gap-y-1">
+          <TextLink href={routes.questions() as Route} className="text-sm">
+            一般質問・会派代表質問を見る
+          </TextLink>
+          <TextLink href={routes.search() as Route} className="text-sm">
+            議案を検索する
+          </TextLink>
+        </div>
       </section>
 
       <section className="flex flex-col gap-4">
         <SectionHeading>本会議</SectionHeading>
         <p className={GUIDE_TEXT}>
-          議員全員がそろう会議です。
-          議案の説明・質疑や、一般質問（定例会のみ）、最終的な議案の採決を行います。
+          議会は議決機関なので、活動の中心は会議です。なかでも大事なのが本会議と委員会です。
         </p>
-        <TextLink href={routes.search() as Route} className="text-sm">
-          議案を検索する
-        </TextLink>
-        <TextLink href={routes.questions() as Route} className="text-sm">
-          一般質問を検索する
-        </TextLink>
+        <p className={GUIDE_TEXT}>
+          <strong>本会議</strong>
+          は、議案などを審議し、議会としての最終的な意思を決める会議です。
+          市長などが議案を説明し、議員が質疑や意見を述べたあと、賛成か反対かの表決をします。
+        </p>
       </section>
 
       <section className="flex flex-col gap-4">
         <SectionHeading>委員会</SectionHeading>
-        <h3 className="text-base font-bold text-mirai-text">常任委員会</h3>
-        <ul className="flex flex-wrap gap-2">
-          {STANDING_COMMITTEES.map((name) => (
-            <li
-              key={name}
-              className="rounded-lg border border-mirai-border bg-white px-3 py-1.5 text-sm font-medium text-mirai-text"
-            >
-              {name}
-            </li>
-          ))}
-        </ul>
         <p className={GUIDE_TEXT}>
-          本会議の前に、条例・予算などの議案や請願・陳情を審査します。
-          総務企画・教育福祉・建設産業の3つには、議長を除く議員が1人1つずつ入ります。委員の任期は2年です。
-          予算決算委員会は、議長を除く全議員で作り、予算と決算を審査します。
+          市政は広い範囲にわたるため、あらかじめいくつかの委員会を設け、議案などを専門的に審査します。
+          最終的に可否を決めるのは本会議です。委員会には、常任委員会・議会運営委員会・特別委員会があります。
         </p>
+        <h3 className="text-base font-bold text-mirai-text">常任委員会</h3>
+        <CommitteeTable rows={STANDING_COMMITTEES} />
+        <p className={SUB_TEXT}>議長は、先例により常任委員を辞退しています。</p>
+        <h3 className="text-base font-bold text-mirai-text">議会運営委員会</h3>
+        <CommitteeTable rows={[STEERING_COMMITTEE]} />
         <h3 className="text-base font-bold text-mirai-text">特別委員会</h3>
         <p className={GUIDE_TEXT}>
-          一時的な事柄や、特に大事な事柄を審査する必要があるときに、その都度作られます。
-          審査が終わると、なくなります。委員の人数は議会の議決で決めます。
+          特定の事柄を審査・調査するために設ける委員会です。いまは次の5つがあります。
         </p>
-        <h3 className="text-base font-bold text-mirai-text">議会運営委員会</h3>
-        <p className={GUIDE_TEXT}>
-          会期の案や、議案・発言の取り扱いなどを決めて、議会の運営をスムーズにします。委員の任期は2年です。
-        </p>
+        <CommitteeTable rows={SPECIAL_COMMITTEES} />
         <div className="flex flex-wrap gap-x-4 gap-y-1">
-          <TextLink href={routes.committees() as Route} className="text-sm">
-            委員会ごとの役割を見る
-          </TextLink>
+          {isVisibleHref(committeesHref) && (
+            <TextLink href={committeesHref as Route} className="text-sm">
+              委員会一覧を見る
+            </TextLink>
+          )}
           <TextLink
             href={routes.memberByCommittee() as Route}
             className="text-sm"
@@ -204,10 +234,6 @@ export function CouncilOperationPage() {
             委員会ごとの議員を見る
           </TextLink>
         </div>
-        {/* 本会議と委員会の説明のあとに置く（運営者の判断 2026-12-05） */}
-        <p className={SUB_TEXT}>
-          会議の一般的な進め方は「会議規則」に、委員会の置き方や運営は「委員会条例」に、それぞれ決められています。
-        </p>
       </section>
     </CouncilGuideLayout>
   );

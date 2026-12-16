@@ -226,30 +226,29 @@ export function NationalSystemDiagram() {
 
 /**
  * 持参した請願・陳情が審査される流れの図（「請願・陳情とは」のページ）。
- * 市の「請願・陳情について」に書いてある順のまま（文書表にして本会議へ → 委員会に付託・審査 → 本会議で採択・不採択 → 通知）。
+ * 日立市の「請願・陳情」の「提出後の流れ」の順のまま（所管の委員会に付託・審査 → 本会議で委員長が報告し採択・不採択を議決 → 提出者に通知、採択は関係機関へ送付）。
  * 本会議と委員会の箱は「市議会の運営」の図と同じ見た目にする
  */
 export function PetitionFlowDiagram() {
   const steps = [
     {
       name: "提出（持参）",
-      note: `${COUNCIL_NAME}議長あてに出す`,
+      note: `${COUNCIL_NAME}の議会事務局に出す`,
+      highlight: false,
+    },
+    {
+      name: "委員会",
+      note: "所管の委員会に付託し、審査する",
       highlight: false,
     },
     {
       name: "本会議",
-      note: "文書表にして本会議に出し、所管の委員会に付託する",
-      highlight: false,
-    },
-    { name: "委員会", note: "審査する", highlight: false },
-    {
-      name: "本会議",
-      note: "委員会の審査の結果をもとに、採択か不採択かを決める",
+      note: "委員長が審査の結果を報告し、採択か不採択かを議決する",
       highlight: true,
     },
     {
       name: "通知",
-      note: "結果を提出者と、市長・関係機関に知らせる",
+      note: "結果を提出者に知らせる。採択されたものは関係機関に送る",
       highlight: false,
     },
   ] as const;
@@ -299,7 +298,7 @@ export function SystemComparisonTable() {
           <th scope="col" className="w-[28%] pb-2 text-left font-normal">
             <span className="sr-only">比べること</span>
           </th>
-          {/* 地方（笠間市）を先、国を後に並べる（運営者の判断 2026-12-05） */}
+          {/* 地方（市）を先、国を後に並べる（運営者の判断 2026-12-05） */}
           <th
             scope="col"
             className="pb-2 text-left font-bold text-primary-accent"

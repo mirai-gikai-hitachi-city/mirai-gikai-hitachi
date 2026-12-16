@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { KasamaCommitteeListPage } from "@/features/committees/server/components/kasama-committee-list-page";
+import { HitachiCommitteeListPage } from "@/features/committees/server/components/hitachi-committee-list-page";
 import { routes } from "@/lib/routes";
 import { PAGE_COPY } from "@/lib/seo/page-copy";
 import { buildPageShareMetadata } from "@/lib/seo/share-metadata";
@@ -20,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function CommitteesPage() {
-  return <KasamaCommitteeListPage />;
+  return <HitachiCommitteeListPage />;
 }

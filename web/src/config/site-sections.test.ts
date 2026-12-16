@@ -6,14 +6,12 @@ describe("isHiddenSectionPath", () => {
     "/mayor",
     "/elections",
     "/attendance",
-    "/committees",
+    "/committees/somu-sangyo",
     "/committees/meetings",
     "/committees/meetings/abc",
     "/committees/group/abc",
     "/proposers/mayor",
     "/petitions",
-    "/council",
-    "/council/petitions",
     "/sessions",
     "/sessions/",
     "/sessions/terms/2023-05",
@@ -48,6 +46,15 @@ describe("isHiddenSectionPath", () => {
     // 一般質問は日立市のデータで公開（2026-12-16）
     "/questions",
     "/questions/hitachi-r8-3-teirei",
+    // そもそもを知るページは日立市議会の公式サイトの説明で書き直して公開（2026-12-16）
+    "/council",
+    "/council/organization",
+    "/council/operation",
+    "/council/powers",
+    "/council/petitions",
+    // 委員会の一覧だけは日立市の委員会と名簿で公開（2026-12-16）
+    "/committees",
+    "/committees/",
   ])("%s は公開する", (pathname) => {
     expect(isHiddenSectionPath(pathname)).toBe(false);
   });

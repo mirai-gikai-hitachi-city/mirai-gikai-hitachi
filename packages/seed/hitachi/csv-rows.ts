@@ -85,6 +85,13 @@ export function buildMemberVotes(session: HitachiSession, bill: HitachiBill) {
   return null;
 }
 
+/**
+ * 平成26〜29年の議決結果に添える注意書き。この時期の議会だよりには議案ごとの結果が無く
+ * （「いずれも原案のとおり認めました」とだけある）、本会議録の採決から読み取ったため
+ */
+export const RESULT_FROM_MINUTES_NOTE =
+  "本会議の会議録の採決から読み取った結果です。この時期の議会だよりには議案ごとの結果が載っていません";
+
 export function buildBillContent(session: HitachiSession, bill: HitachiBill): string {
   const pending = PENDING_RESULT_LABELS.has(bill.resultLabel);
   return [
@@ -95,7 +102,7 @@ export function buildBillContent(session: HitachiSession, bill: HitachiBill): st
     `- **件名**: ${bill.title}`,
     `- **会期**: ${session.name}（${session.startDate}〜${session.endDate}）`,
     ...(bill.continuedFrom ? [`- **経過**: ${bill.continuedFrom}で継続審査となり、この会期で議決`] : []),
-    `- **議決結果**: ${bill.resultLabel}`,
+    `- **議決結果**: ${bill.resultLabel}${session.resultSource === "minutes" ? `（${RESULT_FROM_MINUTES_NOTE}）` : ""}`,
     `- **${pending ? "継続審査とした日" : "議決日"}**: ${bill.decidedOn}`,
     ...(bill.pdfUrl ? [`- **議案の本文**: [PDF](${bill.pdfUrl})（日立市公式ウェブサイト）`] : []),
     ...(bill.titleSource

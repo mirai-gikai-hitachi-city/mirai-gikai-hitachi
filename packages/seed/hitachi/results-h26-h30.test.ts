@@ -75,6 +75,10 @@ describe("平成26〜30年の会期", () => {
     const content = buildBillContent(find("hitachi-h26-1-teirei"), find("hitachi-h26-1-teirei").bills[0]);
     expect(content).toContain("番号・件名の出典**: [日立市議会だより第187集 2面（PDF）]");
     expect(content).toContain("本会議録から自動抽出");
+    // 議決結果の行にも、会議録から読み取ったことを添える（平成30年の会期は議会だよりの表なので添えない）
+    expect(content).toMatch(/\*\*議決結果\*\*: .+（本会議の会議録の採決から読み取った結果です。/);
+    const h30 = find("hitachi-h30-1-teirei");
+    expect(buildBillContent(h30, h30.bills[0])).not.toContain("採決から読み取った");
   });
 
   it("平成26〜29年の会期は賛否を載せず、理由を出す（全会一致とは言わない）", () => {

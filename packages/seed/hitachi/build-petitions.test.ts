@@ -8,11 +8,13 @@ const seeds = (
     petitions: PetitionSeed[];
   }
 ).petitions;
-const issues = (
-  JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "data/votes.json"), "utf-8")) as {
-    issues: VotesIssueLite[];
-  }
-).issues;
+// 生成と同じく、平成30年の号（votes-h30.json）も読む
+const issues = ["data/votes-h30.json", "data/votes.json"].flatMap((file) => {
+  const json = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf-8")) as
+    | { issues: VotesIssueLite[] }
+    | VotesIssueLite[];
+  return Array.isArray(json) ? json : json.issues;
+});
 
 describe("formatSessionLabel", () => {
   it("令和元年・平成31年の書き方にする", () => {
@@ -28,10 +30,48 @@ describe("buildPetitions（実データ）", () => {
     expect(problems).toEqual([]);
   });
 
-  it("平成31年〜令和8年の45件、うち18件に議員ごとの賛否がある", () => {
-    expect(petitions).toHaveLength(45);
-    expect(petitions.filter((p) => p.vote)).toHaveLength(18);
-    expect(new Set(petitions.map((p) => p.id)).size).toBe(45);
+  it("市のページの45件と会議録の54件で99件、うち29件に議員ごとの賛否がある", () => {
+    expect(petitions).toHaveLength(99);
+    expect(petitions.filter((p) => p.sourceKind === "city")).toHaveLength(45);
+    expect(petitions.filter((p) => p.sourceKind === "minutes")).toHaveLength(54);
+    expect(petitions.filter((p) => p.vote)).toHaveLength(29);
+    expect(new Set(petitions.map((p) => p.id)).size).toBe(99);
+  });
+
+  it("会議録から写したのは、市のページに無い平成26〜30年と令和3年の会期だけ", () => {
+    const sessions = new Set(petitions.filter((p) => p.sourceKind === "minutes").map((p) => p.session));
+    for (const s of sessions) expect(s).toMatch(/^hitachi-(h2[6-9]|h30|r3)-\d-teirei$/);
+    const citySessions = new Set(petitions.filter((p) => p.sourceKind === "city").map((p) => p.session));
+    for (const s of sessions) expect(citySessions.has(s)).toBe(false);
+  });
+
+  it("会議録から写したものは、付託先・受理番号・会議録の URL を持つ", () => {
+    for (const p of petitions.filter((x) => x.sourceKind === "minutes")) {
+      expect(p.committee).toMatch(/委員会$/);
+      expect(p.number).not.toBeNull();
+      expect(p.sourceUrl).toMatch(/^https:\/\/www\.city\.hitachi\.ibaraki\.dbsr\.jp\/index\.php\/9322474\?Template=doc-all-frame/);
+      // 平成26年は会議録に請願文書表が無いので受理年月日が無い
+      if (!p.session.startsWith("hitachi-h26-")) expect(p.receivedOn).not.toBeNull();
+    }
+  });
+
+  it("平成28年の火葬場の陳情は、第4回で継続審査、平成29年第1回で採択（受理は平成28年）", () => {
+    const list = petitions.filter((x) => x.title.includes("南部地区に火葬場"));
+    expect(list.map((p) => [p.session, p.result, p.receivedOn])).toEqual([
+      ["hitachi-h28-4-teirei", "継続審査", "平成28年11月28日"],
+      ["hitachi-h29-1-teirei", "採択", "平成28年11月28日"],
+    ]);
+  });
+
+  it("令和3年第2回の新産業廃棄物の請願・陳情5件は不採択で、議会だより第218集で○2・●24", () => {
+    const list = petitions.filter((x) => x.session === "hitachi-r3-2-teirei" && x.committee?.includes("新産業廃棄物"));
+    expect(list).toHaveLength(4);
+    for (const p of list) {
+      expect(p.result).toBe("不採択");
+      expect(p.vote?.issue).toBe(218);
+      expect(p.vote?.yes).toHaveLength(2);
+      expect(p.vote?.no).toHaveLength(24);
+    }
   });
 
   it("令和7年第2回の核兵器禁止条約の請願は、紙面の請願第4号（○3・●19）", () => {
@@ -54,6 +94,8 @@ describe("buildPetitions（実データ）", () => {
         "session",
         "sourceUpdated",
         "sourceUrl",
+        "sourceKind",
+        "committee",
         "title",
         "vote",
       ].sort()
@@ -84,8 +126,10 @@ describe("buildPetitions（食い違いを見つける）", () => {
     title: "テストの請願",
     result: "採択",
     documentUrl: null,
+    sourceKind: "city",
     sourceUrl: "https://example.test/",
     sourceUpdated: null,
+    committee: null,
     vote: { issue: 999, label: "1" },
   };
 

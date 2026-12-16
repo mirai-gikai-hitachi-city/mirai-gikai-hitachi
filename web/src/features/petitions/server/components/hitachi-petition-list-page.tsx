@@ -112,6 +112,16 @@ function PetitionRow({ petition }: { petition: HitachiPetition }) {
           {petition.kind}の文書（PDF・{CITY_NAME}）
         </TextLink>
       )}
+      {petition.committee && (
+        <p className="text-xs text-mirai-text-muted">
+          付託先：{petition.committee}
+        </p>
+      )}
+      {petition.sourceKind === "minutes" && (
+        <TextLink external href={petition.sourceUrl} className="w-fit text-xs">
+          本会議の会議録（委員長報告と採決）
+        </TextLink>
+      )}
       {petition.vote && <PetitionVote vote={petition.vote} />}
     </li>
   );
@@ -119,7 +129,7 @@ function PetitionRow({ petition }: { petition: HitachiPetition }) {
 
 /**
  * 請願・陳情の一覧（/petitions、日立市版）。
- * 市の「請願等審議結果」の表を写したもの（hitachi-petitions.ts）を、年ごと・会期ごとに並べる。
+ * 市の「請願等審議結果」の表と、市のページに無い年は本会議の会議録から写したもの（hitachi-petitions.ts）を、年ごと・会期ごとに並べる。
  * いちばん新しい年だけ開いておく
  */
 export function HitachiPetitionListPage() {
@@ -131,7 +141,7 @@ export function HitachiPetitionListPage() {
           <h1 className="text-2xl font-bold text-mirai-text">請願・陳情</h1>
           <p className={SUB_TEXT}>
             市民や団体などから市議会に出された要望と、その審議の結果です。請願は議員の紹介で出すもので、陳情には紹介議員が要りません。
-            市の「請願等審議結果」をもとに、平成31年から並べています。
+            市の「請願等審議結果」と本会議の会議録をもとに、平成26年から並べています。
           </p>
           <TextLink
             href={routes.councilPetitions() as Route}
@@ -188,14 +198,19 @@ export function HitachiPetitionListPage() {
             <SectionHeading>このページについて</SectionHeading>
             <ul className={`list-disc pl-5 ${SUB_TEXT}`}>
               <li>
-                件名・受理年月日・審議結果は、市の「請願等審議結果」の表のとおりです（令和8年は受理番号だけが載っています）。
-              </li>
-              <li>提出者の氏名は載せていません。市のページで見られます。</li>
-              <li>
-                令和3年の審議結果は、市のページに載っていないため、ここにもありません。継続審査になったものの、その後の結果が無いことがあります。
+                平成31年〜令和2年と令和4年からは、件名・受理年月日・審議結果を市の「請願等審議結果」の表のとおりに載せています（令和8年は受理番号だけが載っています）。
               </li>
               <li>
-                議員ごとの賛否は、議会だよりの「議員の賛否」に載っている件だけです。紙面の番号の順と市のページの受理年月日の順、採択・不採択と○●の数が合うことを確かめて結びつけました。
+                市のページに無い平成26〜30年と令和3年は、最終日の本会議の会議録から写しました。件名と付託先の委員会は委員長の審査報告書の表から、結果は本会議の採決（「…と決しました」）から、受理年月日は会議録の資料の請願文書表から写しています。平成26年は会議録に請願文書表が無いため、受理年月日の代わりに受理番号を載せています。各件の「本会議の会議録」から確かめられます。
+              </li>
+              <li>
+                継続審査になった請願・陳情は、継続審査と決した会期と、結果が出た会期の両方に載せています。
+              </li>
+              <li>
+                提出者の氏名は載せていません。市のページや会議録で見られます。
+              </li>
+              <li>
+                議員ごとの賛否は、議会だよりの「議員の賛否」に載っている件だけです（平成30年第3回定例会の分から）。紙面の番号と受理番号・受理年月日の順、採択・不採択と○●の数が合うことを確かめて結びつけました。
               </li>
             </ul>
             <TextLink

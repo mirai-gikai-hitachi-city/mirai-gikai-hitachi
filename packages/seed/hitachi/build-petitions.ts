@@ -14,7 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const PETITIONS_FILE = path.join(import.meta.dirname, "data/petitions.json");
-const VOTES_FILE = path.join(import.meta.dirname, "data/votes.json");
+const VOTES_FILES = ["data/votes-h30.json", "data/votes.json"].map((f) => path.join(import.meta.dirname, f));
 const OUT = path.join(import.meta.dirname, "../../../web/src/features/petitions/shared/data/hitachi-petitions.ts");
 
 export interface PetitionSeed {
@@ -25,8 +25,12 @@ export interface PetitionSeed {
   title: string;
   result: string;
   documentUrl: string | null;
+  /** city: 市の「請願等審議結果」の表、minutes: 本会議の会議録（市のページに無い年） */
+  sourceKind: "city" | "minutes";
   sourceUrl: string;
   sourceUpdated: string | null;
+  /** 付託された委員会（会議録から読んだもの。市のページの分は null） */
+  committee: string | null;
   vote: { issue: number; label: string } | null;
 }
 
@@ -120,7 +124,13 @@ export function buildPetitions(
     let vote: PetitionVote | null = null;
     if (seed.vote) {
       const issue = issues.find((i) => i.issue === seed.vote?.issue);
-      const table = issue?.tables.find((t) => t.kind === "請願・陳情" && t.session === seed.session);
+      // ふつうは「請願・陳情」の表。第220集（令和3年第4回定例会）のように、議案と同じ表（議案等）に
+      // 「請願8」の行で載っている号もある
+      const table =
+        issue?.tables.find((t) => t.kind === "請願・陳情" && t.session === seed.session) ??
+        issue?.tables.find(
+          (t) => t.session === seed.session && t.rows.some((r) => r.label === seed.vote?.label)
+        );
       if (!issue || !table) {
         problems.push(`${where}：第${seed.vote.issue}集にこの会期の請願・陳情の表がありません`);
       } else {
@@ -155,8 +165,11 @@ function main() {
     fetchedOn: string;
     petitions: PetitionSeed[];
   };
-  const votes = JSON.parse(fs.readFileSync(VOTES_FILE, "utf-8")) as { issues: VotesIssueLite[] };
-  const { petitions, problems } = buildPetitions(seedJson.petitions, votes.issues);
+  const issues = VOTES_FILES.flatMap((file) => {
+    const json = JSON.parse(fs.readFileSync(file, "utf-8")) as { issues: VotesIssueLite[] } | VotesIssueLite[];
+    return Array.isArray(json) ? json : json.issues;
+  });
+  const { petitions, problems } = buildPetitions(seedJson.petitions, issues);
   if (problems.length > 0) {
     console.error(`直すもの（${problems.length}件）。書き出していません`);
     for (const p of problems) console.error(`- ${p}`);
@@ -166,7 +179,9 @@ function main() {
  * 【自動生成】手で編集しないでください。
  * 生成コマンド: pnpm --filter @mirai-gikai/seed hitachi:build-petitions
  * 日立市議会の請願・陳情（元データ: packages/seed/hitachi/data/petitions.json）。
- * 件名・受理年月日・審議結果は市の「請願等審議結果」の表のまま（${seedJson.fetchedOn} に写した）。提出者の氏名は写していない。
+ * 件名・受理年月日・審議結果は市の「請願等審議結果」の表のまま（${seedJson.fetchedOn} に写した）。
+ * 市のページに無い年（平成26〜30年・令和3年など）は、本会議の会議録（委員長の審査報告書と本会議の採決）から写した。
+ * 提出者の氏名は写していない。
  * vote は議会だよりの「議員の賛否」の表（data/votes.json）の○●。採択・不採択と○●の数が合うことを確かめてある
  */
 
@@ -189,8 +204,12 @@ export interface HitachiPetition {
   result: string;
   /** 請願書・陳情書の PDF（市のページ）。令和2年第3回より前は無い */
   documentUrl: string | null;
+  /** city: 市の「請願等審議結果」の表、minutes: 本会議の会議録（市のページに無い年） */
+  sourceKind: "city" | "minutes";
   sourceUrl: string;
   sourceUpdated: string | null;
+  /** 付託された委員会（会議録から読んだもの） */
+  committee: string | null;
   vote: {
     issue: number;
     issueUrl: string;

@@ -1,0 +1,2728 @@
+/**
+ * 【自動生成】手で編集しないでください。
+ * 生成コマンド: pnpm --filter @mirai-gikai/seed hitachi:build-petitions
+ * 日立市議会の請願・陳情（元データ: packages/seed/hitachi/data/petitions.json）。
+ * 件名・受理年月日・審議結果は市の「請願等審議結果」の表のまま（2026-12-16 に写した）。提出者の氏名は写していない。
+ * vote は議会だよりの「議員の賛否」の表（data/votes.json）の○●。採択・不採択と○●の数が合うことを確かめてある
+ */
+
+export interface PetitionVoteMember {
+  name: string;
+  faction: string;
+}
+
+export interface HitachiPetition {
+  id: string;
+  /** 会期の slug（hitachi-r7-3-teirei など） */
+  session: string;
+  sessionLabel: string;
+  /** 受理年月日（市のページの書き方のまま）。令和8年のページは受理番号だけ */
+  receivedOn: string | null;
+  number: number | null;
+  kind: "請願" | "陳情";
+  title: string;
+  /** 審議結果（市のページのまま） */
+  result: string;
+  /** 請願書・陳情書の PDF（市のページ）。令和2年第3回より前は無い */
+  documentUrl: string | null;
+  sourceUrl: string;
+  sourceUpdated: string | null;
+  vote: {
+    issue: number;
+    issueUrl: string;
+    yes: PetitionVoteMember[];
+    no: PetitionVoteMember[];
+    others: (PetitionVoteMember & { mark: string })[];
+  } | null;
+}
+
+/** 市の「請願等審議結果」の目次 */
+export const HITACHI_PETITION_SOURCE_URL =
+  "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/index.html";
+
+/** 市のページの表の順（会期の新しい順、会期の中は表の上から） */
+export const HITACHI_PETITIONS: readonly HitachiPetition[] = [
+  {
+    id: "hitachi-r8-1-teirei-1",
+    sessionLabel: "令和8年第1回定例会",
+    session: "hitachi-r8-1-teirei",
+    receivedOn: null,
+    number: 1,
+    kind: "陳情",
+    title:
+      "「日立市ホームページにおける請願・陳情提出者の個人情報公開運用の見直し」に関する陳情",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/019/239/2026032401_0001.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1019239.html",
+    sourceUpdated: "令和8年3月30日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r8-1-teirei-2",
+    sessionLabel: "令和8年第1回定例会",
+    session: "hitachi-r8-1-teirei",
+    receivedOn: null,
+    number: 2,
+    kind: "請願",
+    title:
+      "「最低賃金の大幅引き上げと中小企業支援策の拡充を求める意見書」の採択を求める請願",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/019/239/002.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1019239.html",
+    sourceUpdated: "令和8年3月30日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r7-3-teirei-1",
+    sessionLabel: "令和7年第3回定例会",
+    session: "hitachi-r7-3-teirei",
+    receivedOn: "令和7年8月21日",
+    number: null,
+    kind: "請願",
+    title:
+      "教職員定数改善と義務教育費国庫負担制度堅持のための政府予算に係る意見書採択を求める請願",
+    result: "採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/015/967/20250929_0005.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1015967.html",
+    sourceUpdated: "令和7年9月30日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r7-2-teirei-1",
+    sessionLabel: "令和7年第2回定例会",
+    session: "hitachi-r7-2-teirei",
+    receivedOn: "令和7年6月26日",
+    number: null,
+    kind: "請願",
+    title:
+      "脳脊髄液減少(漏出)症医療改善を求める意見書を国及び茨城県に提出することを求める請願",
+    result: "採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/015/967/20250626_0002.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1015967.html",
+    sourceUpdated: "令和7年9月30日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r7-2-teirei-2",
+    sessionLabel: "令和7年第2回定例会",
+    session: "hitachi-r7-2-teirei",
+    receivedOn: "令和7年6月26日",
+    number: null,
+    kind: "請願",
+    title:
+      "「就学前の教育・保育施設、小中学校、高校、特別支援学校、福祉施設における救急搬送の選定療養費徴収の中止を求める意見書」を茨城県に提出することを求める請願",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/015/967/20250626_0003.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1015967.html",
+    sourceUpdated: "令和7年9月30日",
+    vote: {
+      issue: 235,
+      issueUrl:
+        "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1016330/1016981.html",
+      yes: [
+        {
+          name: "伊藤智毅",
+          faction: "無会派",
+        },
+        {
+          name: "小林真美子",
+          faction: "無会派",
+        },
+      ],
+      no: [
+        {
+          name: "佐藤三夫",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "飛田謙一",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "今野幸樹",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "藤森結花",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "照山晃央",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "赤津光司",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "岡部真二",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "磯野敦",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "白石敦",
+          faction: "民主クラブ",
+        },
+        {
+          name: "粕谷圭",
+          faction: "民主クラブ",
+        },
+        {
+          name: "助川悟",
+          faction: "民主クラブ",
+        },
+        {
+          name: "豊田茂",
+          faction: "民主クラブ",
+        },
+        {
+          name: "堀江紀和",
+          faction: "民主クラブ",
+        },
+        {
+          name: "高橋央",
+          faction: "民主クラブ",
+        },
+        {
+          name: "添田絹代",
+          faction: "公明党",
+        },
+        {
+          name: "三代勝也",
+          faction: "公明党",
+        },
+        {
+          name: "下山田幹子",
+          faction: "公明党",
+        },
+        {
+          name: "篠田砂江子",
+          faction: "公明党",
+        },
+        {
+          name: "永山堯康",
+          faction: "無会派",
+        },
+        {
+          name: "石川香",
+          faction: "無会派",
+        },
+      ],
+      others: [],
+    },
+  },
+  {
+    id: "hitachi-r7-2-teirei-3",
+    sessionLabel: "令和7年第2回定例会",
+    session: "hitachi-r7-2-teirei",
+    receivedOn: "令和7年6月26日",
+    number: null,
+    kind: "請願",
+    title:
+      "「核兵器禁止条約に署名、批准することを求める意見書」を国に提出することを求める請願",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/015/967/20250626_0004.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1015967.html",
+    sourceUpdated: "令和7年9月30日",
+    vote: {
+      issue: 235,
+      issueUrl:
+        "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1016330/1016981.html",
+      yes: [
+        {
+          name: "伊藤智毅",
+          faction: "無会派",
+        },
+        {
+          name: "小林真美子",
+          faction: "無会派",
+        },
+        {
+          name: "石川香",
+          faction: "無会派",
+        },
+      ],
+      no: [
+        {
+          name: "佐藤三夫",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "飛田謙一",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "今野幸樹",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "藤森結花",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "照山晃央",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "赤津光司",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "岡部真二",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "磯野敦",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "白石敦",
+          faction: "民主クラブ",
+        },
+        {
+          name: "粕谷圭",
+          faction: "民主クラブ",
+        },
+        {
+          name: "助川悟",
+          faction: "民主クラブ",
+        },
+        {
+          name: "豊田茂",
+          faction: "民主クラブ",
+        },
+        {
+          name: "堀江紀和",
+          faction: "民主クラブ",
+        },
+        {
+          name: "高橋央",
+          faction: "民主クラブ",
+        },
+        {
+          name: "添田絹代",
+          faction: "公明党",
+        },
+        {
+          name: "三代勝也",
+          faction: "公明党",
+        },
+        {
+          name: "下山田幹子",
+          faction: "公明党",
+        },
+        {
+          name: "篠田砂江子",
+          faction: "公明党",
+        },
+        {
+          name: "永山堯康",
+          faction: "無会派",
+        },
+      ],
+      others: [],
+    },
+  },
+  {
+    id: "hitachi-r7-1-teirei-1",
+    sessionLabel: "令和7年第1回定例会",
+    session: "hitachi-r7-1-teirei",
+    receivedOn: "令和7年3月7日",
+    number: null,
+    kind: "請願",
+    title:
+      "「最低賃金の大幅な引き上げと中小企業支援策の拡充を求める意見書」の採択を求める請願",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/015/967/20250307_0001.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1015967.html",
+    sourceUpdated: "令和7年9月30日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r6-4-teirei-1",
+    sessionLabel: "令和6年第4回定例会",
+    session: "hitachi-r6-4-teirei",
+    receivedOn: "令和6年12月5日",
+    number: null,
+    kind: "陳情",
+    title: "私学の保護者負担軽減と教育条件改善のための陳情",
+    result: "採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/011/933/20241219_0001.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1011933.html",
+    sourceUpdated: "令和6年12月20日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r6-3-teirei-1",
+    sessionLabel: "令和6年第3回定例会",
+    session: "hitachi-r6-3-teirei",
+    receivedOn: "令和6年8月20日",
+    number: null,
+    kind: "請願",
+    title:
+      "教職員定数改善と義務教育費国庫負担制度堅持のための政府予算に係る意見書採択を求める請願",
+    result: "採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/011/933/20240930_0001.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1011933.html",
+    sourceUpdated: "令和6年12月20日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r6-3-teirei-2",
+    sessionLabel: "令和6年第3回定例会",
+    session: "hitachi-r6-3-teirei",
+    receivedOn: "令和6年9月2日",
+    number: null,
+    kind: "請願",
+    title:
+      "医薬品や医療機器の安定供給確保並びにイノベーション推進に係る意見書採択を求める請願",
+    result: "採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/011/933/20240930_0002.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1011933.html",
+    sourceUpdated: "令和6年12月20日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r6-2-teirei-1",
+    sessionLabel: "令和6年第2回定例会",
+    session: "hitachi-r6-2-teirei",
+    receivedOn: "令和6年6月6日",
+    number: null,
+    kind: "陳情",
+    title: "健康保険証の存続を求める意見書を国に提出することを求める陳情書",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/011/933/20240606_0005.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1011933.html",
+    sourceUpdated: "令和6年12月20日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r6-1-teirei-1",
+    sessionLabel: "令和6年第1回定例会",
+    session: "hitachi-r6-1-teirei",
+    receivedOn: "令和6年3月4日",
+    number: null,
+    kind: "請願",
+    title:
+      "「最低賃金の大幅引き上げと中小企業支援策の拡充を求める意見書」採択の請願",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/011/933/202403_0001.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1011933.html",
+    sourceUpdated: "令和6年12月20日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r6-1-teirei-2",
+    sessionLabel: "令和6年第1回定例会",
+    session: "hitachi-r6-1-teirei",
+    receivedOn: "令和6年3月8日",
+    number: null,
+    kind: "陳情",
+    title: "坂本中学校・久慈中学校学校統合に伴う学校名選定に関する陳情",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/011/933/202403_0002.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1011933.html",
+    sourceUpdated: "令和6年12月20日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r6-1-teirei-3",
+    sessionLabel: "令和6年第1回定例会",
+    session: "hitachi-r6-1-teirei",
+    receivedOn: "令和6年3月8日",
+    number: null,
+    kind: "陳情",
+    title: "日立市立「松風中学校」の新校名反対の陳情",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/011/933/202403_0003.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1011933.html",
+    sourceUpdated: "令和6年12月20日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r6-1-teirei-4",
+    sessionLabel: "令和6年第1回定例会",
+    session: "hitachi-r6-1-teirei",
+    receivedOn: "令和6年3月8日",
+    number: null,
+    kind: "陳情",
+    title: "再編による学校名を久慈中学校とする陳情",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/011/933/202403_0004.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1011933.html",
+    sourceUpdated: "令和6年12月20日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r5-3-teirei-1",
+    sessionLabel: "令和5年第3回定例会",
+    session: "hitachi-r5-3-teirei",
+    receivedOn: "令和5年9月6日",
+    number: null,
+    kind: "請願",
+    title:
+      "教職員定数改善と義務教育費国庫負担制度堅持のための政府予算に係る意見書採択を求める請願",
+    result: "採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/706/202309_0005.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003706.html",
+    sourceUpdated: "令和6年5月30日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r5-2-teirei-1",
+    sessionLabel: "令和5年第2回定例会",
+    session: "hitachi-r5-2-teirei",
+    receivedOn: "令和5年6月13日",
+    number: null,
+    kind: "請願",
+    title: "インボイス制度実施延期を求める意見書を国に提出する事を求める請願",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/706/202306_0002.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003706.html",
+    sourceUpdated: "令和6年5月30日",
+    vote: {
+      issue: 227,
+      issueUrl:
+        "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1009866/1007822.html",
+      yes: [
+        {
+          name: "小林真美子",
+          faction: "無会派",
+        },
+      ],
+      no: [
+        {
+          name: "佐藤三夫",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "飛田謙一",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "今野幸樹",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "藤森結花",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "照山晃央",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "赤津光司",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "岡部真二",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "磯野敦",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "吉田修一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "白石敦",
+          faction: "民主クラブ",
+        },
+        {
+          name: "粕谷圭",
+          faction: "民主クラブ",
+        },
+        {
+          name: "助川悟",
+          faction: "民主クラブ",
+        },
+        {
+          name: "豊田茂",
+          faction: "民主クラブ",
+        },
+        {
+          name: "堀江紀和",
+          faction: "民主クラブ",
+        },
+        {
+          name: "高橋央",
+          faction: "民主クラブ",
+        },
+        {
+          name: "添田絹代",
+          faction: "公明党",
+        },
+        {
+          name: "三代勝也",
+          faction: "公明党",
+        },
+        {
+          name: "下山田幹子",
+          faction: "公明党",
+        },
+        {
+          name: "篠田砂江子",
+          faction: "公明党",
+        },
+        {
+          name: "永山堯康",
+          faction: "無会派",
+        },
+        {
+          name: "伊藤智毅",
+          faction: "無会派",
+        },
+        {
+          name: "石川香",
+          faction: "無会派",
+        },
+      ],
+      others: [],
+    },
+  },
+  {
+    id: "hitachi-r5-2-teirei-2",
+    sessionLabel: "令和5年第2回定例会",
+    session: "hitachi-r5-2-teirei",
+    receivedOn: "令和5年6月14日",
+    number: null,
+    kind: "陳情",
+    title: "教科書採択の改善を求める陳情",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/706/202306_0003.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003706.html",
+    sourceUpdated: "令和6年5月30日",
+    vote: {
+      issue: 227,
+      issueUrl:
+        "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1009866/1007822.html",
+      yes: [
+        {
+          name: "小林真美子",
+          faction: "無会派",
+        },
+      ],
+      no: [
+        {
+          name: "佐藤三夫",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "飛田謙一",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "今野幸樹",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "藤森結花",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "照山晃央",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "赤津光司",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "岡部真二",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "磯野敦",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "吉田修一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "白石敦",
+          faction: "民主クラブ",
+        },
+        {
+          name: "粕谷圭",
+          faction: "民主クラブ",
+        },
+        {
+          name: "助川悟",
+          faction: "民主クラブ",
+        },
+        {
+          name: "豊田茂",
+          faction: "民主クラブ",
+        },
+        {
+          name: "堀江紀和",
+          faction: "民主クラブ",
+        },
+        {
+          name: "高橋央",
+          faction: "民主クラブ",
+        },
+        {
+          name: "添田絹代",
+          faction: "公明党",
+        },
+        {
+          name: "三代勝也",
+          faction: "公明党",
+        },
+        {
+          name: "下山田幹子",
+          faction: "公明党",
+        },
+        {
+          name: "篠田砂江子",
+          faction: "公明党",
+        },
+        {
+          name: "永山堯康",
+          faction: "無会派",
+        },
+        {
+          name: "伊藤智毅",
+          faction: "無会派",
+        },
+        {
+          name: "石川香",
+          faction: "無会派",
+        },
+      ],
+      others: [],
+    },
+  },
+  {
+    id: "hitachi-r5-2-teirei-3",
+    sessionLabel: "令和5年第2回定例会",
+    session: "hitachi-r5-2-teirei",
+    receivedOn: "令和5年6月14日",
+    number: null,
+    kind: "陳情",
+    title: "介護保険制度の改善を求める陳情",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/706/202306_0004.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003706.html",
+    sourceUpdated: "令和6年5月30日",
+    vote: {
+      issue: 227,
+      issueUrl:
+        "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1009866/1007822.html",
+      yes: [
+        {
+          name: "小林真美子",
+          faction: "無会派",
+        },
+      ],
+      no: [
+        {
+          name: "佐藤三夫",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "飛田謙一",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "今野幸樹",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "藤森結花",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "照山晃央",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "赤津光司",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "岡部真二",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "磯野敦",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "吉田修一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "白石敦",
+          faction: "民主クラブ",
+        },
+        {
+          name: "粕谷圭",
+          faction: "民主クラブ",
+        },
+        {
+          name: "助川悟",
+          faction: "民主クラブ",
+        },
+        {
+          name: "豊田茂",
+          faction: "民主クラブ",
+        },
+        {
+          name: "堀江紀和",
+          faction: "民主クラブ",
+        },
+        {
+          name: "高橋央",
+          faction: "民主クラブ",
+        },
+        {
+          name: "添田絹代",
+          faction: "公明党",
+        },
+        {
+          name: "三代勝也",
+          faction: "公明党",
+        },
+        {
+          name: "下山田幹子",
+          faction: "公明党",
+        },
+        {
+          name: "篠田砂江子",
+          faction: "公明党",
+        },
+        {
+          name: "永山堯康",
+          faction: "無会派",
+        },
+        {
+          name: "伊藤智毅",
+          faction: "無会派",
+        },
+        {
+          name: "石川香",
+          faction: "無会派",
+        },
+      ],
+      others: [],
+    },
+  },
+  {
+    id: "hitachi-r5-1-teirei-1",
+    sessionLabel: "令和5年第1回定例会",
+    session: "hitachi-r5-1-teirei",
+    receivedOn: "令和5年2月27日",
+    number: null,
+    kind: "請願",
+    title:
+      "「最低賃金の大幅引き上げと中小企業支援策の拡充を求める意見書」採択の請願",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/706/202303_0001.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003706.html",
+    sourceUpdated: "令和6年5月30日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r4-4-teirei-1",
+    sessionLabel: "令和4年第4回定例会",
+    session: "hitachi-r4-4-teirei",
+    receivedOn: "令和4年12月2日",
+    number: null,
+    kind: "陳情",
+    title: "私学の保護者負担軽減と教育条件改善のための陳情",
+    result: "採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/710/202212_0007.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003710.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r4-3-teirei-1",
+    sessionLabel: "令和4年第3回定例会",
+    session: "hitachi-r4-3-teirei",
+    receivedOn: "令和4年9月2日",
+    number: null,
+    kind: "請願",
+    title:
+      "教職員定数改善と義務教育費国庫負担制度堅持のための政府予算に係る意見書採択を求める請願",
+    result: "採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/710/2022_9_0006.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003710.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r4-2-teirei-1",
+    sessionLabel: "令和4年第2回定例会",
+    session: "hitachi-r4-2-teirei",
+    receivedOn: "令和4年5月9日",
+    number: null,
+    kind: "陳情",
+    title: "バス運行に関する陳情",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/710/2022_6_0003.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003710.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r4-2-teirei-2",
+    sessionLabel: "令和4年第2回定例会",
+    session: "hitachi-r4-2-teirei",
+    receivedOn: "令和4年6月1日",
+    number: null,
+    kind: "陳情",
+    title: "日立駅東跨線人道橋存続に関する陳情",
+    result: "趣旨採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/710/2022_6_0004.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003710.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r4-2-teirei-3",
+    sessionLabel: "令和4年第2回定例会",
+    session: "hitachi-r4-2-teirei",
+    receivedOn: "令和4年6月3日",
+    number: null,
+    kind: "陳情",
+    title: "茨城県関与の新産業廃棄物最終処分場基本計画の撤回を求める陳情",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/710/2022_6_0005.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003710.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r4-1-teirei-1",
+    sessionLabel: "令和4年第1回定例会",
+    session: "hitachi-r4-1-teirei",
+    receivedOn: "令和4年2月15日",
+    number: null,
+    kind: "陳情",
+    title: "バス路線新設に関する陳情",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/710/202203_0001.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003710.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r4-1-teirei-2",
+    sessionLabel: "令和4年第1回定例会",
+    session: "hitachi-r4-1-teirei",
+    receivedOn: "令和4年2月21日",
+    number: null,
+    kind: "請願",
+    title:
+      "「最低賃金の大幅引き上げと中小企業支援策の拡充を求める意見書」採択の請願",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/710/202203_0002.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003710.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r2-4-teirei-1",
+    sessionLabel: "令和2年第4回定例会",
+    session: "hitachi-r2-4-teirei",
+    receivedOn: "令和2年9月4日",
+    number: null,
+    kind: "請願",
+    title:
+      "新産業廃棄物最終処分場整備候補地を撤回し、自然環境、生活環境、道路交通の安全を守ることを求める請願",
+    result: "継続審査",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/718/202009_0001.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003718.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r2-4-teirei-2",
+    sessionLabel: "令和2年第4回定例会",
+    session: "hitachi-r2-4-teirei",
+    receivedOn: "令和2年11月17日",
+    number: null,
+    kind: "請願",
+    title: "少人数学級の実現を求める請願",
+    result: "不採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/718/202012_0002.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003718.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: {
+      issue: 216,
+      issueUrl:
+        "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009869/1003760.html",
+      yes: [
+        {
+          name: "千葉達夫",
+          faction: "無会派",
+        },
+        {
+          name: "小林真美子",
+          faction: "無会派",
+        },
+      ],
+      no: [
+        {
+          name: "藤森結花",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "杉本和子",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "照山晃央",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "瀬谷幸伸",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "今野幸樹",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "蛭田三雄",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "飛田謙一",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "佐藤三夫",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "堀江紀和",
+          faction: "民主クラブ",
+        },
+        {
+          name: "豊田茂",
+          faction: "民主クラブ",
+        },
+        {
+          name: "助川悟",
+          faction: "民主クラブ",
+        },
+        {
+          name: "粕谷圭",
+          faction: "民主クラブ",
+        },
+        {
+          name: "白石敦",
+          faction: "民主クラブ",
+        },
+        {
+          name: "吉田修一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "青木俊一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "添田絹代",
+          faction: "公明党",
+        },
+        {
+          name: "篠田砂江子",
+          faction: "公明党",
+        },
+        {
+          name: "下山田幹子",
+          faction: "公明党",
+        },
+        {
+          name: "三代勝也",
+          faction: "公明党",
+        },
+        {
+          name: "舘野清道",
+          faction: "公明党",
+        },
+        {
+          name: "石井仁志",
+          faction: "ひたち未来",
+        },
+        {
+          name: "伊藤智毅",
+          faction: "ひたち未来",
+        },
+        {
+          name: "白土仙三郎",
+          faction: "ひたち未来",
+        },
+        {
+          name: "永山堯康",
+          faction: "ひたち未来",
+        },
+      ],
+      others: [],
+    },
+  },
+  {
+    id: "hitachi-r2-4-teirei-3",
+    sessionLabel: "令和2年第4回定例会",
+    session: "hitachi-r2-4-teirei",
+    receivedOn: "令和2年12月3日",
+    number: null,
+    kind: "陳情",
+    title: "私学の保護者負担軽減と教育条件改善のための陳情",
+    result: "採択",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/718/202012_0003.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003718.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: {
+      issue: 216,
+      issueUrl:
+        "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009869/1003760.html",
+      yes: [
+        {
+          name: "藤森結花",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "杉本和子",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "照山晃央",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "瀬谷幸伸",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "今野幸樹",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "蛭田三雄",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "飛田謙一",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "佐藤三夫",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "堀江紀和",
+          faction: "民主クラブ",
+        },
+        {
+          name: "豊田茂",
+          faction: "民主クラブ",
+        },
+        {
+          name: "助川悟",
+          faction: "民主クラブ",
+        },
+        {
+          name: "粕谷圭",
+          faction: "民主クラブ",
+        },
+        {
+          name: "白石敦",
+          faction: "民主クラブ",
+        },
+        {
+          name: "吉田修一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "青木俊一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "添田絹代",
+          faction: "公明党",
+        },
+        {
+          name: "篠田砂江子",
+          faction: "公明党",
+        },
+        {
+          name: "下山田幹子",
+          faction: "公明党",
+        },
+        {
+          name: "三代勝也",
+          faction: "公明党",
+        },
+        {
+          name: "舘野清道",
+          faction: "公明党",
+        },
+        {
+          name: "石井仁志",
+          faction: "ひたち未来",
+        },
+        {
+          name: "伊藤智毅",
+          faction: "ひたち未来",
+        },
+        {
+          name: "白土仙三郎",
+          faction: "ひたち未来",
+        },
+        {
+          name: "永山堯康",
+          faction: "ひたち未来",
+        },
+        {
+          name: "千葉達夫",
+          faction: "無会派",
+        },
+        {
+          name: "小林真美子",
+          faction: "無会派",
+        },
+      ],
+      no: [],
+      others: [],
+    },
+  },
+  {
+    id: "hitachi-r2-4-teirei-4",
+    sessionLabel: "令和2年第4回定例会",
+    session: "hitachi-r2-4-teirei",
+    receivedOn: "令和2年12月4日",
+    number: null,
+    kind: "請願",
+    title: "諏訪地区への県営巨大産業廃棄物最終処分場の建設に関する請願",
+    result: "継続審査",
+    documentUrl:
+      "https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/003/718/202012_0004.pdf",
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003718.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r2-3-teirei-1",
+    sessionLabel: "令和2年第3回定例会",
+    session: "hitachi-r2-3-teirei",
+    receivedOn: "令和2年8月19日",
+    number: null,
+    kind: "陳情",
+    title: "西成沢町3丁目付近における鮎川河川水害等に関する陳情",
+    result: "採択",
+    documentUrl: null,
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003718.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: {
+      issue: 215,
+      issueUrl:
+        "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009869/1003761.html",
+      yes: [
+        {
+          name: "藤森結花",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "杉本和子",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "照山晃央",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "瀬谷幸伸",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "今野幸樹",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "蛭田三雄",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "飛田謙一",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "佐藤三夫",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "堀江紀和",
+          faction: "民主クラブ",
+        },
+        {
+          name: "豊田茂",
+          faction: "民主クラブ",
+        },
+        {
+          name: "助川悟",
+          faction: "民主クラブ",
+        },
+        {
+          name: "粕谷圭",
+          faction: "民主クラブ",
+        },
+        {
+          name: "白石敦",
+          faction: "民主クラブ",
+        },
+        {
+          name: "吉田修一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "伊藤健也",
+          faction: "民主クラブ",
+        },
+        {
+          name: "青木俊一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "添田絹代",
+          faction: "公明党",
+        },
+        {
+          name: "篠田砂江子",
+          faction: "公明党",
+        },
+        {
+          name: "下山田幹子",
+          faction: "公明党",
+        },
+        {
+          name: "三代勝也",
+          faction: "公明党",
+        },
+        {
+          name: "舘野清道",
+          faction: "公明党",
+        },
+        {
+          name: "石井仁志",
+          faction: "ひたち未来",
+        },
+        {
+          name: "伊藤智毅",
+          faction: "ひたち未来",
+        },
+        {
+          name: "白土仙三郎",
+          faction: "ひたち未来",
+        },
+        {
+          name: "永山堯康",
+          faction: "ひたち未来",
+        },
+        {
+          name: "千葉達夫",
+          faction: "無会派",
+        },
+        {
+          name: "小林真美子",
+          faction: "無会派",
+        },
+      ],
+      no: [],
+      others: [],
+    },
+  },
+  {
+    id: "hitachi-r2-3-teirei-2",
+    sessionLabel: "令和2年第3回定例会",
+    session: "hitachi-r2-3-teirei",
+    receivedOn: "令和2年8月27日",
+    number: null,
+    kind: "請願",
+    title:
+      "教職員定数改善と義務教育費国庫負担制度堅持のための政府予算に係る意見書採択を求める請願",
+    result: "採択",
+    documentUrl: null,
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003718.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: {
+      issue: 215,
+      issueUrl:
+        "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009869/1003761.html",
+      yes: [
+        {
+          name: "藤森結花",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "杉本和子",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "照山晃央",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "瀬谷幸伸",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "今野幸樹",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "蛭田三雄",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "飛田謙一",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "佐藤三夫",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "堀江紀和",
+          faction: "民主クラブ",
+        },
+        {
+          name: "豊田茂",
+          faction: "民主クラブ",
+        },
+        {
+          name: "助川悟",
+          faction: "民主クラブ",
+        },
+        {
+          name: "粕谷圭",
+          faction: "民主クラブ",
+        },
+        {
+          name: "白石敦",
+          faction: "民主クラブ",
+        },
+        {
+          name: "吉田修一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "伊藤健也",
+          faction: "民主クラブ",
+        },
+        {
+          name: "青木俊一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "添田絹代",
+          faction: "公明党",
+        },
+        {
+          name: "篠田砂江子",
+          faction: "公明党",
+        },
+        {
+          name: "下山田幹子",
+          faction: "公明党",
+        },
+        {
+          name: "三代勝也",
+          faction: "公明党",
+        },
+        {
+          name: "舘野清道",
+          faction: "公明党",
+        },
+        {
+          name: "石井仁志",
+          faction: "ひたち未来",
+        },
+        {
+          name: "伊藤智毅",
+          faction: "ひたち未来",
+        },
+        {
+          name: "白土仙三郎",
+          faction: "ひたち未来",
+        },
+        {
+          name: "永山堯康",
+          faction: "ひたち未来",
+        },
+        {
+          name: "千葉達夫",
+          faction: "無会派",
+        },
+        {
+          name: "小林真美子",
+          faction: "無会派",
+        },
+      ],
+      no: [],
+      others: [],
+    },
+  },
+  {
+    id: "hitachi-r2-3-teirei-3",
+    sessionLabel: "令和2年第3回定例会",
+    session: "hitachi-r2-3-teirei",
+    receivedOn: "令和2年9月1日",
+    number: null,
+    kind: "請願",
+    title:
+      "自家増殖を原則禁止とする種苗法「改正」の取りやめを求める意見書提出を求める請願",
+    result: "不採択",
+    documentUrl: null,
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003718.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: {
+      issue: 215,
+      issueUrl:
+        "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009869/1003761.html",
+      yes: [
+        {
+          name: "千葉達夫",
+          faction: "無会派",
+        },
+        {
+          name: "小林真美子",
+          faction: "無会派",
+        },
+      ],
+      no: [
+        {
+          name: "藤森結花",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "杉本和子",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "照山晃央",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "瀬谷幸伸",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "今野幸樹",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "蛭田三雄",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "飛田謙一",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "佐藤三夫",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "堀江紀和",
+          faction: "民主クラブ",
+        },
+        {
+          name: "豊田茂",
+          faction: "民主クラブ",
+        },
+        {
+          name: "助川悟",
+          faction: "民主クラブ",
+        },
+        {
+          name: "粕谷圭",
+          faction: "民主クラブ",
+        },
+        {
+          name: "白石敦",
+          faction: "民主クラブ",
+        },
+        {
+          name: "吉田修一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "伊藤健也",
+          faction: "民主クラブ",
+        },
+        {
+          name: "青木俊一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "添田絹代",
+          faction: "公明党",
+        },
+        {
+          name: "篠田砂江子",
+          faction: "公明党",
+        },
+        {
+          name: "下山田幹子",
+          faction: "公明党",
+        },
+        {
+          name: "三代勝也",
+          faction: "公明党",
+        },
+        {
+          name: "舘野清道",
+          faction: "公明党",
+        },
+        {
+          name: "石井仁志",
+          faction: "ひたち未来",
+        },
+        {
+          name: "伊藤智毅",
+          faction: "ひたち未来",
+        },
+        {
+          name: "白土仙三郎",
+          faction: "ひたち未来",
+        },
+        {
+          name: "永山堯康",
+          faction: "ひたち未来",
+        },
+      ],
+      others: [],
+    },
+  },
+  {
+    id: "hitachi-r2-3-teirei-4",
+    sessionLabel: "令和2年第3回定例会",
+    session: "hitachi-r2-3-teirei",
+    receivedOn: "令和2年9月4日",
+    number: null,
+    kind: "請願",
+    title:
+      "新産業廃棄物最終処分場整備候補地を撤回し、自然環境、生活環境、道路交通の安全を守ることを求める請願",
+    result: "継続審査",
+    documentUrl: null,
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003718.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: null,
+  },
+  {
+    id: "hitachi-r2-2-teirei-1",
+    sessionLabel: "令和2年第2回定例会",
+    session: "hitachi-r2-2-teirei",
+    receivedOn: "令和2年5月25日",
+    number: null,
+    kind: "陳情",
+    title:
+      "国に対し、「刑事訴訟法の再審規定（再審法）の改正を求める意見書」の提出を求める陳情",
+    result: "不採択",
+    documentUrl: null,
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003718.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: {
+      issue: 214,
+      issueUrl:
+        "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009869/1003762.html",
+      yes: [
+        {
+          name: "千葉達夫",
+          faction: "無会派",
+        },
+        {
+          name: "小林真美子",
+          faction: "無会派",
+        },
+      ],
+      no: [
+        {
+          name: "藤森結花",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "杉本和子",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "照山晃央",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "瀬谷幸伸",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "今野幸樹",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "蛭田三雄",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "飛田謙一",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "佐藤三夫",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "堀江紀和",
+          faction: "民主クラブ",
+        },
+        {
+          name: "豊田茂",
+          faction: "民主クラブ",
+        },
+        {
+          name: "助川悟",
+          faction: "民主クラブ",
+        },
+        {
+          name: "粕谷圭",
+          faction: "民主クラブ",
+        },
+        {
+          name: "白石敦",
+          faction: "民主クラブ",
+        },
+        {
+          name: "吉田修一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "伊藤健也",
+          faction: "民主クラブ",
+        },
+        {
+          name: "青木俊一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "添田絹代",
+          faction: "公明党",
+        },
+        {
+          name: "篠田砂江子",
+          faction: "公明党",
+        },
+        {
+          name: "下山田幹子",
+          faction: "公明党",
+        },
+        {
+          name: "三代勝也",
+          faction: "公明党",
+        },
+        {
+          name: "舘野清道",
+          faction: "公明党",
+        },
+        {
+          name: "石井仁志",
+          faction: "ひたち未来",
+        },
+        {
+          name: "伊藤智毅",
+          faction: "ひたち未来",
+        },
+        {
+          name: "永山堯康",
+          faction: "ひたち未来",
+        },
+      ],
+      others: [],
+    },
+  },
+  {
+    id: "hitachi-r2-1-teirei-1",
+    sessionLabel: "令和2年第1回定例会",
+    session: "hitachi-r2-1-teirei",
+    receivedOn: "令和2年2月26日",
+    number: null,
+    kind: "請願",
+    title:
+      "「最低賃金の大幅引き上げと中小企業支援策の拡充を求める意見書」採択の請願",
+    result: "不採択",
+    documentUrl: null,
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1003718.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: {
+      issue: 213,
+      issueUrl:
+        "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009869/1003763.html",
+      yes: [
+        {
+          name: "千葉達夫",
+          faction: "無会派",
+        },
+        {
+          name: "小林真美子",
+          faction: "無会派",
+        },
+      ],
+      no: [
+        {
+          name: "藤森結花",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "杉本和子",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "照山晃央",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "瀬谷幸伸",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "今野幸樹",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "蛭田三雄",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "飛田謙一",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "佐藤三夫",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "堀江紀和",
+          faction: "民主クラブ",
+        },
+        {
+          name: "豊田茂",
+          faction: "民主クラブ",
+        },
+        {
+          name: "助川悟",
+          faction: "民主クラブ",
+        },
+        {
+          name: "粕谷圭",
+          faction: "民主クラブ",
+        },
+        {
+          name: "白石敦",
+          faction: "民主クラブ",
+        },
+        {
+          name: "吉田修一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "伊藤健也",
+          faction: "民主クラブ",
+        },
+        {
+          name: "青木俊一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "添田絹代",
+          faction: "公明党",
+        },
+        {
+          name: "篠田砂江子",
+          faction: "公明党",
+        },
+        {
+          name: "下山田幹子",
+          faction: "公明党",
+        },
+        {
+          name: "三代勝也",
+          faction: "公明党",
+        },
+        {
+          name: "舘野清道",
+          faction: "公明党",
+        },
+        {
+          name: "石井仁志",
+          faction: "ひたち未来",
+        },
+        {
+          name: "伊藤智毅",
+          faction: "ひたち未来",
+        },
+        {
+          name: "永山堯康",
+          faction: "ひたち未来",
+        },
+      ],
+      others: [],
+    },
+  },
+  {
+    id: "hitachi-r1-4-teirei-1",
+    sessionLabel: "令和元年第4回定例会",
+    session: "hitachi-r1-4-teirei",
+    receivedOn: "令和元年11月20日",
+    number: null,
+    kind: "陳情",
+    title: "鮎川河川水害等に関する陳情",
+    result: "採択",
+    documentUrl: null,
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1020961/1003721.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: {
+      issue: 212,
+      issueUrl:
+        "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009870/1003764.html",
+      yes: [
+        {
+          name: "藤森結花",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "杉本和子",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "照山晃央",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "瀬谷幸伸",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "今野幸樹",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "蛭田三雄",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "飛田謙一",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "佐藤三夫",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "堀江紀和",
+          faction: "民主クラブ",
+        },
+        {
+          name: "豊田茂",
+          faction: "民主クラブ",
+        },
+        {
+          name: "助川悟",
+          faction: "民主クラブ",
+        },
+        {
+          name: "粕谷圭",
+          faction: "民主クラブ",
+        },
+        {
+          name: "白石敦",
+          faction: "民主クラブ",
+        },
+        {
+          name: "吉田修一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "青木俊一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "添田絹代",
+          faction: "公明党",
+        },
+        {
+          name: "篠田砂江子",
+          faction: "公明党",
+        },
+        {
+          name: "下山田幹子",
+          faction: "公明党",
+        },
+        {
+          name: "三代勝也",
+          faction: "公明党",
+        },
+        {
+          name: "舘野清道",
+          faction: "公明党",
+        },
+        {
+          name: "石井仁志",
+          faction: "ひたち未来",
+        },
+        {
+          name: "伊藤智毅",
+          faction: "ひたち未来",
+        },
+        {
+          name: "永山堯康",
+          faction: "ひたち未来",
+        },
+        {
+          name: "千葉達夫",
+          faction: "無会派",
+        },
+        {
+          name: "小林真美子",
+          faction: "無会派",
+        },
+      ],
+      no: [],
+      others: [],
+    },
+  },
+  {
+    id: "hitachi-r1-4-teirei-2",
+    sessionLabel: "令和元年第4回定例会",
+    session: "hitachi-r1-4-teirei",
+    receivedOn: "令和元年12月4日",
+    number: null,
+    kind: "陳情",
+    title: "津波・洪水災害における一時避難場所（タワー等）の新設に関する陳情",
+    result: "採択",
+    documentUrl: null,
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1020961/1003721.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: {
+      issue: 212,
+      issueUrl:
+        "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009870/1003764.html",
+      yes: [
+        {
+          name: "藤森結花",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "杉本和子",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "照山晃央",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "瀬谷幸伸",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "今野幸樹",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "蛭田三雄",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "飛田謙一",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "佐藤三夫",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "堀江紀和",
+          faction: "民主クラブ",
+        },
+        {
+          name: "豊田茂",
+          faction: "民主クラブ",
+        },
+        {
+          name: "助川悟",
+          faction: "民主クラブ",
+        },
+        {
+          name: "粕谷圭",
+          faction: "民主クラブ",
+        },
+        {
+          name: "白石敦",
+          faction: "民主クラブ",
+        },
+        {
+          name: "吉田修一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "青木俊一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "添田絹代",
+          faction: "公明党",
+        },
+        {
+          name: "篠田砂江子",
+          faction: "公明党",
+        },
+        {
+          name: "下山田幹子",
+          faction: "公明党",
+        },
+        {
+          name: "三代勝也",
+          faction: "公明党",
+        },
+        {
+          name: "舘野清道",
+          faction: "公明党",
+        },
+        {
+          name: "石井仁志",
+          faction: "ひたち未来",
+        },
+        {
+          name: "伊藤智毅",
+          faction: "ひたち未来",
+        },
+        {
+          name: "永山堯康",
+          faction: "ひたち未来",
+        },
+        {
+          name: "千葉達夫",
+          faction: "無会派",
+        },
+        {
+          name: "小林真美子",
+          faction: "無会派",
+        },
+      ],
+      no: [],
+      others: [],
+    },
+  },
+  {
+    id: "hitachi-r1-4-teirei-3",
+    sessionLabel: "令和元年第4回定例会",
+    session: "hitachi-r1-4-teirei",
+    receivedOn: "令和元年12月5日",
+    number: null,
+    kind: "陳情",
+    title: "私学の保護者負担軽減と教育条件改善のための陳情",
+    result: "採択",
+    documentUrl: null,
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1020961/1003721.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: {
+      issue: 212,
+      issueUrl:
+        "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009870/1003764.html",
+      yes: [
+        {
+          name: "藤森結花",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "杉本和子",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "照山晃央",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "瀬谷幸伸",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "今野幸樹",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "蛭田三雄",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "飛田謙一",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "佐藤三夫",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "堀江紀和",
+          faction: "民主クラブ",
+        },
+        {
+          name: "豊田茂",
+          faction: "民主クラブ",
+        },
+        {
+          name: "助川悟",
+          faction: "民主クラブ",
+        },
+        {
+          name: "粕谷圭",
+          faction: "民主クラブ",
+        },
+        {
+          name: "白石敦",
+          faction: "民主クラブ",
+        },
+        {
+          name: "吉田修一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "青木俊一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "添田絹代",
+          faction: "公明党",
+        },
+        {
+          name: "篠田砂江子",
+          faction: "公明党",
+        },
+        {
+          name: "下山田幹子",
+          faction: "公明党",
+        },
+        {
+          name: "三代勝也",
+          faction: "公明党",
+        },
+        {
+          name: "舘野清道",
+          faction: "公明党",
+        },
+        {
+          name: "石井仁志",
+          faction: "ひたち未来",
+        },
+        {
+          name: "伊藤智毅",
+          faction: "ひたち未来",
+        },
+        {
+          name: "永山堯康",
+          faction: "ひたち未来",
+        },
+        {
+          name: "千葉達夫",
+          faction: "無会派",
+        },
+        {
+          name: "小林真美子",
+          faction: "無会派",
+        },
+      ],
+      no: [],
+      others: [],
+    },
+  },
+  {
+    id: "hitachi-r1-3-teirei-1",
+    sessionLabel: "令和元年第3回定例会",
+    session: "hitachi-r1-3-teirei",
+    receivedOn: "令和元年8月29日",
+    number: null,
+    kind: "請願",
+    title:
+      "教職員定数改善と義務教育費国庫負担制度堅持のための政府予算に係る意見書採択を求める請願",
+    result: "採択",
+    documentUrl: null,
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1020961/1003721.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: {
+      issue: 211,
+      issueUrl:
+        "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009870/1003765.html",
+      yes: [
+        {
+          name: "藤森結花",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "杉本和子",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "照山晃央",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "瀬谷幸伸",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "今野幸樹",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "蛭田三雄",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "飛田謙一",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "佐藤三夫",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "堀江紀和",
+          faction: "民主クラブ",
+        },
+        {
+          name: "豊田茂",
+          faction: "民主クラブ",
+        },
+        {
+          name: "助川悟",
+          faction: "民主クラブ",
+        },
+        {
+          name: "粕谷圭",
+          faction: "民主クラブ",
+        },
+        {
+          name: "白石敦",
+          faction: "民主クラブ",
+        },
+        {
+          name: "吉田修一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "伊藤健也",
+          faction: "民主クラブ",
+        },
+        {
+          name: "青木俊一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "添田絹代",
+          faction: "公明党",
+        },
+        {
+          name: "篠田砂江子",
+          faction: "公明党",
+        },
+        {
+          name: "下山田幹子",
+          faction: "公明党",
+        },
+        {
+          name: "三代勝也",
+          faction: "公明党",
+        },
+        {
+          name: "舘野清道",
+          faction: "公明党",
+        },
+        {
+          name: "石井仁志",
+          faction: "ひたち未来",
+        },
+        {
+          name: "伊藤智毅",
+          faction: "ひたち未来",
+        },
+        {
+          name: "永山堯康",
+          faction: "ひたち未来",
+        },
+        {
+          name: "千葉達夫",
+          faction: "無会派",
+        },
+        {
+          name: "小林真美子",
+          faction: "無会派",
+        },
+      ],
+      no: [],
+      others: [],
+    },
+  },
+  {
+    id: "hitachi-h31-1-teirei-1",
+    sessionLabel: "平成31年第1回定例会",
+    session: "hitachi-h31-1-teirei",
+    receivedOn: "平成30年11月13日",
+    number: null,
+    kind: "陳情",
+    title:
+      "議会として、「医師養成定員を減らす政府方針の見直しを求める意見書」を国に提出することを求める陳情",
+    result: "継続審査",
+    documentUrl: null,
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1020961/1003721.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: null,
+  },
+  {
+    id: "hitachi-h31-1-teirei-2",
+    sessionLabel: "平成31年第1回定例会",
+    session: "hitachi-h31-1-teirei",
+    receivedOn: "平成31年2月21日",
+    number: null,
+    kind: "請願",
+    title: "後期高齢者の医療費自己負担2割への引き上げに反対する請願",
+    result: "継続審査",
+    documentUrl: null,
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1020961/1003721.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: null,
+  },
+  {
+    id: "hitachi-h31-1-teirei-3",
+    sessionLabel: "平成31年第1回定例会",
+    session: "hitachi-h31-1-teirei",
+    receivedOn: "平成31年2月22日",
+    number: null,
+    kind: "陳情",
+    title:
+      "日立市における児童・生徒のむし歯予防の推進のため学校でのフッ化物洗口の集団的実施を推奨することに関する陳情",
+    result: "採択",
+    documentUrl: null,
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1020961/1003721.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: {
+      issue: 208,
+      issueUrl:
+        "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009870/1003768.html",
+      yes: [
+        {
+          name: "粕谷圭",
+          faction: "民主クラブ",
+        },
+        {
+          name: "白石敦",
+          faction: "民主クラブ",
+        },
+        {
+          name: "塚田明人",
+          faction: "民主クラブ",
+        },
+        {
+          name: "吉田修一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "伊藤健也",
+          faction: "民主クラブ",
+        },
+        {
+          name: "大庭弘美",
+          faction: "民主クラブ",
+        },
+        {
+          name: "青木俊一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "瀬谷幸伸",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "今野幸樹",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "飛田謙一",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "蛭田三雄",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "茅根茂彦",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "佐藤三夫",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "石井仁志",
+          faction: "ひたち未来",
+        },
+        {
+          name: "伊藤智毅",
+          faction: "ひたち未来",
+        },
+        {
+          name: "白土仙三郎",
+          faction: "ひたち未来",
+        },
+        {
+          name: "井上清",
+          faction: "ひたち未来",
+        },
+        {
+          name: "永山堯康",
+          faction: "ひたち未来",
+        },
+        {
+          name: "下山田幹子",
+          faction: "公明党",
+        },
+        {
+          name: "三代勝也",
+          faction: "公明党",
+        },
+        {
+          name: "薄井五月",
+          faction: "公明党",
+        },
+        {
+          name: "舘野清道",
+          faction: "公明党",
+        },
+        {
+          name: "小林真美子",
+          faction: "無会派",
+        },
+        {
+          name: "大曽根勝正",
+          faction: "無会派",
+        },
+      ],
+      no: [],
+      others: [
+        {
+          name: "添田絹代",
+          faction: "公明党",
+          mark: "欠",
+        },
+      ],
+    },
+  },
+  {
+    id: "hitachi-h31-1-teirei-4",
+    sessionLabel: "平成31年第1回定例会",
+    session: "hitachi-h31-1-teirei",
+    receivedOn: "平成31年3月6日",
+    number: null,
+    kind: "陳情",
+    title: "消費税増税10％引き上げ中止を求める意見書提出の陳情",
+    result: "不採択",
+    documentUrl: null,
+    sourceUrl:
+      "https://www.city.hitachi.lg.jp/gikai/seigan_chinjo/1003705/1020961/1003721.html",
+    sourceUpdated: "令和6年1月24日",
+    vote: {
+      issue: 208,
+      issueUrl:
+        "https://www.city.hitachi.lg.jp/gikai/koho_kocho/1003750/1020965/1009870/1003768.html",
+      yes: [
+        {
+          name: "小林真美子",
+          faction: "無会派",
+        },
+        {
+          name: "大曽根勝正",
+          faction: "無会派",
+        },
+      ],
+      no: [
+        {
+          name: "粕谷圭",
+          faction: "民主クラブ",
+        },
+        {
+          name: "白石敦",
+          faction: "民主クラブ",
+        },
+        {
+          name: "塚田明人",
+          faction: "民主クラブ",
+        },
+        {
+          name: "吉田修一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "伊藤健也",
+          faction: "民主クラブ",
+        },
+        {
+          name: "大庭弘美",
+          faction: "民主クラブ",
+        },
+        {
+          name: "青木俊一",
+          faction: "民主クラブ",
+        },
+        {
+          name: "瀬谷幸伸",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "今野幸樹",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "飛田謙一",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "蛭田三雄",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "茅根茂彦",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "佐藤三夫",
+          faction: "日立市政クラブ",
+        },
+        {
+          name: "石井仁志",
+          faction: "ひたち未来",
+        },
+        {
+          name: "伊藤智毅",
+          faction: "ひたち未来",
+        },
+        {
+          name: "白土仙三郎",
+          faction: "ひたち未来",
+        },
+        {
+          name: "井上清",
+          faction: "ひたち未来",
+        },
+        {
+          name: "永山堯康",
+          faction: "ひたち未来",
+        },
+        {
+          name: "下山田幹子",
+          faction: "公明党",
+        },
+        {
+          name: "三代勝也",
+          faction: "公明党",
+        },
+        {
+          name: "薄井五月",
+          faction: "公明党",
+        },
+        {
+          name: "舘野清道",
+          faction: "公明党",
+        },
+      ],
+      others: [
+        {
+          name: "添田絹代",
+          faction: "公明党",
+          mark: "欠",
+        },
+      ],
+    },
+  },
+];

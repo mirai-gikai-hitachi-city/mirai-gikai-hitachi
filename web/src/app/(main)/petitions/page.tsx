@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { PetitionListPage } from "@/features/petitions/server/components/petition-list-page";
-import { getKasamaPetitionTermGroups } from "@/features/petitions/server/loaders/get-kasama-petitions";
+import { HitachiPetitionListPage } from "@/features/petitions/server/components/hitachi-petition-list-page";
 import { routes } from "@/lib/routes";
 import { PAGE_COPY } from "@/lib/seo/page-copy";
 import { buildPageShareMetadata } from "@/lib/seo/share-metadata";
 
-// ISR: 議案と会期はキャッシュ済みのデータを使う（更新は /api/revalidate のタグで反映する）
+// 中身は静的なデータ（市の「請願等審議結果」を写したもの）だけなので、1日ごとに作り直す
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
@@ -20,7 +19,6 @@ export const metadata: Metadata = {
   }),
 };
 
-export default async function PetitionsPage() {
-  const terms = await getKasamaPetitionTermGroups();
-  return <PetitionListPage terms={terms} />;
+export default function PetitionsPage() {
+  return <HitachiPetitionListPage />;
 }

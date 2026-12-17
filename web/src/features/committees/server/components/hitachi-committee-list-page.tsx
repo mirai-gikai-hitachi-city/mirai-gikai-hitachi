@@ -22,6 +22,7 @@ import {
 } from "@/features/members/shared/data/member-profiles";
 import type { CommitteeMemberEntry } from "@/features/members/shared/utils/group-members";
 import { routes } from "@/lib/routes";
+import { getHitachiCommitteeByName } from "../../shared/data/hitachi-committees";
 import { listCommitteeMembers } from "../../shared/utils/kasama-committee-view";
 
 const PAGE_TITLE = "委員会一覧";
@@ -86,10 +87,20 @@ function MemberNames({
 function CommitteeCard({ committee }: { committee: CommitteeInfo }) {
   const members = listCommitteeMembers(MEMBER_PROFILES, committee.name);
   const memberCount = members.filter((m) => !isDeclinedChair(m)).length;
+  const page = getHitachiCommitteeByName(committee.name);
   return (
     <li className="flex flex-col gap-2 rounded-lg border border-mirai-border bg-white px-4 py-3">
       <span className="text-base font-bold text-mirai-text">
-        {committee.name}
+        {page ? (
+          <TextLink
+            href={routes.committeeDetail(page.slug) as Route}
+            className="text-base font-bold"
+          >
+            {committee.name}
+          </TextLink>
+        ) : (
+          committee.name
+        )}
         <span className="ml-2 text-xs font-normal text-mirai-text-secondary">
           {committee.seats !== null && `定数${committee.seats}人・`}
           委員{memberCount}人
@@ -136,7 +147,7 @@ function CommitteeSection({
  * 委員会の一覧（/committees、日立市版）。
  * 委員会の種類・定数・所管は「市議会の運営」（council-guide.ts に写したもの）、
  * 委員は所属委員会別議員名簿（議員名簿の所属委員会）から引く。
- * 委員会ごとのページ（/committees/[slug]）と委員会の会議の記録は、日立市のデータが無いので作っていない
+ * 委員会の名前から、委員会ごとのページ（/committees/[slug]）へ。委員長報告の一覧（/committees/meetings）へのリンクも置く
  */
 export function HitachiCommitteeListPage() {
   return (
@@ -146,8 +157,14 @@ export function HitachiCommitteeListPage() {
           <h1 className="text-2xl font-bold text-mirai-text">{PAGE_TITLE}</h1>
           <p className={SUB_TEXT}>
             {COUNCIL_NAME}
-            にどんな委員会があり、何を受け持っているのか、所属の議員は誰なのか、をまとめました。
+            にどんな委員会があり、何を受け持っているのか、所属の議員は誰なのか、をまとめました。委員会の名前を押すと、これまでの委員や、定例会ごとの審査の結果・委員長報告が見られます。
           </p>
+          <TextLink
+            href={routes.committeeMeetings() as Route}
+            className="w-fit text-sm"
+          >
+            委員長報告（本会議での委員会の報告）の一覧へ
+          </TextLink>
         </Container>
       </div>
 

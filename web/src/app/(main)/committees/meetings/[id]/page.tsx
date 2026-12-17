@@ -1,99 +1,65 @@
+import { COUNCIL_NAME } from "@mirai-gikai/shared/municipality";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { JsonLd } from "@/components/seo/json-ld";
-import { CommitteeMeetingDetailPage } from "@/features/committees/server/components/committee-meeting-detail-page";
-import { getCommitteeMeetingById } from "@/features/committees/server/loaders/get-committee-meeting-by-id";
-import { getCommitteeMeetingWithNeighbors } from "@/features/committees/server/loaders/get-committee-meeting-with-neighbors";
-import {
-  buildCommitteeMeetingDescription,
-  buildCommitteeMeetingJsonLd,
-  buildCommitteeMeetingTitle,
-} from "@/features/committees/shared/utils/committee-seo";
-import { env } from "@/lib/env";
+import { HitachiCommitteeReportDetailPage } from "@/features/committees/server/components/hitachi-committee-report-pages";
+import { HITACHI_COMMITTEE_REPORTS } from "@/features/committees/shared/data/hitachi-committee-reports";
 import { routes } from "@/lib/routes";
-import {
-  buildPageShareMetadata,
-  DEFAULT_OG_IMAGE,
-} from "@/lib/seo/share-metadata";
+import { buildPageShareMetadata } from "@/lib/seo/share-metadata";
 
-interface CommitteeMeetingPageProps {
+interface CommitteeReportRouteProps {
   params: Promise<{
     id: string;
   }>;
 }
 
-// ISR: データ更新時は /api/revalidate（revalidateTag）で即時反映される
 export const revalidate = 86400;
 
-// 全パスをリクエスト時に生成してキャッシュする（オンデマンドISR）。
-// これが無いと動的パラメータルートはISR対象にならず毎回SSRされる
+// 委員長報告は会議録から作った静的なデータなので、すべてビルド時に作る
 export function generateStaticParams() {
-  return [];
+  return HITACHI_COMMITTEE_REPORTS.map((report) => ({ id: report.id }));
+}
+
+export const dynamicParams = false;
+
+function findReport(id: string) {
+  return HITACHI_COMMITTEE_REPORTS.find((report) => report.id === id) ?? null;
 }
 
 export async function generateMetadata({
   params,
-}: CommitteeMeetingPageProps): Promise<Metadata> {
+}: CommitteeReportRouteProps): Promise<Metadata> {
   const { id } = await params;
-  const meeting = await getCommitteeMeetingById(id);
-
-  if (!meeting) {
-    return {
-      title: "会議録が見つかりません",
-    };
+  const report = findReport(id);
+  if (!report) {
+    return { title: "委員長報告が見つかりません" };
   }
 
-  // 検索結果でも中身が伝わるよう、見出し＋会議名＋開催日の題名にし、
-  // 説明は要約の先頭（文の切れ目で120字以内）にする
-  const title = buildCommitteeMeetingTitle(meeting);
-  const description = buildCommitteeMeetingDescription(meeting);
+  const path = routes.committeeMeeting(report.id);
+  const title = `${report.sessionName} ${report.committee}の${report.speakerTitle}報告（${report.subject}）`;
+  const description = `${COUNCIL_NAME}の${report.sessionName}の本会議で、${report.committee}${report.speakerTitle}の${report.speaker}議員が報告した内容の全文です（会議録のとおり）。`;
 
   return {
     title,
     description,
-    alternates: {
-      canonical: routes.committeeMeeting(meeting.id),
-    },
+    alternates: { canonical: path },
     ...buildPageShareMetadata({
       title,
       description,
-      path: routes.committeeMeeting(meeting.id),
+      path,
       type: "article",
-      publishedTime: meeting.meeting_date,
-      modifiedTime: meeting.updated_at,
+      publishedTime: report.reportedOn,
     }),
   };
 }
 
-export default async function CommitteeMeetingPage({
+export default async function CommitteeReportRoute({
   params,
-}: CommitteeMeetingPageProps) {
+}: CommitteeReportRouteProps) {
   const { id } = await params;
-  const result = await getCommitteeMeetingWithNeighbors(id);
-
-  if (!result) {
+  const report = findReport(id);
+  if (!report) {
     notFound();
   }
 
-  const url = new URL(
-    routes.committeeMeeting(result.meeting.id),
-    env.webUrl
-  ).toString();
-  const imageUrl = new URL(DEFAULT_OG_IMAGE.url, env.webUrl).toString();
-
-  return (
-    <>
-      <JsonLd
-        data={buildCommitteeMeetingJsonLd({
-          meeting: result.meeting,
-          url,
-          imageUrl,
-        })}
-      />
-      <CommitteeMeetingDetailPage
-        meeting={result.meeting}
-        neighbors={result.neighbors}
-      />
-    </>
-  );
+  return <HitachiCommitteeReportDetailPage report={report} />;
 }

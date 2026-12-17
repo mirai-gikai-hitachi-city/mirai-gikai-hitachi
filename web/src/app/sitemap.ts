@@ -3,7 +3,8 @@ import { AI_FEATURES_ENABLED } from "@/config/ai-features";
 import { isHiddenSectionPath } from "@/config/site-sections";
 import { getBillsLite } from "@/features/bills/server/loaders/get-bills";
 import { getCommitteeMeetings } from "@/features/committees/server/loaders/get-committee-meetings";
-import { KASAMA_COMMITTEES } from "@/features/committees/shared/data/kasama-committees";
+import { HITACHI_COMMITTEE_REPORTS } from "@/features/committees/shared/data/hitachi-committee-reports";
+import { HITACHI_COMMITTEES } from "@/features/committees/shared/data/hitachi-committees";
 import { buildCommitteeGroups } from "@/features/committees/shared/utils/committee-groups";
 import { getCommitteeSlug } from "@/features/committees/shared/utils/committee-slug";
 import { getAllDietSessions } from "@/features/diet-sessions/server/loaders/get-all-diet-sessions";
@@ -133,11 +134,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   );
 
-  const committeeMeetingUrls = committeeMeetings.map((meeting) => ({
-    url: `${baseUrl}${routes.committeeMeeting(meeting.id)}`,
-    lastModified: new Date(meeting.updated_at),
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
+  // 委員長報告（日立市版の /committees/meetings/[id]。会議録から作った静的なデータ）
+  const committeeMeetingUrls = HITACHI_COMMITTEE_REPORTS.map((report) => ({
+    url: `${baseUrl}${routes.committeeMeeting(report.id)}`,
+    changeFrequency: "yearly" as const,
+    priority: 0.5,
   }));
 
   // 会期のまとめ・議案一覧は、会期の行と、その会期の議案のうち新しい方
@@ -338,17 +339,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     },
-    ...KASAMA_COMMITTEES.map((committee) => ({
+    ...HITACHI_COMMITTEES.map((committee) => ({
       url: `${baseUrl}${routes.committeeDetail(committee.slug)}`,
       changeFrequency: "monthly" as const,
       priority: 0.5,
     })),
-    // 委員会の会議録の一覧（田川市版。笠間市では隠しているので最後の filter で外れる）
+    // 委員長報告の一覧（日立市版）
     {
       url: `${baseUrl}${routes.committeeMeetings()}`,
-      lastModified: latestCommitteeUpdatedAt,
-      changeFrequency: "weekly" as const,
-      priority: 0.7,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     },
     {
       url: `${baseUrl}${routes.questions()}`,

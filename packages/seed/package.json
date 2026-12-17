@@ -15,6 +15,8 @@
     "hitachi:scrape-question-dayori": "tsx hitachi/scrape-question-dayori.ts",
     "hitachi:build-question-dayori-images": "tsx hitachi/build-question-dayori-images.ts",
     "hitachi:build-petitions": "tsx hitachi/build-petitions.ts",
+    "hitachi:scrape-committee-reports": "tsx hitachi/scrape-committee-reports.ts",
+    "hitachi:build-committee-reports": "tsx hitachi/build-committee-reports.ts",
     "tagawa:scrape": "tsx tagawa/scrape.ts",
     "tagawa:scrape-explanation-materials": "tsx tagawa/scrape-explanation-materials.ts",
     "tagawa:build-csv": "tsx tagawa/build-csv.ts",

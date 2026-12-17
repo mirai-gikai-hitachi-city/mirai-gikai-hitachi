@@ -58,9 +58,8 @@ export const PAGE_COPY = {
   },
   // フォーク元（田川市）の委員会の会議録の一覧。笠間市では site-sections.ts で隠している
   committeeMeetings: {
-    title: "田川市議会 委員会の記録",
-    description:
-      "田川市議会の総務文教委員会・百条委員会（特別委員会）など、公式には公開されていない委員会の議事録・審議内容を、情報開示請求で入手した文書と公式YouTube中継をもとに公開しています。",
+    title: `${COUNCIL_NAME}の委員長報告`,
+    description: `${COUNCIL_NAME}の常任委員会・特別委員会・議会運営委員会の委員長が、本会議で委員会の審査の内容と結果を報告したものを、定例会ごとに全文で載せています。委員会の会議録は公開されていないため、本会議の会議録から写しています。`,
   },
   questions: {
     title: `${COUNCIL_NAME}の一般質問を検索`,

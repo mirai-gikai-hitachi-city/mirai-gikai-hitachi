@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { CommitteeMeetingListPage } from "@/features/committees/server/components/committee-meeting-list-page";
-import { getCommitteeMeetingListItems } from "@/features/committees/server/loaders/get-committee-meeting-list-items";
+import { HitachiCommitteeReportListPage } from "@/features/committees/server/components/hitachi-committee-report-pages";
 import { routes } from "@/lib/routes";
 import { PAGE_COPY } from "@/lib/seo/page-copy";
 import { buildPageShareMetadata } from "@/lib/seo/share-metadata";
 
-// ISR: データ更新時は /api/revalidate（revalidateTag）で即時反映される
+// 中身は会議録から作った静的なデータだけ
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
@@ -20,8 +19,6 @@ export const metadata: Metadata = {
   }),
 };
 
-export default async function CommitteesPage() {
-  const meetings = await getCommitteeMeetingListItems();
-
-  return <CommitteeMeetingListPage meetings={meetings} />;
+export default function CommitteeReportsPage() {
+  return <HitachiCommitteeReportListPage />;
 }

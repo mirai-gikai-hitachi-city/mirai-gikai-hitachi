@@ -6,9 +6,7 @@ describe("isHiddenSectionPath", () => {
     "/mayor",
     "/elections",
     "/attendance",
-    "/committees/somu-sangyo",
-    "/committees/meetings",
-    "/committees/meetings/abc",
+    "/committees/group",
     "/committees/group/abc",
     "/proposers/mayor",
   ])("%s は公開しない", (pathname) => {
@@ -48,9 +46,13 @@ describe("isHiddenSectionPath", () => {
     "/council/operation",
     "/council/powers",
     "/council/petitions",
-    // 委員会の一覧だけは日立市の委員会と名簿で公開（2026-12-16）
+    // 委員会の一覧は日立市の委員会と名簿で公開（2026-12-16）
     "/committees",
     "/committees/",
+    // 委員会ごとのページと委員長報告は本会議の会議録で公開（2026-12-16）
+    "/committees/somu-sangyo",
+    "/committees/meetings",
+    "/committees/meetings/hitachi-r7-1-teirei-1",
     // 請願・陳情の一覧は市の「請願等審議結果」で公開（2026-12-16）
     "/petitions",
     // 任期の一覧と任期ごとのまとめは日立市の任期の区切りと名簿で公開（2026-12-16）
@@ -66,7 +68,7 @@ describe("isHiddenSectionPath", () => {
 describe("isVisibleHref", () => {
   it("クエリやアンカーを外して判定する", () => {
     expect(isVisibleHref("/#about")).toBe(true);
-    expect(isVisibleHref("/committees/meetings?topic=a")).toBe(false);
+    expect(isVisibleHref("/committees/group/abc?x=1")).toBe(false);
     expect(isVisibleHref("/search?q=予算")).toBe(true);
   });
 });

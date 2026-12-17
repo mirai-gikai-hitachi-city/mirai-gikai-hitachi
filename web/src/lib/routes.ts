@@ -120,6 +120,8 @@ export const routes = {
   memberByCommittee: () => "/members/by-committee" as const,
   /** 議長・副議長一覧（合併からの歴代の議長・副議長を任期ごとに） */
   memberChairs: () => "/members/chairs" as const,
+  /** 過去に在籍した議員（今は議員でない人）の一覧 */
+  memberPast: () => "/members/past" as const,
   /** 前の任期の議員一覧（今の任期は memberArchive）。termId は "2018-12" のような任期の id */
   memberTermArchive: (termId: string) => `/members/terms/${termId}` as const,
   memberTermByFaction: (termId: string) =>

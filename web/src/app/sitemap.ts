@@ -315,6 +315,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     // 議員一覧の別の見せ方（中身は同じ名簿なので一覧より少し低くする）
+    // 過去に在籍した議員（名簿の静的なデータ）
+    {
+      url: `${baseUrl}${routes.memberPast()}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    },
     ...[routes.memberByFaction(), routes.memberByCommittee()].map((path) => ({
       url: `${baseUrl}${path}`,
       lastModified: latestBillUpdatedAt,

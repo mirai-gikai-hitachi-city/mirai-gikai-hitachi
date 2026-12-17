@@ -42,10 +42,75 @@ const VIEWS: { view: MemberListView; label: string; verb: string }[] = [
   { view: "committee", label: "所属委員会ごと", verb: "まとめています" },
 ];
 
-/** 名簿のある任期だけを選べるようにする（日立市版は平成23年5月からの4つの任期） */
-const SELECTABLE_TERMS = COUNCIL_TERMS.filter((term) =>
-  TERM_ROSTERS.some((roster) => roster.id === term.id)
+/**
+ * 「過去に在籍した議員」の中で選べる、前の任期（名簿のある任期だけ。日立市版は平成23年5月からの3つの任期）。
+ * 今の任期は「現職の議員」で見る
+ */
+export const SELECTABLE_PAST_TERMS = COUNCIL_TERMS.filter(
+  (term) =>
+    term.id !== CURRENT_TERM_ID &&
+    TERM_ROSTERS.some((roster) => roster.id === term.id)
 );
+
+/** 議員一覧のいちばん上の切り替え（現職の議員／過去に在籍した議員） */
+export function MemberListTabs({ active }: { active: "current" | "past" }) {
+  const tabs = [
+    { key: "current", label: "現職の議員", href: routes.memberArchive() },
+    { key: "past", label: "過去に在籍した議員", href: routes.memberPast() },
+  ] as const;
+  return (
+    <nav aria-label="現職・過去の議員" className="mb-5">
+      <ul className="flex border-b border-mirai-border">
+        {tabs.map((tab) => {
+          const current = tab.key === active;
+          return (
+            <li key={tab.key}>
+              <Link
+                href={tab.href as Route}
+                aria-current={current ? "page" : undefined}
+                className={cn(
+                  "-mb-px inline-flex border-b-2 px-4 py-2 text-sm font-bold transition-colors",
+                  current
+                    ? "border-primary-accent text-mirai-text"
+                    : "border-transparent text-mirai-text-muted hover:text-mirai-text"
+                )}
+              >
+                {tab.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+/** 前の任期を選ぶ欄（過去に在籍した議員のページと、前の任期の名簿のページ） */
+export function PastTermChips({ termId }: { termId: string | null }) {
+  return (
+    <nav aria-label="任期" className="mb-3">
+      <p className="mb-1.5 text-xs font-bold text-mirai-text-muted">
+        任期ごとの名簿
+      </p>
+      <ul className="flex flex-wrap gap-2">
+        {SELECTABLE_PAST_TERMS.map((term) => {
+          const current = term.id === termId;
+          return (
+            <li key={term.id}>
+              <Link
+                href={memberListHref("seat", term.id) as Route}
+                aria-current={current ? "page" : undefined}
+                className={cn(CHIP_CLASS, current ? CHIP_CURRENT : CHIP_OTHER)}
+              >
+                {term.shortLabel}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
 
 /** 欠員の人数（定数 − 現職） */
 const VACANCY_COUNT = COUNCIL_SEATS - Object.keys(MEMBER_PROFILES).length;
@@ -95,14 +160,16 @@ export function MemberListShell({
           </h1>
         </div>
 
-        {/* 選べる任期が1つしか無いときは、任期の切り替えを出さない */}
-        {SELECTABLE_TERMS.length > 1 && (
+        <MemberListTabs active={isCurrent ? "current" : "past"} />
+
+        {/* 前の任期の名簿では、ほかの前の任期へ切り替えられるようにする（見せ方はそのまま） */}
+        {!isCurrent && (
           <nav aria-label="任期" className="mb-3">
             <p className="mb-1.5 text-xs font-bold text-mirai-text-muted">
               任期を選ぶ
             </p>
             <ul className="flex flex-wrap gap-2">
-              {SELECTABLE_TERMS.map((term) => {
+              {SELECTABLE_PAST_TERMS.map((term) => {
                 const current = term.id === termId;
                 return (
                   <li key={term.id}>
@@ -172,8 +239,8 @@ export function MemberListShell({
               <p>
                 ※今の任期の議員を載せています（{ROSTER_AS_OF}
                 現在の公式名簿より）。
-                {SELECTABLE_TERMS.length > 1
-                  ? "前の任期の議員は、上の「任期を選ぶ」から見られます。"
+                {SELECTABLE_PAST_TERMS.length > 0
+                  ? "前の任期の議員は、上の「過去に在籍した議員」から見られます。"
                   : "前の任期の議員は、まだ載せていません。"}
                 {VACANT_SEATS.length > 0
                   ? `議席${VACANT_SEATS.join("番・")}番は欠員です。`
@@ -244,11 +311,18 @@ export function MemberListShell({
           items={
             isTop
               ? [{ label: "TOP", href: routes.home() }, { label: "議員一覧" }]
-              : [
-                  { label: "TOP", href: routes.home() },
-                  { label: "議員一覧", href: routes.memberArchive() },
-                  { label: title },
-                ]
+              : isCurrent
+                ? [
+                    { label: "TOP", href: routes.home() },
+                    { label: "議員一覧", href: routes.memberArchive() },
+                    { label: title },
+                  ]
+                : [
+                    { label: "TOP", href: routes.home() },
+                    { label: "議員一覧", href: routes.memberArchive() },
+                    { label: "過去に在籍した議員", href: routes.memberPast() },
+                    { label: title },
+                  ]
           }
         />
       </Container>
